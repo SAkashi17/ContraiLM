@@ -1,7 +1,6 @@
-import os
 import json, math
 from pathlib import Path
-R = Path(os.path.expanduser("~") + "/Downloads/人工知能演習/nazori/llm/results/onestroke")
+R = Path(__file__).resolve().parents[3] / "nazori/llm/results/onestroke"
 names = ["Bllm", "ctrl", "Bboth", "ctlnew"]
 H = {n: json.loads((R / f"os1_llm_{n}_s1_history.json").read_text()) for n in names}
 for n in names:

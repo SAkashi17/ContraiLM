@@ -5,17 +5,15 @@ eval_onestroke.py の関数は import しない・呼ばない。6 つの os1_ev
 """
 from __future__ import annotations
 
-import os
 import collections
 import json
 import math
-import sys
 from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
 
-SRC = Path(os.path.expanduser("~") + "/Downloads/人工知能演習/nazori/llm/results/onestroke")
+SRC = Path(__file__).resolve().parents[3] / "nazori/llm/results/onestroke"
 OUT = Path(__file__).resolve().parent
 ROLE_FILES = [("A", "os1_eval_A.json"), ("B0", "os1_eval_B0.json"), ("Bllm", "os1_eval_Bllm_s1.json"),
               ("ctrl", "os1_eval_ctrl_s1.json"), ("Bboth", "os1_eval_Bboth_s1.json"), ("ctlnew", "os1_eval_ctlnew_s1.json")]

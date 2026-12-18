@@ -2,7 +2,7 @@ import json, os, sys, math, time
 from pathlib import Path
 sys.dont_write_bytecode = True
 os.environ["HF_HUB_OFFLINE"] = os.environ["TRANSFORMERS_OFFLINE"] = "1"
-ROOT = Path(os.path.expanduser("~") + "/Downloads/人工知能演習"); L = ROOT / "nazori/llm"; CMP = ROOT / "nazori-ios/compare"
+ROOT = Path(__file__).resolve().parents[3]; L = ROOT / "nazori/llm"; CMP = ROOT / "nazori-ios/compare"
 sys.path[:0] = [str(L), str(ROOT / "nazori/common"), str(ROOT / "nazori/webapp"), str(CMP)]
 import torch; torch.set_num_threads(2)
 import data, new_run, score, ours as o

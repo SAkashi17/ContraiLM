@@ -1,12 +1,11 @@
 """errors: 読むだけの点検用の共通部品。プロジェクトの中には何も書かない。"""
 from __future__ import annotations
 
-import os
 import json
 import sys
 from pathlib import Path
 
-PROJ = Path(os.path.expanduser("~") + "/Downloads/人工知能演習/nazori/llm")
+PROJ = Path(__file__).resolve().parents[3] / "nazori/llm"
 RES = PROJ / "results" / "onestroke"
 OUT = Path("/private/tmp/claude-501/s/624378577884/scratchpad/onestroke/verify_run/errors")
 MODELS = {"A": "os1_eval_A.json", "B0": "os1_eval_B0.json", "Bllm": "os1_eval_Bllm_s1.json", "ctrl": "os1_eval_ctrl_s1.json",

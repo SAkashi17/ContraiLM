@@ -1,12 +1,11 @@
 """os1_compare_exp1.md の表の数字を、自分で出し直した値（recomputed.json）から作った文字列と 1 ますずつ比べる（読むだけ）。"""
 from __future__ import annotations
 
-import os
 import collections
 import json
 from pathlib import Path
 
-SRC = Path(os.path.expanduser("~") + "/Downloads/人工知能演習/nazori/llm/results/onestroke")
+SRC = Path(__file__).resolve().parents[3] / "nazori/llm/results/onestroke"
 OUT = Path(__file__).resolve().parent
 R = json.loads((OUT / "recomputed.json").read_text(encoding="utf-8"))
 plan = json.loads((SRC / "os1_plan.json").read_text(encoding="utf-8"))

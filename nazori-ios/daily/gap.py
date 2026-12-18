@@ -1,7 +1,7 @@
 """学習の文を替えたとき、日常の文・文集の文がどれだけ予測しやすくなるか（文字 4-gram、1 文字の驚き bit。小さいほど近い）。モデルの学習はしない。
   ~/venvs/nazori/bin/python -I -B gap.py [足す文の jsonl …]"""
 import json, math, random, re, sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 H = Path(__file__).resolve().parent; R = H.parents[1]
 load = lambda p: [json.loads(l)["surface"] for l in open(p, encoding="utf-8")]

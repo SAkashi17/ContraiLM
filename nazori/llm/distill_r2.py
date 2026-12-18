@@ -2,7 +2,6 @@
   python distill_r2.py --base results/distill/S_T.pt --dir results/distill2 [--u 0.5] -- <distill.py の引数>
   python distill_r2.py --base … --dir results/distill2 -- choose_u        # 10,000 文の候補で、1 位の読みがいちばん多く合う u を選ぶ（u.txt）"""
 import json, sys
-from pathlib import Path
 import numpy as np
 import distill as D
 

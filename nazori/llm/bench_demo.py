@@ -1,5 +1,5 @@
 """デモ用に、読む速さを測る（CPU と MPS、探し方ごと）。本物の 180 文から 24 文だけ。 python bench_demo.py。2026-12-17"""
-import json, sys, time
+import sys, time
 import torch
 import distill as D
 from decode import beam_decode

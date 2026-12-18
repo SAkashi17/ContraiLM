@@ -1,7 +1,6 @@
-import os
-import json, math, collections
+import json, math
 from pathlib import Path
-SRC = Path(os.path.expanduser("~") + "/Downloads/人工知能演習/nazori/llm/results/onestroke")
+SRC = Path(__file__).resolve().parents[3] / "nazori/llm/results/onestroke"
 ROLE_FILES = [("A", "os1_eval_A.json"), ("B0", "os1_eval_B0.json"), ("Bllm", "os1_eval_Bllm_s1.json"), ("ctrl", "os1_eval_ctrl_s1.json"), ("Bboth", "os1_eval_Bboth_s1.json"), ("ctlnew", "os1_eval_ctlnew_s1.json")]
 runs = {r: json.loads((SRC / f).read_text()) for r, f in ROLE_FILES}
 Z = 1.959963984540054

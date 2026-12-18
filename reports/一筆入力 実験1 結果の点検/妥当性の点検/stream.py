@@ -1,6 +1,7 @@
+from pathlib import Path
 import os, sys, itertools, time
 os.environ["HF_HUB_OFFLINE"] = "1"; os.environ["TRANSFORMERS_OFFLINE"] = "1"
-LLM = os.path.expanduser("~") + "/Downloads/人工知能演習/nazori/llm"
+LLM = str(Path(__file__).resolve().parents[3] / "nazori/llm")
 sys.path.insert(0, LLM)
 sys.dont_write_bytecode = True
 import numpy as np

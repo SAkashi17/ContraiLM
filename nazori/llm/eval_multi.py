@@ -183,7 +183,7 @@ def write_md(res: dict, path: Path) -> None:
          f"| 文 | {s['n_sent']}（確定 {s['n_confirmed']}） |",
          f"| **一度も消さず・やり直さずに確定**（一筆の「初回で確定」と比べる値） | {s['n_clean']}／{s['n_confirmed']} |",
          f"| 最初の線を消してなぞり直した文／「最初からやり直す」を押した回数 | {s['n_first_deleted']}／{s['n_restart']} |",
-         f"| 線の本数（確定した入力） | " + "、".join(f"{k} 本：{v} 文" for k, v in s["pieces"].items()) + " |",
+         "| 線の本数（確定した入力） | " + "、".join(f"{k} 本：{v} 文" for k, v in s["pieces"].items()) + " |",
          f"| 消した線 | {s['n_undone']} 本（{s['n_sent_with_undo']} 文） |",
          f"| タップの線・中断された線（確定した入力の中） | {s['n_tap']}・{s['n_interrupted']} |",
          f"| 画面が外した線（見た目だけのキー・指の跳ね返り）・確定を取り消した文 | {s['n_auto']}・{s['n_reopened']} |",

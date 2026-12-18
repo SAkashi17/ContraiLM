@@ -1,6 +1,5 @@
 """デモの読み方を選ぶ：開発用の合成 200 文（dev.pkl）で、幅と並べ方ごとの正解数と時間（R3_G＋LL1、MPS）。選び方：ていねいな読み方（α 0.25・幅 32）から 4 文を超えて減らない中で、いちばん速いもの。python tune_demo.py。2026-12-17"""
 import json, time
-import torch
 import distill as D, tune2_hit as H
 from decode import beam_decode
 from decode2 import decode_reading_first

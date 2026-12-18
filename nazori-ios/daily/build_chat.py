@@ -6,7 +6,6 @@
   - 評価に使う文（取り置き・これまでの収集・新しい 100 文）と同じ文は入れない。nazori/ は読むだけ。"""
 import glob, json, re, sys
 from collections import Counter
-from functools import lru_cache
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; N = ROOT / "nazori"
 sys.path[:0] = [str(N / "llm"), str(N / "common")]

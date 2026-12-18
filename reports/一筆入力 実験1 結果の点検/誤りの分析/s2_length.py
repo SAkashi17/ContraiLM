@@ -1,10 +1,9 @@
 """2. 文の長さごとの読みの一致と、m1・m2 の差の説明。"""
-import sys
 from collections import Counter, defaultdict
 
 import numpy as np
 
-from common import ORDER, load_all, load_sents, pct, table, wilson
+from common import ORDER, load_all, load_sents, pct, table
 
 D, META = load_all()
 sents = load_sents()

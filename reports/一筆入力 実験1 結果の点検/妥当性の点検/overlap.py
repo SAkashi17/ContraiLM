@@ -1,6 +1,6 @@
-import os
+from pathlib import Path
 import json, collections
-D = os.path.expanduser("~") + "/Downloads/人工知能演習/nazori/llm/data/"
+D = str(Path(__file__).resolve().parents[3] / "nazori/llm/data") + "/"
 def load(p): return [json.loads(l) for l in open(D + p, encoding="utf-8") if l.strip()]
 tr, te = load("sentences_train.jsonl"), load("sentences_test.jsonl")
 print("train", len(tr), "test", len(te))

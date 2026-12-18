@@ -2,7 +2,6 @@
   python short_run.py list｜ios｜judge      ios は DEVICE・LINESEND が要る。線の座標は一時フォルダにだけ置き、終わったら消す。"""
 import csv, json, sys
 from pathlib import Path
-import numpy as np
 HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE.parents[1] / "nazori/llm"), str(HERE.parents[1] / "nazori/common")]
 import data
 R = HERE / "results"; LIMIT = 12

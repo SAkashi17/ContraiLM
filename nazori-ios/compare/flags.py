@@ -1,7 +1,7 @@
 """線と文の印を、iOS の結果を見る前に固定する → flags.json（座標は書かない）。
 bad：正解の綴りを通っていない線（eval_pilot.line_check。s40 は文節ごとに見て、1 つでもあれば）。near：学習の文の読みとの、いちばん近い編集距離÷長さ。
 dup：同じキーが続く所があるか（ヘボン式）。out：iOS に入れるとき、画面の左の外に出る点があるか。"""
-import json, os, sys
+import json, sys
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import data

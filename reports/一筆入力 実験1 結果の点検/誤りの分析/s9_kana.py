@@ -2,9 +2,8 @@
 from collections import Counter, defaultdict
 from math import comb
 
-import numpy as np
 
-from common import ORDER, align, kana_to_romaji, load_all, load_sents, pct, table, wilson
+from common import ORDER, align, load_all, load_sents, pct, table, wilson
 
 D, META = load_all()
 sents = load_sents()

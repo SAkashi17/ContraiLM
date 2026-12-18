@@ -1,8 +1,7 @@
 """文の番号 → 評価用の文、6〜24 かな、near_train を、データから自分で出し直す（読むだけ）。"""
-import os
 import json, hashlib, collections
 from pathlib import Path
-LLM = Path(os.path.expanduser("~") + "/Downloads/人工知能演習/nazori/llm")
+LLM = Path(__file__).resolve().parents[3] / "nazori/llm"
 SRC = LLM / "results/onestroke"
 plan = json.loads((SRC / "os1_plan.json").read_text())
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()

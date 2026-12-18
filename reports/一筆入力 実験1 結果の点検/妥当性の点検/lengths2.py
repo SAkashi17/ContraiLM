@@ -1,7 +1,6 @@
-import os
 import json
 from pathlib import Path
-R = Path(os.path.expanduser("~") + "/Downloads/人工知能演習/nazori/llm/results/onestroke")
+R = Path(__file__).resolve().parents[3] / "nazori/llm/results/onestroke"
 def load(n):
     return [json.loads(l) for l in (R / f"os1_llm_{n}_s1_lengths.jsonl").read_text().splitlines() if l.strip()]
 L = {n: load(n) for n in ["Bllm", "ctrl", "Bboth", "ctlnew"]}

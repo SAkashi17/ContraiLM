@@ -1,13 +1,13 @@
-import os
+from pathlib import Path
 import json, sys
 sys.path.insert(0, "/private/tmp/claude-501/s/624378577884/scratchpad/onestroke/verify_run/audit")
-from load import load_all, R
+from load import load_all
 D = load_all()
 ca = D["A"]["check_against"]
 print({k: v for k, v in ca.items() if k != "rows"})
 for r in ca["rows"]:
     print("  ", {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()})
-ref = json.load(open(os.path.expanduser("~") + "/Downloads/人工知能演習/nazori/llm/results/llm_s3_small_en_mix_rw_fix_decode.json"))
+ref = json.load(open(str(Path(__file__).resolve().parents[3] / "nazori/llm/results/llm_s3_small_en_mix_rw_fix_decode.json")))
 print("ref keys:", list(ref.keys()), "alpha:", ref.get("alpha"))
 print("ref synth_test keys:", list(ref["synth_test"].keys()))
 print("ref synth_dev keys:", list(ref["synth_dev"].keys()))

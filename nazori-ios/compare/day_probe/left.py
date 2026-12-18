@@ -1,10 +1,10 @@
-import os
+from pathlib import Path
 import json,sys
 sys.dont_write_bytecode=True
-sys.path[:0]=[os.path.expanduser("~") + "/Downloads/人工知能演習/nazori-ios/compare"]
+sys.path[:0]=[str(Path(__file__).resolve().parents[3] / "nazori-ios/compare")]
 import new_run,score
 from collections import Counter
-I={i["id"]:i for i in new_run.load()}; big=json.load(open("big150.json")); W={r['id']:r for r in json.load(open(os.path.expanduser("~") + "/Downloads/人工知能演習/nazori/llm/results/new100/原因_S.json"))}
+I={i["id"]:i for i in new_run.load()}; big=json.load(open("big150.json")); W={r['id']:r for r in json.load(open(str(Path(__file__).resolve().parents[3] / "nazori/llm/results/new100/原因_S.json")))}
 cn=Counter()
 for r in map(json.loads,open("cands24.jsonl")):
     y=score.kata(I[r["id"]]["reading"]); best={}

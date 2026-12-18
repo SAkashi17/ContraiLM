@@ -1,4 +1,4 @@
-import json, sys, itertools, collections
+import json, sys, itertools
 sys.path.insert(0, "../compare"); import score; k = score.kata
 def load(n): return json.load(open(f"work/lex_{n}.json"))
 def order(x, g, w, A=.25):

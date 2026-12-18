@@ -8,7 +8,6 @@
 """
 from __future__ import annotations
 
-import os
 import argparse
 import json
 import sys
@@ -16,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-LLM = Path(os.path.expanduser("~") + "/Downloads/人工知能演習/nazori/llm")
+LLM = Path(__file__).resolve().parents[2] / "nazori/llm"
 sys.path.insert(0, str(LLM))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import eval_pilot as ep  # noqa: E402

@@ -12,7 +12,6 @@ from eval_pilot import spellings
 from encoder import load_encoder
 import feats
 from feats import featurize, SYM2ID
-from scipy.stats import binomtest
 col=lambda s:"".join(c for i,c in enumerate(s) if i==0 or s[i-1]!=c)
 def edit(p,g):
     D=np.zeros((len(p)+1,len(g)+1),int); D[:,0]=range(len(p)+1); D[0]=range(len(g)+1)

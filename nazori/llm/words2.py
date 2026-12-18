@@ -1,6 +1,5 @@
 """単語の新しい物差し（決め方は results/words2/決め方.md）。 python words2.py 名前=重み …  出力 results/words2/<名前>.json（1 個ずつの合否と、出した読み）。2026-12-17"""
 import itertools, json, sys
-import torch
 sys.dont_write_bytecode = True
 import distill as D
 from decode import beam_decode

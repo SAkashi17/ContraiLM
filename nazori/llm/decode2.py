@@ -22,7 +22,7 @@ import numpy as np
 import torch
 
 from decode import CTCGuide, split_text
-from swipe_llm import SEP_OUT, pad_feats
+from swipe_llm import pad_feats
 
 
 def _step(model, out, cache, live, device):

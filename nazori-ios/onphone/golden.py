@@ -1,6 +1,6 @@
 """答え合わせの見本。 python golden.py synth|real  → work/golden_<組>.json（real は本人の線なので、Mac の外に出さない。アプリにも入れない）
 1 文：線（学習の配置）、線ごとの特徴の数と合計、読み取り部の対数確率（先頭の線だけ）、LLM に入れる列、答え（Q5_K_M、幅 8）"""
-import itertools, json, sys
+import json, sys
 from pathlib import Path
 import numpy as np, torch
 H = Path(__file__).resolve().parent; N = H.parents[1] / "nazori"; sys.path[:0] = [str(N / "llm"), str(N / "common"), str(H.parent / "compare"), str(H)]

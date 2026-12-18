@@ -2,7 +2,6 @@
   python rerank_new100.py    → results/new100/選び直し.{json,md}"""
 import json, os, sys
 from pathlib import Path
-import numpy as np
 sys.dont_write_bytecode = True
 os.environ.setdefault("HF_HUB_OFFLINE", "1"); os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 HERE = Path(__file__).resolve().parent; CMP = HERE.parents[1] / "nazori-ios" / "compare"; OUT = HERE / "results" / "new100"

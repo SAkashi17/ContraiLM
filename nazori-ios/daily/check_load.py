@@ -1,8 +1,7 @@
-import os
 import sys; from pathlib import Path
 sys.dont_write_bytecode=True
-R=Path(os.path.expanduser("~") + "/Downloads/人工知能演習"); sys.path[:0]=[str(R/"nazori/llm"),str(R/"nazori/common")]
-import itertools, torch, onestroke as os1
+R=Path(__file__).resolve().parents[2]; sys.path[:0]=[str(R/"nazori/llm"),str(R/"nazori/common")]
+import itertools, onestroke as os1
 os1.DATA=R/"nazori-ios/daily/out"
 c=os1.load_corpus("train","d50"); print("文",len(c.sents),"単語",len(c.words))
 import inspect; print(inspect.signature(os1.MixedFormSamples.__init__))

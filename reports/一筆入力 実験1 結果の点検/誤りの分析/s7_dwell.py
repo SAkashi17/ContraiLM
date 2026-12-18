@@ -14,7 +14,6 @@ os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 sys.dont_write_bytecode = True
 
 import jaconv
-import numpy as np
 
 from common import PROJ, align, kana_to_romaji, load_all, load_sents, pct, table
 

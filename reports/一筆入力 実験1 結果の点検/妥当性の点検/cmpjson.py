@@ -1,7 +1,6 @@
-import os
 import json
 from pathlib import Path
-R = Path(os.path.expanduser("~") + "/Downloads/人工知能演習/nazori/llm/results/onestroke")
+R = Path(__file__).resolve().parents[3] / "nazori/llm/results/onestroke"
 c = json.loads((R / "os1_compare_exp1.json").read_text())
 print(list(c.keys()))
 for k in c:

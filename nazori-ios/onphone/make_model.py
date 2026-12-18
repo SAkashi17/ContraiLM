@@ -3,7 +3,6 @@
 平均は、差分（LoRA）を足し込んだあとの言語モデルと、つなぎ部・区切りで取る。"""
 import runpy, shutil, subprocess, sys
 from pathlib import Path
-import torch
 H = Path(__file__).resolve().parent; L = H.parents[1] / "nazori/llm"; sys.path[:0] = [str(L), str(L.parent / "common")]
 import distill as D
 name, enc, W = sys.argv[1], Path(sys.argv[2]).resolve(), [(a.split("=") + ["1"])[:2] for a in sys.argv[3:]]; tot = sum(float(w) for _, w in W); out = H / "work/models" / name

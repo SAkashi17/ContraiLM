@@ -1,7 +1,7 @@
 """「隣のキー」の読み違いは、指の位置の決まったずれのせいか（学習なし）。2026-12-16
  (1) キーごとに、指がいちばん近づいた点の、キーの中心からのずれ（中央値）。(2) 線全体を (dx, dy) ずらして読み取り部 C に読ませた文字の誤り。
  ずらす量は前の線 281 本で選び、新しい 100 文の線で 1 回確かめる。線の座標は書き出さない。"""
-import collections, os, sys
+import collections, sys
 from pathlib import Path
 import numpy as np, torch
 sys.dont_write_bytecode = True; HERE = Path(__file__).resolve().parent; CMP = HERE.parents[1] / "nazori-ios" / "compare"

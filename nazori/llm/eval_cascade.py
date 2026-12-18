@@ -27,7 +27,6 @@ from pathlib import Path
 import jaconv
 import numpy as np
 import torch
-import torch.nn.functional as F
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
@@ -38,7 +37,7 @@ from encoder import Corpus, load_encoder  # noqa: E402
 from eval_ctc import CTCLexiconDecoder  # noqa: E402
 from eval_llm import cer, load_sentence_trials  # noqa: E402
 from finetune_real import predict  # noqa: E402
-from kana_romaji import _BASE, _SMALL_VOWEL_COMBOS, _SMALL_VOWEL_COMBOS_KUN, _SMALL_Y, _VOWELS, _YOON_HEP, _YOON_KUN, _YOON_ROWS, kana_to_romaji  # noqa: E402
+from kana_romaji import _BASE, _SMALL_VOWEL_COMBOS, _SMALL_VOWEL_COMBOS_KUN, _SMALL_Y, _VOWELS, _YOON_HEP, _YOON_ROWS, kana_to_romaji  # noqa: E402
 from lexicon import Entry  # noqa: E402
 from swipe_llm import PROMPT, SEP_OUT, ZENZ, load_tokenizer, synth_sentence  # noqa: E402
 from synth2 import DwellConfig  # noqa: E402

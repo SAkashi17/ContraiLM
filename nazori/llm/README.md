@@ -513,4 +513,42 @@ bash run_stitch_lm.sh                          # VM：言語モデルの側を�
 | `eval_gboard_type.py` | Gboard と同じ作りの方式（読み取り部＋文節の辞書＋n-gram）を、ContraiLM と同じ読み取り部・同じ 40 文で測る（2026-12-17） |
 | `test_onestroke.py`・`test_backcompat.py` | 一筆入力の実験 1 の自己検査と、後方互換の検査（控えのプログラムと比べる） |
 
+### 2026-12-16 からあとに足したもの
+
+どれも、結果を見る前に決め方を `results/<名前>/決め方.md` に書いてから動かした（`results/` はこのリポジトリに入っていない）。使い方は各ファイルの先頭にある。
+
+| ファイル | 内容 |
+|---|---|
+| **新しい 100 文と、本物の線での確かめ** | |
+| `eval_new100.py` | 新しい 100 文（`nazori-ios/compare/new_data`）で、モデルどうしと iOS 標準の読みを比べる（`check`・`run`・`judge`） |
+| `enc_new100.py`・`why_wrong.py` | 同じ 100 文を、読み取り部だけで読んだときの文字の誤りと、外れた文の最初の原因 |
+| `rerank_new100.py` | S の候補を、大きい LLM（llm-jp-3-150m）で選び直す |
+| `eval_real.py`・`wide.py` | iPhone で集めた本物の線（続けて・一筆）を読んで並べる。`wide.py` は新しい読み方（幅 32）で本物の 180 文を読む |
+| **大きい LLM の選び直しを覚えさせる（蒸留）** | |
+| `distill.py`・`distill_judge.py` | 選び直しの力をモデルに覚えさせる学習と、その採点 |
+| `distill_r2.py`・`distill_x.py`〜`distill_x4.py` | `distill.py` を、2 周目・別の読み取り部・別の学習の文・前の文つきで使うための薄い入口 |
+| `teacher_size.py` | 先生（大きい LLM）の大きさで、選び直しの伸びしろが変わるか |
+| **読み取り部の学習の工夫** | |
+| `train_pairs.py` | 止まった時間だけが違う線の組を混ぜて学習する |
+| `train_joint.py`・`joint_x.py` | 読み取り部の固定をはずし、言語モデルの側と一緒に学習する |
+| `train_enc_more.py`・`train_enc_corpus.py` | `train_encoder_os.py` の入口：大きい読み取り部や、学習の線を広くずらす試し（`NAZORI_AUG=wide`）／別の学習の文で学習する |
+| `finetune_sent.py`・`person_eval.py` | 本人の文の線で読み取り部を少しだけ追加学習し、学習に使っていない文で測る |
+| `soup.py`・`ens_eval.py` | 重みの平均と、読み取り部を複数使う読み方 |
+| **読み方（探し方）の設定** | |
+| `tune_T.py`・`verify_T.py` | 読み方の設定を合成の文で選び、別の文で確かめる |
+| `tune2.py`・`tune2_hit.py`・`tune_demo.py`・`bench_demo.py` | 速い探し方の試しと、デモ用の設定・速さ |
+| `words2.py` | 単語での物差し |
+| **止まりと、指の位置のずれ** | |
+| `dwell_rescore.py` | 止まった時間を、候補を選ぶときに直接使う（学習なし） |
+| `shift_check.py`・`shift_sent.py` | 隣のキーへの読み違いが、指の位置の決まったずれのせいかを調べる |
+| **日常の文・会話・前の文** | |
+| `day_judge.py` | 日常の文を混ぜた学習（D1）を S と比べる |
+| `conv_eval.py`・`conv_judge.py` | 短い言葉と会話の文の物差しと、会話の文を混ぜた学習の判定 |
+| `ctx_model.py`・`ctx_eval.py` | 前の文（入力欄のカーソルより前）をモデルに渡す部品と、それが手がかりになるかの物差し |
+| `kkc_eval.py` | なぞりの学習をしたモデルが、もとの「かな → 漢字かな交じり文」の変換にも使えるか（iPhone のふつうのローマ字入力のため） |
+| **道具** | |
+| `cmp.py` | 読んだ結果どうしを並べて比べる |
+| `run_night3.sh`〜`run_night15.sh`、`run_pairs.sh`・`run_distill*.sh`・`run_day.sh`・`run_ctx.sh`・`run_dwell.sh`・`run_cap.sh`・`run_enc_vm.sh`、`vm_sync_distill.sh` | VM や Mac で続けて回した実験の手順。先頭の数行に、何のための計算か・決め方の場所・動かし方がある |
+| `run_precheck2.sh`・`run_precheck3.sh` | 事前検証（`run_precheck.sh`）の続き |
+
 zenz-v2.5 は CC BY-SA 4.0。LoRA の重みを配布する場合は同じライセンスを継承する。

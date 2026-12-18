@@ -1,7 +1,7 @@
 """4. 外れた文の誤りの大きさ・種類・位置。かなの単位と、キー（ローマ字の綴り）の単位の両方で見る。"""
-import os
+from pathlib import Path
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 
 import jaconv
 import numpy as np
@@ -10,7 +10,7 @@ from common import ORDER, align, kana_to_romaji, load_all, load_sents, pct, tabl
 
 D, META = load_all()
 sents = load_sents()
-sys.path.insert(0, os.path.expanduser("~") + "/Downloads/人工知能演習/nazori/webapp")
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "nazori/webapp"))
 PAIRS = [("きて", "きって", "促音"), ("いて", "いって", "促音"), ("おと", "おっと", "促音"), ("さか", "さっか", "促音"), ("いた", "いった", "促音"),
          ("おばさん", "おばあさん", "長音"), ("おじさん", "おじいさん", "長音"), ("ゆき", "ゆうき", "長音"), ("とる", "とおる", "長音"), ("とり", "とおり", "長音"),
          ("きた", "きった", "促音"), ("もと", "もっと", "促音"), ("じけん", "じっけん", "促音"), ("また", "まった", "促音"), ("している", "しっている", "促音"),

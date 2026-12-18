@@ -1,5 +1,5 @@
 """T の検証（Mac、学習なし）。決め方は results/verify_T/決め方.md。 python verify_T.py words|beam|quant。線の座標は書かない。2026-12-16"""
-import json, os, sys, time
+import json, sys, time
 from pathlib import Path
 import numpy as np
 sys.dont_write_bytecode = True; HERE = Path(__file__).resolve().parent; OUT = HERE / "results/verify_T"

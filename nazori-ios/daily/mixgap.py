@@ -1,5 +1,4 @@
 import json, random, re, sys
-from collections import Counter
 from pathlib import Path
 H = Path(__file__).resolve().parent; sys.path.insert(0, str(H)); import gap
 J = lambda p: [json.loads(l) for l in open(p, encoding="utf-8")]

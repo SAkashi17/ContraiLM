@@ -2,12 +2,11 @@
   python train_joint.py --enc results/st_enc_stitcho_rw.pt --base results/distill/S_T.pt --cands results/distill --dir results/joint --name J1
 出力：<dir>/<name>.pt（つなぎ部と LoRA）と <dir>/<name>_enc.pt（読み取り部。distill_x.py の --enc に渡せる）
 損失 ＝ 今まで通りの学習（CE）＋ 候補の KL（T と同じ）＋ 単語を保つ項（T と同じ）＋ 読み取り部の CTC（正解の綴り）。読み取り部の学習率は、ほかより小さくする。"""
-import argparse, json, math, random, sys, time
-from pathlib import Path
+import argparse, json, math, random, time
 import numpy as np, torch
 import distill as D
 from feats import encode_raw, featurize
-from onestroke import MAX_CTX, N_PROMPT, TRAIN_FORMS, MergeOpts, MixedFormSamples, dev_set_forms, length_reason, load_corpus, parse_mix, synth_fns, synth_form, _pick
+from onestroke import TRAIN_FORMS, MergeOpts, MixedFormSamples, dev_set_forms, length_reason, load_corpus, parse_mix, synth_fns, synth_form, _pick
 from swipe_llm import SEP_OUT, STACK, load_tokenizer, pad_feats, target_ids
 from torch.utils.data import DataLoader, get_worker_info
 

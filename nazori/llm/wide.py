@@ -1,6 +1,6 @@
 """新しい読み方（α 0.25、幅 32）で本物の 180 文を読み、<名前>_wide.json に残す。python wide.py 名前 読み取り部 重み …（3 つずつ）。2026-12-17"""
 import json, sys
-import numpy as np, torch
+import torch
 import distill as D
 from decode import beam_decode
 from feats import featurize

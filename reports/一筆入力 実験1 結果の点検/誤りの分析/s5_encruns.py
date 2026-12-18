@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
-from common import ORDER, align, kana_to_romaji, load_all, load_sents, pct, table
+from common import align, kana_to_romaji, load_all, load_sents, pct, table
 
 D, META = load_all()
 sents = load_sents()

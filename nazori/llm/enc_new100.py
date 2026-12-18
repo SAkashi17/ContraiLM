@@ -1,5 +1,5 @@
 """新しい 100 文の線を、読み取り部だけで読んだ文字の誤り（決め方は results/enc_long/決め方.md）。 python enc_new100.py C1=重み L1=重み …  前半と後半を組にして差を出す。2026-12-16"""
-import os, sys
+import sys
 from pathlib import Path
 import numpy as np, torch
 sys.dont_write_bytecode = True; HERE = Path(__file__).resolve().parent

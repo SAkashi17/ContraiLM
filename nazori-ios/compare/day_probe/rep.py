@@ -1,7 +1,7 @@
-import os
+from pathlib import Path
 import json, sys
 sys.dont_write_bytecode = True
-sys.path[:0] = [os.path.expanduser("~") + "/Downloads/人工知能演習/nazori-ios/compare"]
+sys.path[:0] = [str(Path(__file__).resolve().parents[3] / "nazori-ios/compare")]
 import new_run, score
 I = {i["id"]: i for i in new_run.load()}; big = json.load(open("big150.json"))
 def run(C, name):

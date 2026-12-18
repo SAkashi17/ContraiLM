@@ -1,7 +1,6 @@
 """報告用の表と、追加の確かめ（読むだけ）。rows から直接計算する。eval_onestroke.py は import しない。"""
 from __future__ import annotations
 
-import os
 import collections
 import json
 import math
@@ -11,8 +10,8 @@ from pathlib import Path
 
 from scipy import stats
 
-SRC = Path(os.path.expanduser("~") + "/Downloads/人工知能演習/nazori/llm/results/onestroke")
-LOG = Path(os.path.expanduser("~") + "/Downloads/人工知能演習/nazori/llm/results/os1_all.out")
+SRC = Path(__file__).resolve().parents[3] / "nazori/llm/results/onestroke"
+LOG = Path(__file__).resolve().parents[3] / "nazori/llm/results/os1_all.out"
 OUT = Path(__file__).resolve().parent
 ROLE_FILES = [("A", "os1_eval_A.json"), ("B0", "os1_eval_B0.json"), ("Bllm", "os1_eval_Bllm_s1.json"),
               ("ctrl", "os1_eval_ctrl_s1.json"), ("Bboth", "os1_eval_Bboth_s1.json"), ("ctlnew", "os1_eval_ctlnew_s1.json")]
