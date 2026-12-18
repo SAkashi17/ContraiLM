@@ -1,0 +1,58 @@
+# 載せるものだけを選ぶ（ここに挙げていないものは、すべて無視）
+/*
+!/.gitignore
+!/README.md
+!/nazori/
+!/nazori-ios/
+!/reports/
+
+# どこでも除くもの
+.DS_Store
+__pycache__/
+*.pyc
+xcuserdata/
+*.xcuserstate
+*.log
+
+# 合言葉・鍵（段階②のサーバーの key.txt など）
+key.txt
+*.key
+*.pem
+.env
+
+# データ・結果・モデル（本人のなぞりの記録を含む）
+data/
+data_*/
+results/
+*.jsonl
+*.gguf
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.npz
+*.npy
+*.zip
+*.mp4
+
+# nazori-ios：モデル・ビルド結果・控え
+/nazori-ios/Model/
+/nazori-ios/build_device/
+/nazori-ios/build_sim/
+/nazori-ios/控え_段階3_*/
+/nazori-ios/控え_モデル_*/
+/nazori-ios/compare/new_data/
+/nazori-ios/compare/day_probe/*.json
+
+# nazori-ios/onphone：外から取ってきたもの（llama.cpp・gguf）と作業の出力
+/nazori-ios/onphone/llama/
+/nazori-ios/onphone/pylib/
+/nazori-ios/onphone/dl_*/
+/nazori-ios/onphone/xcframework/
+/nazori-ios/onphone/work/
+
+# nazori-ios/daily：学習用の文（Tatoeba・zenz などの元データ）と出力
+/nazori-ios/daily/out/
+/nazori-ios/daily/raw/
+/nazori-ios/daily/chat_dropped.txt

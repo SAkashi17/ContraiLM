@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>一筆で一文 ｜ 日本語なぞり入力</title>
+<!-- Codex の試しの画面（pilot/index.html、sha256 ea0fe6c9…）に、記録を Mac へ送る部分を足したもの。作り方は webapp/build_onestroke_pilot.py。このファイルは直接書き換えない -->
+<style>
+:root {color-scheme:light;--ink:#142c35;--muted:#536871;--accent:#006e62;--wash:#e3f4ee;--rule:#d9e4e4;--rust:#a64225}
+* {box-sizing:border-box}
+body {margin:0;background:#f5f8f8;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+main {width:min(100%,660px);margin:auto;padding:max(env(safe-area-inset-top),14px) max(env(safe-area-inset-right),16px) max(env(safe-area-inset-bottom),24px) max(env(safe-area-inset-left),16px)}
+[hidden] {display:none!important}
+h1,h2,p {margin:0}
+h1 {font-size:clamp(27px,6vw,34px);line-height:1.45;margin:22px 0 8px;letter-spacing:.01em}
+h2 {font-size:17px}
+header,.spread,.inline {display:flex;align-items:center;gap:10px}
+header,.spread {justify-content:space-between}
+header {padding:0 0 14px;border-bottom:1px solid var(--rule);font-size:14px;font-weight:600}
+.brand {display:flex;align-items:center;gap:8px}
+.brand svg {width:30px;height:30px}
+.tag {background:var(--wash);color:var(--accent);padding:3px 10px;border-radius:16px;font-weight:600;font-size:13px}
+.sub {font-size:14px;color:var(--muted)}
+.panel {background:white;border-radius:18px;padding:18px;border:1px solid var(--rule)}
+.actions {display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button,input {font:inherit;color:inherit}
+button {border:1px solid #bdcecf;border-radius:12px;background:#fff;padding:11px 12px;min-height:48px;font-weight:600;cursor:pointer;touch-action:manipulation}
+button:enabled:active {transform:translateY(1px)}
+button:focus-visible,input:focus-visible {outline:3px solid #e37b39;outline-offset:3px}
+button:disabled {opacity:.5;cursor:default}
+.cta {background:var(--accent);color:white;border-color:var(--accent)}
+.export {width:100%;color:var(--accent)}
+.full {grid-column:1/-1}
+#start {width:100%;margin-top:12px}
+#pid {width:100px;border:1px solid #b3c5c6;border-radius:9px;padding:8px 12px;text-align:center;letter-spacing:.06em;background:white}
+#intro .panel {margin:18px 0}
+#intro ol {margin:10px 0 0;padding-left:1.45em}
+li {padding-left:3px}
+li+li {margin-top:6px}
+li::marker {color:var(--accent);font-weight:bold}
+#intro .sub {margin-top:9px}
+#startError,#saveNote,.warn {color:var(--rust);font-size:14px}
+#task {display:flex;flex-direction:column;gap:14px;margin-top:18px}
+progress {display:block;width:100%;height:6px;border-radius:4px;overflow:hidden;appearance:none;border:none;margin-top:10px;accent-color:var(--accent);background:#dbe6e5}
+progress::-webkit-progress-bar {background:#dbe6e5}
+progress::-webkit-progress-value {background:var(--accent)}
+#prompt {display:flex;justify-content:center;flex-direction:column;gap:6px;min-height:155px}
+#text {font-size:clamp(22px,4.8vw,30px);font-weight:650;line-height:1.45;line-break:strict}
+#reading {font-size:clamp(16px,3.5vw,20px);color:var(--accent);line-height:1.6;letter-spacing:.03em}
+#state {min-height:3.1em;font-size:15px;line-height:1.5}
+#pad {margin-inline:-10px}
+canvas {display:block;width:100%;height:auto;aspect-ratio:10.5/4.05;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:9px;box-shadow:0 1px 2px #0001;cursor:crosshair}
+#controls {min-height:110px}
+#confirm {font-size:17px}
+#foot {border-top:1px solid var(--rule);margin-top:12px;padding-top:13px}
+#saveNote {margin-top:6px}
+html,body {overscroll-behavior:none}
+#saveNote {min-height:4.8em}
+#preflight {color:var(--rust);font-size:14px;min-height:1.6em}
+#syncNote {margin-bottom:8px;min-height:8em}
+#resend {margin-bottom:8px}
+#resend.off {visibility:hidden}
+fieldset {border:1px solid var(--rule);border-radius:12px;margin:12px 0;padding:8px 14px 10px;background:white}
+legend {font-size:14px;color:var(--muted);padding:0 6px}
+fieldset label {display:block;padding:7px 0}
+fieldset input {margin-right:8px}
+#stats {display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+#stats b {display:block;font-size:24px;font-weight:600}
+@media(min-width:690px) {main{padding-top:36px}#prompt{min-height:175px}#task{gap:20px}#pad{margin:0}}
+@media(max-width:420px) {main{padding-inline:12px}#pad{margin-inline:-7px}.panel{padding:14px}#controls button{padding-inline:6px;font-size:15px}}
+@media(max-height:730px) {main{padding-top:max(env(safe-area-inset-top),8px)}header{padding-bottom:8px}#task{margin-top:10px;gap:9px}#prompt{min-height:118px;padding:10px 12px}#text{font-size:21px}#foot{padding-top:8px;margin-top:6px}#controls{min-height:98px}button{padding:8px;min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="#006e62"/><path d="M6 21Q11 6 14 14T20 18L26 9" stroke="white" stroke-linecap="round" stroke-width="2.3"/><circle cx="25.5" cy="9" r="3" fill="#f4c17e"/></svg>
+日本語なぞり入力</div>
+<span class="tag">動作確認用</span>
+</header>
+<noscript>JavaScript を有効にしたブラウザでこのファイルを開いてください。</noscript>
+<section id="intro">
+<h1>一筆で一文</h1>
+<p>スマホのキーボードで、指を離さずに一文をなぞります。練習は2文、そのあとに長さの違う12文が続きます。</p>
+<div class="panel">
+<h2>なぞり方</h2>
+<ol>
+<li>表示された読みを、いつものローマ字の綴りで入力します。「は」と「を」は表示どおりです。</li>
+<li>最初のキーに指を置き、最後までひと続きになぞります。パソコンではマウスをドラッグします。</li>
+<li>指を離して線を確認し、確定します。途中で離れたら、その文の最初からやり直せます。</li>
+<li>ふだん文章を打つつもりで、できるだけ速くなぞってください。キーから多少ずれても、最後までなぞれていれば確定してください（きれいになぞり直す必要はありません）。</li>
+</ol>
+</div>
+<div class="spread">
+<label for="pid">参加者ID <span class="sub">（例 P01）</span></label>
+<input id="pid" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="4" placeholder="P01" aria-describedby="startError">
+</div>
+<fieldset><legend>なぞる指（最後まで同じ指で）</legend>
+<label><input type="radio" name="finger" value="one_thumb"> 片手の親指</label>
+<label><input type="radio" name="finger" value="index"> 人差し指</label>
+<label><input type="radio" name="finger" value="other"> その他</label>
+</fieldset>
+<p id="startError" role="alert"></p>
+<p id="preflight" role="status"></p>
+<p class="sub">名前は入力しないでください。記録するのはID、なぞる指、軌跡と時間、入力方法、キー寸法、やり直しを含む操作履歴、端末の種類（ブラウザの情報）です。</p>
+<p class="sub">記録は、なぞるたびに、このページを配っている Mac に送ります（同じ Wi-Fi の中だけで、外には送りません）。途中でも終了できます。送れていないときは、画面の下に赤い表示が出ます。ページを読み込み直すと最初からになるので、終わるまで読み込み直さないでください。</p>
+<button id="start" class="cta">練習を始める</button>
+<p class="sub">軌跡の記録専用です。文字認識や採点は行いません。</p>
+</section>
+<section id="task" hidden>
+<div>
+<div class="spread"><h2 id="stage"></h2><span id="progressLabel" class="sub"></span></div>
+<progress id="progress" aria-label="確定済みの文数" max="14" value="0"></progress>
+</div>
+<div id="prompt" class="panel" aria-live="polite">
+<p id="text"></p><p id="reading"></p>
+</div>
+<p id="state" role="status"></p>
+<div id="pad"><canvas id="keys" aria-label="ローマ字キーボード。1本の指で一文の最初から最後までなぞってください。"></canvas></div>
+<div id="controls">
+<div class="actions" id="review" hidden>
+<button class="cta full" id="confirm">この線で確定</button>
+<button id="cut">途中で離れた</button><button id="again">ほかの理由で再入力</button>
+</div>
+<div id="guide"><div class="spread"><span class="sub">QWERTY</span><span id="count" class="sub"></span></div>
+<p class="sub">なぞり終わると確定ボタンが表示されます。</p></div>
+</div>
+</section>
+<section id="done" hidden>
+<h1>12文を入力しました</h1>
+<p>記録を Mac に送っています。<b>下に「全部の記録が Mac に届きました」と出るまで、このページを閉じないでください。</b>念のため、下のボタンからこの端末にも保存できます。</p>
+<div class="panel" id="stats">
+<div>試行の総数<b id="trials"></b></div>
+<div>やり直し<b id="retried"></b></div>
+</div>
+<p class="sub">数値は練習を除く12文の集計です。</p>
+</section>
+<footer id="foot" hidden>
+<p id="syncNote" class="sub" role="status"></p>
+<button class="export off" id="resend">Mac にもう一度送る</button>
+<button class="export" id="save" disabled>途中の記録を保存（JSON）</button>
+<p id="saveNote" role="status"></p>
+</footer>
+</main>
+<script type="application/json" id="stimuli">
+[["P01","practice","手を洗う","てをあらう"],["P02","practice","赤い傘を借りた","あかいかさをかりた"],["S01","short","窓を開けた","まどをあけた"],["M01","medium","庭の花に水をやる","にわのはなにみずをやる"],["L01","long","帰り道に駅前でパンを買った","かえりみちにえきまえでぱんをかった"],["M02","medium","切手を二枚買ってきた","きってをにまいかってきた"],["L02","long","新しい靴で川沿いを歩こう","あたらしいくつでかわぞいをあるこう"],["S02","short","鳥が鳴いた","とりがないた"],["L03","long","明日の朝は早起きして海に行く","あしたのあさははやおきしてうみにいく"],["S03","short","坂を上った","さかをのぼった"],["M03","medium","大きな犬と走った","おおきないぬとはしった"],["S04","short","本を貸して","ほんをかして"],["L04","long","校庭で友達と一緒に写真を撮った","こうていでともだちといっしょにしゃしんをとった"],["M04","medium","隣の席に座った","となりのせきにすわった"]]
+</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const stimuli = JSON.parse(el("stimuli").textContent);
+const canvas = el("keys"), ctx = canvas.getContext("2d");
+const rows = ["qwertyuiop","asdfghjkl-","zxcvbnm"], offsets = [0,0.5,1.5];
+const cols = 10.5, aspect = 1.35;
+const layout = "qwerty-v1";
+const round = x => Math.round(x * 1e6) / 1e6;
+const pos = x => Math.round(x * 1e4) / 1e4;
+let session = null, index = 0, sessionStart = 0;
+let active = null, pending = null, dirty = false;
+let frame = 0, saves = 0;
+
+function timeOf(ev) {
+  const now = performance.now();
+  return Number.isFinite(ev?.timeStamp) && ev.timeStamp > 0 &&
+    Math.abs(ev.timeStamp - now) < 60000 ? ev.timeStamp : now;
+}
+function sinceStart(time) {
+  return round(Math.max(0, (time - sessionStart) / 1000));
+}
+function geometry(rect) {
+  const keyW = rect.width / cols, keyH = keyW * aspect;
+  return {layout, cols, aspect, cssW:rect.width, cssH:rect.height, keyW, keyH};
+}
+function draw() {
+  if (el("task").hidden) return;
+  const g = geometry(canvas.getBoundingClientRect());
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.round(g.cssW * dpr), h = Math.round(g.cssH * dpr);
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle = "#dae3e6";
+  ctx.fillRect(0,0,g.cssW,g.cssH);
+  const W = g.keyW, H = g.keyH, gap = W * 0.058;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = "500 " + Math.round(W * 0.46) + "px -apple-system, sans-serif";
+  rows.forEach((letters,r) => {
+    [...letters].forEach((letter,c) => {
+      const x = (c + offsets[r]) * W, y = r * H;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x+gap, y+gap, W-2*gap, H-2*gap, W*0.12);
+      else ctx.rect(x+gap,y+gap,W-2*gap,H-2*gap);
+      ctx.fill();
+      ctx.fillStyle = "#18333b";
+      ctx.fillText(letter === "-" ? "ー" : letter.toUpperCase(),x+W/2,y+H/2);
+    });
+  });
+  const points = (active?.row || pending)?.points;
+  if (!points?.length) return;
+  const xy = p => [(p[0]+0.5)*W,(p[1]+0.5)*H];
+  ctx.lineCap = ctx.lineJoin = "round";
+  ctx.strokeStyle = "rgba(0,122,106,0.58)";
+  ctx.lineWidth = Math.max(3, W * 0.12);
+  ctx.beginPath();
+  ctx.moveTo(...xy(points[0]));
+  for (const p of points) ctx.lineTo(...xy(p));
+  ctx.stroke();
+  ctx.fillStyle = "#d05721";
+  ctx.beginPath();
+  ctx.arc(...xy(points[points.length-1]),W * 0.15,0,2*Math.PI);
+  ctx.fill();
+}
+function scheduleDraw() {
+  if (!frame) frame = requestAnimationFrame(() => { frame = 0; draw(); });
+}
+function notice(message,warning=false) {
+  el("state").textContent = message;
+  el("state").classList.toggle("warn",warning);
+}
+function controls() {
+  el("review").hidden = !pending;
+  el("guide").hidden = !!pending;
+  el("save").disabled = !!active || !session.attempts.length;
+  el("confirm").textContent = index === stimuli.length-1 ? "この線で確定して終了" :
+    index === 1 ? "この線で確定して試行へ" : "この線で確定して次へ";
+}
+function promptNext() {
+  const finished = index === stimuli.length;
+  session.completed = finished;
+  el("done").hidden = !finished;
+  el("task").hidden = finished;
+  el("progress").value = index;
+  el("saveNote").textContent = "";
+  controls();
+  if (finished) {
+    const trial = session.attempts.filter(t => t.phase === "trial");
+    el("trials").textContent = trial.length + " 回";
+    el("retried").textContent = trial.filter(t => t.status === "retry").length + " 回";
+    el("save").textContent = "すべての記録を保存（JSON）";
+    window.scrollTo(0,0);
+    return;
+  }
+  const [,kind,text,reading] = stimuli[index];
+  const practice = kind === "practice";
+  el("stage").textContent = practice ? "練習" : "一筆入力";
+  el("progressLabel").textContent = practice ? (index+1)+" / 2 文" : (index-1)+" / 12 文";
+  el("text").textContent = text;
+  el("reading").textContent = reading;
+  el("count").textContent = "1 回目";
+  notice(practice ? "指を置くと記録が始まります。一文をひと続きでなぞってください。" :
+    "読みを確認し、最後の文字まで指を離さずになぞってください。");
+  draw();
+}
+
+el("start").onclick = () => {
+  if (session) return;
+  const pid = el("pid").value.trim().toUpperCase();
+  if (pid && !/^P[0-9]{2,3}$/.test(pid)) {
+    el("startError").textContent = "ID は P と数字2〜3桁で入力するか、空欄にしてください。";
+    return;
+  }
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const id = Array.from(bytes, n => n.toString(16).padStart(2,"0")).join("");
+  sessionStart = performance.now();
+  session = {schema:"nazori-one-stroke-v1",session_id:id,pid,layout,completed:false,attempts:[]};
+  el("intro").hidden = true;
+  el("foot").hidden = false;
+  window.scrollTo(0,0);
+  promptNext();
+};
+function append(ev) {
+  const {row,rect,t0} = active;
+  const t = round(Math.max(0,(timeOf(ev)-t0)/1000));
+  const prev = row.points[row.points.length-1];
+  if (prev && t <= prev[2]) return;
+  if (!Number.isFinite(ev.clientX) || !Number.isFinite(ev.clientY)) return;
+  const x = (ev.clientX-rect.left)/row.canvas.keyW - 0.5;
+  const y = (ev.clientY-rect.top)/row.canvas.keyH - 0.5;
+  row.points.push([pos(x),pos(y),t]);
+}
+function begin(ev) {
+  if (!session || session.completed || pending || active || !ev.isPrimary || ev.button !== 0) return;
+  ev.preventDefault();
+  const [sentence_id,length_group,surface,reading] = stimuli[index];
+  const rect = canvas.getBoundingClientRect(), t0 = timeOf(ev);
+  const attempt = session.attempts.filter(t => t.sentence_id === sentence_id).length+1;
+  const row = {sentence_id,phase:length_group==="practice"?"practice":"trial",
+    length_group,surface,reading,attempt,pointer_type:ev.pointerType,points:[],
+    canvas:geometry(rect),start_s:sinceStart(t0),end_s:null,decision_s:null};
+  active = {row,rect,t0,id:ev.pointerId};
+  dirty = true;
+  try { canvas.setPointerCapture(ev.pointerId); } catch { /* windowでも操作を受け取る */ }
+  el("saveNote").textContent = "";
+  append(ev);
+  controls();
+  notice("記録中です。文の最後で指を離してください。");
+  scheduleDraw();
+}
+function moved(ev) {
+  if (!active || ev.pointerId !== active.id) return;
+  const samples = ev.getCoalescedEvents ? ev.getCoalescedEvents() : [];
+  for (const p of samples) append(p);
+  append(ev);
+  scheduleDraw();
+}
+function finish(type,ev) {
+  if (!active) return;
+  const {row,id} = active;
+  if (type === "up") append(ev);
+  active = null;
+  try { canvas.releasePointerCapture(id); } catch { /* すでに解除済み */ }
+  const last = row.points[row.points.length-1];
+  row.end_type = type;
+  row.end_s = Math.max(sinceStart(timeOf(ev)), round(row.start_s + (last?.[2] || 0)));
+  session.attempts.push(row);
+  const origin = row.points[0];
+  const movedEnough = row.points.some(p => Math.hypot(p[0]-origin[0],p[1]-origin[1])>=0.25);
+  if (type !== "up" || !movedEnough) {
+    row.status = "retry";
+    row.reason = type === "up" ? "too_short" : type;
+    row.decision_s = row.end_s;
+    const msg = type === "up" ? "線が短すぎます。" : type === "multitouch" ?
+      "1本の指だけを使ってください。" : "操作が中断されました。";
+    notice(msg + " 同じ文をもう一度なぞってください。",true);
+    el("count").textContent = (row.attempt+1)+" 回目";
+  } else {
+    row.status = "pending";
+    row.reason = "";
+    pending = row;
+    notice(last[2].toFixed(2)+" 秒 ・ "+row.points.length+" 点。最後までなぞれたら確定してください。");
+  }
+  controls();
+  draw();
+}
+function decide(reason) {
+  if (!pending) return;
+  const row = pending;
+  pending = null;
+  dirty = true;
+  row.status = reason ? "retry" : "accepted";
+  row.reason = reason;
+  row.decision_s = Math.max(row.end_s,sinceStart(performance.now()));
+  el("saveNote").textContent = "";
+  if (reason) {
+    el("count").textContent = (row.attempt+1)+" 回目";
+    notice("同じ文を最初からなぞってください。前の線はやり直しとして残ります。");
+    controls();
+    draw();
+  } else {
+    index++;
+    promptNext();
+  }
+}
+canvas.addEventListener("contextmenu", e => e.preventDefault());
+canvas.addEventListener("pointerdown", begin);
+window.addEventListener("pointerdown", ev => {
+  if (active && ev.pointerId !== active.id) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    finish("multitouch",ev);
+  }
+},true);
+window.addEventListener("pointermove", moved);
+window.addEventListener("pointerup", ev => { if (active?.id === ev.pointerId) finish("up",ev); });
+window.addEventListener("pointercancel", ev => { if (active?.id === ev.pointerId) finish("cancel",ev); });
+canvas.addEventListener("lostpointercapture", ev => {
+  if (active?.id === ev.pointerId) finish("lostcapture",ev);
+});
+document.addEventListener("visibilitychange", ev => { if (document.hidden) finish("hidden",ev); });
+window.addEventListener("blur", ev => finish("blur",ev));
+window.addEventListener("resize", ev => {
+  if (active) {
+    const rect = canvas.getBoundingClientRect();
+    if (["left","top","width","height"].some(k => Math.abs(rect[k]-active.rect[k])>0.1)) finish("resize",ev);
+  }
+  scheduleDraw();
+});
+window.addEventListener("beforeunload", ev => {
+  if (dirty) {ev.preventDefault(); ev.returnValue = "";}
+});
+el("confirm").onclick = () => decide("");
+el("cut").onclick = () => decide("cut");
+el("again").onclick = () => decide("manual");
+el("save").onclick = () => {
+  if (active || !session?.attempts.length) return;
+  const file = "nazori-pilot-" + session.session_id + "-" + (++saves) + ".json";
+  const url = URL.createObjectURL(new Blob([JSON.stringify(session)],{type:"application/json"}));
+  try {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = file;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    dirty = false;
+    el("saveNote").textContent = "保存先で " + file + " を確認してください。";
+  } finally {
+    setTimeout(() => URL.revokeObjectURL(url),60000);
+  }
+};
+
+/* ==== ここから追加（build_onestroke_pilot.py）：記録を、この画面を配っている Mac に送る ====
+   上の記録の処理（begin・moved・finish・decide）は元のまま。その時点までの全部の記録（下の「保存」で書き出すものと同じ JSON）を、
+   同じサーバーの /api/pilot に送る。送るのは、確定・やり直しのボタンを押したとき、指を離した直後、画面が裏に回るとき、
+   送れなかったあと（2 秒おきに確かめる）。送れなくても、なぞりは続けられる（次に送るときに、それまでの分も一緒に届く）。 */
+const KEY = new URLSearchParams(location.search).get("key") || "";
+let syncSeq = 0, syncBusy = false, syncAgain = false, sentMark = "", sentN = 0;
+function mark() {                       // 記録の今の状態の目印（なぞりの数、最後のなぞりの状態、全部終えたか）
+  const last = session.attempts[session.attempts.length-1];
+  return session.attempts.length + ":" + (last ? last.status : "") + ":" + session.completed;
+}
+function syncNote(message,warning=false) {
+  el("syncNote").textContent = message;
+  el("syncNote").classList.toggle("warn",warning);
+  el("resend").classList.toggle("off",!warning || !KEY);
+}
+function sentState() {                  // 今の記録が全部届いているときの表示
+  if (session.completed) {
+    dirty = false;
+    syncNote("全部の記録（なぞり " + sentN + " 回分）が Mac に届きました。ページを閉じて大丈夫です。");
+  } else {
+    syncNote("Mac に保存しました（なぞり " + sentN + " 回分まで）。");
+  }
+}
+async function sync() {
+  if (!session || !session.attempts.length) return;
+  if (!KEY) {
+    syncNote("URL に合言葉（key）がないので、Mac には送っていません。下の「保存」でこの端末に残してください。",true);
+    return;
+  }
+  if (syncBusy) { syncAgain = true; return; }
+  syncBusy = true;
+  try {
+    do {
+      syncAgain = false;
+      if (mark() === sentMark) { sentState(); continue; }      // 今の中身はもう届いている（送らない）
+      const body = JSON.stringify(session), sending = mark(), n = session.attempts.length;
+      if (!el("syncNote").classList.contains("warn")) syncNote("Mac に送っています…（なぞり " + n + " 回分）");
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(),15000);
+      try {
+        // 画面が裏に回るときは、ページが閉じても送り終えられるように keepalive を付ける（大きすぎる中身には付けられない）
+        const keepalive = document.visibilityState === "hidden" && body.length < 60000;
+        const res = await fetch("/api/pilot?seq=" + (++syncSeq),{method:"POST",cache:"no-store",signal:ctl.signal,keepalive,
+          headers:{"content-type":"application/json","x-key":KEY},body});
+        if (res.status === 403) throw new Error("合言葉が違います。サーバーを起動し直していませんか");
+        if (res.status === 404) throw new Error("サーバーが一筆の試し用（--pilot）で動いていません");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const info = await res.json();
+        if (!info.stored) throw new Error("Mac の側で保存されませんでした");
+        sentMark = sending;
+        sentN = info.n_attempts;
+        if (sending === mark()) sentState();
+        else syncNote("Mac に保存しました（なぞり " + sentN + " 回分まで）。");
+      } catch (err) {
+        syncNote("まだ Mac に送れていません（" + (err?.name === "AbortError" ? "時間切れ" : (err?.message || err)) +
+          "）。数秒おきに送り直します。直らなければ、下の「保存」でこの端末に残してください。",true);
+      } finally {
+        clearTimeout(timer);
+      }
+    } while (syncAgain);
+  } finally {
+    syncBusy = false;
+  }
+}
+function syncIfNeeded() {               // まだ届いていない記録があれば送る（なぞっている最中は送らない）
+  if (session && session.attempts.length && KEY && !active && mark() !== sentMark) sync();
+}
+for (const id of ["confirm","cut","again","resend"]) el(id).addEventListener("click",() => { sync(); });
+setInterval(syncIfNeeded,2000);
+window.addEventListener("online",syncIfNeeded);
+// 指を離した直後（元の処理が線を記録に入れたあと）にも送る
+for (const type of ["pointerup","pointercancel"]) window.addEventListener(type,() => setTimeout(syncIfNeeded,0));
+// 画面が裏に回るとき・閉じるときにも送る（元の処理が、なぞりの途中なら hidden の中断として記録に入れたあと）
+document.addEventListener("visibilitychange",() => { syncIfNeeded(); });
+window.addEventListener("pagehide",() => { syncIfNeeded(); });
+
+/* なぞっている最中に、キーボードの位置が動いたら（ページのスクロールなど）、その線は中断として扱う
+   （元の処理は、なぞり始めのキーボードの位置で座標を計算し続けるので、動くと線がずれて記録される。元の resize の扱いと同じ）。 */
+window.addEventListener("scroll",ev => {
+  if (!active) return;
+  const rect = canvas.getBoundingClientRect();
+  if (["left","top","width","height"].some(k => Math.abs(rect[k]-active.rect[k])>0.1)) finish("resize",ev);
+},true);
+
+/* 始める前：参加者 ID と、なぞる指を必ず入れてもらう。指・端末の種類・画面の向きは、記録に note として残す（元の項目は変えない）。 */
+el("intro").addEventListener("click",ev => {
+  if (ev.target !== el("start") || session) return;
+  const pid = el("pid").value.normalize("NFKC").replace(/\s+/g,"").toUpperCase();   // 全角で入っても通す
+  el("pid").value = pid;
+  let message = "";
+  if (!/^P[0-9]{2,3}$/.test(pid)) message = "参加者 ID を入れてください（P と数字 2〜3 桁。例 P01）。";
+  else if (!document.querySelector('input[name="finger"]:checked')) message = "なぞる指を選んでください。";
+  el("startError").textContent = message;
+  if (message) {
+    ev.stopPropagation();
+    ev.preventDefault();
+  }
+},true);
+el("start").addEventListener("click",() => {
+  if (!session || session.note) return;
+  session.note = {finger:document.querySelector('input[name="finger"]:checked')?.value || "",
+    device:{ua:navigator.userAgent,dpr:window.devicePixelRatio,screen:[screen.width,screen.height],touch:navigator.maxTouchPoints || 0},
+    orientation:(screen.orientation && screen.orientation.type) || (innerWidth > innerHeight ? "landscape" : "portrait"),
+    viewport:[innerWidth,innerHeight],page:"onestroke_pilot+sync-v3"};
+});
+
+/* 開いたときに、Mac に届くかを確かめておく（届かないまま始めてしまわないように）。結果は、入力の検査とは別の欄に出したままにする。 */
+(async () => {
+  const warn = msg => { el("preflight").textContent = msg; };
+  if (!KEY) {
+    warn("この URL には合言葉（key）がないので、記録を Mac に送れません。QR コードから開き直してください。");
+    return;
+  }
+  warn("Mac に届くかを確かめています…");
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(),8000);
+  try {
+    const res = await fetch("/api/pilot",{cache:"no-store",headers:{"x-key":KEY},signal:ctl.signal});
+    if (res.status === 403) throw new Error("合言葉が違います。QR コードを読み直してください");
+    if (!res.ok) throw new Error(res.status === 404 ? "サーバーが一筆の試し用（--pilot）で動いていません" : "HTTP " + res.status);
+    warn("");
+  } catch (err) {
+    warn("Mac に届くかを確かめられませんでした（" + (err?.name === "AbortError" ? "時間切れ" : (err?.message || err)) +
+      "）。このまま始めると、記録が Mac に残りません。");
+  } finally {
+    clearTimeout(timer);
+  }
+})();
+</script>
+</body>
+</html>

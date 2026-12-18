@@ -1,0 +1,469 @@
+{
+ "created": "2026-12-13 20:59:33",
+ "argv": [
+  "bench_onestroke.py",
+  "--out_dir",
+  "/private/tmp/claude-501/s/624378577884/scratchpad/onestroke/bench",
+  "--K",
+  "4000",
+  "--N",
+  "2500",
+  "--forms",
+  "one:0.5,lift1:0.15,lift2:0.1,chunk:0.25",
+  "--ja_mix",
+  "short:0.4,span:0.2,whole:0.3,piece:0.1"
+ ],
+ "quick": false,
+ "device": "mps",
+ "K": 4000,
+ "N": 2500,
+ "forms": "one:0.5,lift1:0.15,lift2:0.1,chunk:0.25",
+ "ja_mix": "short:0.4,span:0.2,whole:0.3,piece:0.1",
+ "versions": {
+  "python": "3.12.2",
+  "torch": "2.9.1",
+  "transformers": "5.27.0",
+  "peft": "0.22.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "env": {
+  "PYTORCH_MPS_HIGH_WATERMARK_RATIO": "0.6",
+  "PYTORCH_MPS_LOW_WATERMARK_RATIO": "0.5"
+ },
+ "data": {
+  "n": 200,
+  "forms_ms": {
+   "chunk": {
+    "ms": 5.668351664207876,
+    "frames": 521.015
+   },
+   "one": {
+    "ms": 6.256699794903398,
+    "frames": 590.72
+   },
+   "lift1": {
+    "ms": 6.040148750180379,
+    "frames": 572.885
+   },
+   "lift2": {
+    "ms": 5.882573960116133,
+    "frames": 550.49
+   }
+  },
+  "kinds_ms": {
+   "short": {
+    "ms": 1.0699454159475863,
+    "frames": 94.345
+   },
+   "span": {
+    "ms": 3.4805581253021955,
+    "frames": 331.025
+   },
+   "whole": {
+    "ms": 6.1274518747814,
+    "frames": 571.765
+   },
+   "piece": {
+    "ms": 2.6102362491656095,
+    "frames": 240.05
+   }
+  },
+  "note": "1 プロセスでの、1 例あたりのミリ秒（合成＋特徴量）と、1 例のフレーム数の平均"
+ },
+ "encoder_batches": [
+  {
+   "B": 128,
+   "T": 256,
+   "cost_ratio": 0.4444444444444444,
+   "steps": 3,
+   "step_s": [
+    0.8773138329852372,
+    0.4176236668135971,
+    0.4136538340244442
+   ],
+   "step_s_after_first": 0.41563875041902065,
+   "mps_driver_gb": 3.1406402587890625,
+   "mps_current_gb": 0.037325143814086914,
+   "ok": true
+  },
+  {
+   "B": 128,
+   "T": 384,
+   "cost_ratio": 1.0,
+   "steps": 3,
+   "step_s": [
+    0.8837729999795556,
+    0.684945915825665,
+    0.6931583750993013
+   ],
+   "step_s_after_first": 0.6890521454624832,
+   "mps_driver_gb": 4.1974639892578125,
+   "mps_current_gb": 0.03783297538757324,
+   "ok": true
+  },
+  {
+   "B": 72,
+   "T": 512,
+   "cost_ratio": 1.0,
+   "steps": 3,
+   "step_s": [
+    0.7277910830453038,
+    0.5619871669914573,
+    0.56584766600281
+   ],
+   "step_s_after_first": 0.5639174164971337,
+   "mps_driver_gb": 4.1937408447265625,
+   "mps_current_gb": 0.03689098358154297,
+   "ok": true
+  },
+  {
+   "B": 32,
+   "T": 768,
+   "cost_ratio": 1.0,
+   "steps": 3,
+   "step_s": [
+    0.6003116671927273,
+    0.45576875004917383,
+    0.4543931249063462
+   ],
+   "step_s_after_first": 0.45508093747776,
+   "mps_driver_gb": 3.2408294677734375,
+   "mps_current_gb": 0.03567385673522949,
+   "ok": true
+  },
+  {
+   "B": 18,
+   "T": 1024,
+   "cost_ratio": 1.0,
+   "steps": 3,
+   "step_s": [
+    0.5115803328808397,
+    0.3950590000022203,
+    0.395485833985731
+   ],
+   "step_s_after_first": 0.39527241699397564,
+   "mps_driver_gb": 3.2722930908203125,
+   "mps_current_gb": 0.03506040573120117,
+   "ok": true
+  }
+ ],
+ "llm_batches": {
+  "n_draw": 2000,
+  "streams": {
+   "B": {
+    "forms": "one:0.5,lift1:0.15,lift2:0.1,chunk:0.25",
+    "summary": {
+     "batches": 250,
+     "frames_padded_mean": 7564.16,
+     "frames_padded_max": 24128,
+     "max_ctx_max": 325,
+     "emitted": {
+      "chunk": 385,
+      "word": 630,
+      "lift1": 226,
+      "one": 648,
+      "lift2": 159
+     },
+     "skipped": {
+      "one": {
+       "stroke": 3
+      },
+      "lift1": {
+       "sent": 1
+      }
+     }
+    },
+    "heaviest_encoder": {
+     "steps": 3,
+     "step_s": [
+      1.6727508751209825,
+      1.5109448749572039,
+      1.5123962499201298
+     ],
+     "step_s_after_first": 1.5116705624386668,
+     "mps_driver_gb": 2.3409881591796875,
+     "mps_current_gb": 0.4382190704345703,
+     "loss": 0.1979387253522873,
+     "ok": true,
+     "shape": {
+      "n_sent": 8,
+      "n_strokes": 26,
+      "T": 928,
+      "frames_padded": 24128,
+      "cost": 22390784,
+      "max_stroke": 908,
+      "max_ctx": 286
+     }
+    },
+    "longest_context": {
+     "steps": 3,
+     "step_s": [
+      1.7769410000182688,
+      1.6549230420496315,
+      1.6539802909828722
+     ],
+     "step_s_after_first": 1.6544516665162519,
+     "mps_driver_gb": 2.3118896484375,
+     "mps_current_gb": 0.4329395294189453,
+     "loss": 0.3540133535861969,
+     "ok": true,
+     "shape": {
+      "n_sent": 8,
+      "n_strokes": 21,
+      "T": 928,
+      "frames_padded": 19488,
+      "cost": 18084864,
+      "max_stroke": 909,
+      "max_ctx": 325
+     }
+    }
+   },
+   "ctrl": {
+    "forms": "chunk:1",
+    "summary": {
+     "batches": 250,
+     "frames_padded_mean": 7271.552,
+     "frames_padded_max": 22016,
+     "max_ctx_max": 325,
+     "emitted": {
+      "chunk": 1420,
+      "word": 628
+     },
+     "skipped": {}
+    },
+    "heaviest_encoder": {
+     "steps": 3,
+     "step_s": [
+      1.7456033329945058,
+      1.6590150408446789,
+      1.662188459187746
+     ],
+     "step_s_after_first": 1.6606017500162125,
+     "mps_driver_gb": 2.1929168701171875,
+     "mps_current_gb": 0.43265414237976074,
+     "loss": 0.0734025090932846,
+     "ok": true,
+     "shape": {
+      "n_sent": 8,
+      "n_strokes": 43,
+      "T": 512,
+      "frames_padded": 22016,
+      "cost": 11272192,
+      "max_stroke": 486,
+      "max_ctx": 319
+     }
+    },
+    "longest_context": {
+     "steps": 3,
+     "step_s": [
+      1.713769458932802,
+      1.6368372088763863,
+      1.6406706250272691
+     ],
+     "step_s_after_first": 1.6387539169518277,
+     "mps_driver_gb": 2.2516632080078125,
+     "mps_current_gb": 0.43171072006225586,
+     "loss": 0.07340645045042038,
+     "ok": true,
+     "shape": {
+      "n_sent": 8,
+      "n_strokes": 44,
+      "T": 416,
+      "frames_padded": 18304,
+      "cost": 7614464,
+      "max_stroke": 410,
+      "max_ctx": 325
+     }
+    }
+   },
+   "ref": {
+    "longest_8_one": {
+     "steps": 3,
+     "step_s": [
+      1.6461693751625717,
+      1.5488462920766324,
+      1.550887041958049
+     ],
+     "step_s_after_first": 1.5498666670173407,
+     "mps_driver_gb": 2.230377197265625,
+     "mps_current_gb": 0.43506288528442383,
+     "loss": 0.3383823037147522,
+     "ok": true,
+     "shape": {
+      "n_sent": 8,
+      "n_strokes": 8,
+      "T": 1024,
+      "frames_padded": 8192,
+      "cost": 8388608,
+      "max_stroke": 1021,
+      "max_ctx": 313
+     }
+    }
+   }
+  }
+ },
+ "decode": {
+  "n": 20,
+  "alpha": 0.5,
+  "set": "mon",
+  "chunk": {
+   "n": 20,
+   "mean": 0.8983175165718421,
+   "median": 0.864328853902407,
+   "p90": 1.2549865828361364,
+   "max": 1.5348979169502854
+  },
+  "one": {
+   "n": 20,
+   "mean": 0.8789707166142762,
+   "median": 0.8621842295397073,
+   "p90": 1.2998990833526478,
+   "max": 1.3648596659768373
+  }
+ },
+ "pipeline": {
+  "encoder": {
+   "name": "bench_1213_205933_enc",
+   "steps": 250,
+   "returncode": 0,
+   "seconds": 146.74271416664124,
+   "wait_s": {
+    "n": 245,
+    "mean": 0.05958204081632653,
+    "median": 0.0015,
+    "p90": 0.0026599999999999996,
+    "max": 2.9863
+   },
+   "step_s": {
+    "n": 245,
+    "mean": 0.3133897959183673,
+    "median": 0.2851,
+    "p90": 0.54906,
+    "max": 1.733
+   },
+   "mps_mem_max_gb": 6.3284149169921875,
+   "eval_s": 7.5,
+   "shapes": 34,
+   "T_max": 1024,
+   "dropped_first": 5,
+   "device": "mps"
+  },
+  "llm_B": {
+   "name": "bench_1213_205933_llmB",
+   "forms": "one:0.5,lift1:0.15,lift2:0.1,chunk:0.25",
+   "steps": 65,
+   "returncode": 0,
+   "seconds": 122.39949703216553,
+   "wait_s": {
+    "n": 60,
+    "mean": 0.011814999999999997,
+    "median": 0.0004,
+    "p90": 0.0013100000000000002,
+    "max": 0.1781
+   },
+   "step_s": {
+    "n": 59,
+    "mean": 0.8608898305084746,
+    "median": 0.9127,
+    "p90": 1.2369,
+    "max": 1.6094
+   },
+   "mps_mem_max_gb": 2.4724884033203125,
+   "eval_s": 26.1554,
+   "first_batch_wait_s": 3.2851,
+   "max_stroke": 989,
+   "max_ctx": 308,
+   "skipped": {
+    "one": {
+     "stroke": 1
+    }
+   },
+   "emitted": {
+    "chunk": 115,
+    "lift1": 51,
+    "word": 191,
+    "one": 233,
+    "lift2": 50
+   },
+   "device": "mps"
+  },
+  "llm_ctrl": {
+   "name": "bench_1213_205933_llmC",
+   "forms": "chunk:1",
+   "steps": 65,
+   "returncode": 0,
+   "seconds": 120.83493781089783,
+   "wait_s": {
+    "n": 60,
+    "mean": 0.013253333333333332,
+    "median": 0.0006,
+    "p90": 0.001770000000000001,
+    "max": 0.2729
+   },
+   "step_s": {
+    "n": 59,
+    "mean": 0.8488423728813559,
+    "median": 0.8545,
+    "p90": 1.23586,
+    "max": 1.6417
+   },
+   "mps_mem_max_gb": 2.3990020751953125,
+   "eval_s": 25.7962,
+   "first_batch_wait_s": 3.2781,
+   "max_stroke": 460,
+   "max_ctx": 311,
+   "skipped": {},
+   "emitted": {
+    "chunk": 449,
+    "word": 191
+   },
+   "device": "mps"
+  }
+ },
+ "estimate": {
+  "K": 4000,
+  "N": 2500,
+  "enc": {
+   "seconds": 1551.8873469387752,
+   "per_step_s": 0.3729718367346938,
+   "evals": 8,
+   "eval_s": 7.5
+  },
+  "llm_B": {
+   "label": "Bllm・Bboth（形を混ぜる）",
+   "seconds": 2443.3160762711864,
+   "per_step_s": 0.8727048305084746,
+   "evals": 10,
+   "eval_s": 26.1554
+  },
+  "llm_ctrl": {
+   "label": "ctrl・ctlnew（文節ごとだけ）",
+   "seconds": 2413.201265536723,
+   "per_step_s": 0.8620957062146892,
+   "evals": 10,
+   "eval_s": 25.7962
+  },
+  "eval": {
+   "decodes": 3000,
+   "seconds": 2656.2589498003945,
+   "decodes_core": 2400,
+   "seconds_core": 2128.876519831829,
+   "also_alpha_max": {
+    "decodes": 800,
+    "seconds": 707.0459332829341
+   },
+   "seconds_max": 3363.3048830833286,
+   "seconds_core_max": 2835.922453114763,
+   "note": "1 モデルぶん。seconds には、--also_alpha の分（最大 800 回。seconds_max には入れてある）と、α の候補を足した分（1 モードあたり 200 回）は入っていない"
+  },
+  "all": {
+   "seconds": 27202.47572935696,
+   "seconds_core": 19496.103364177015,
+   "seconds_max": 31444.751329054565,
+   "seconds_core_max": 23031.333030591686,
+   "note": "読み取り部 ＋ 一体型 4 本 ＋ 評価 6 モデル。P01 の追加学習（数分）と、読み取り部だけの評価（数分）は入っていない。core は、ctlnew と参考の条件を外した形（一体型 3 本、評価 5 モデル）"
+  }
+ },
+ "seconds": 501.8
+}

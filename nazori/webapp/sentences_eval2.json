@@ -1,0 +1,4506 @@
+{
+ "trials": [
+  {
+   "line": 136208,
+   "surface": "私は行きたいからそこへ行ったのだ",
+   "en": "I went there because I wanted to .",
+   "chunks": [
+    {
+     "surface": "私は",
+     "reading": "わたしは",
+     "words": [
+      "わたし",
+      "は"
+     ]
+    },
+    {
+     "surface": "行きたいから",
+     "reading": "いきたいから",
+     "words": [
+      "いき",
+      "たい",
+      "から"
+     ]
+    },
+    {
+     "surface": "そこへ",
+     "reading": "そこへ",
+     "words": [
+      "そこ",
+      "へ"
+     ]
+    },
+    {
+     "surface": "行ったのだ",
+     "reading": "いったのだ",
+     "words": [
+      "いった",
+      "のだ"
+     ]
+    }
+   ],
+   "rank": 229,
+   "pair_words": [
+    "いった"
+   ],
+   "test_index": 76,
+   "id": 2000
+  },
+  {
+   "line": 113714,
+   "surface": "分からない言葉がたくさんある",
+   "en": "There are many words that I do n't understand .",
+   "chunks": [
+    {
+     "surface": "分からない",
+     "reading": "わからない",
+     "words": [
+      "わからない"
+     ]
+    },
+    {
+     "surface": "言葉が",
+     "reading": "ことばが",
+     "words": [
+      "ことば",
+      "が"
+     ]
+    },
+    {
+     "surface": "たくさん",
+     "reading": "たくさん",
+     "words": [
+      "たくさん"
+     ]
+    },
+    {
+     "surface": "ある",
+     "reading": "ある",
+     "words": [
+      "ある"
+     ]
+    }
+   ],
+   "rank": 236,
+   "pair_words": [],
+   "test_index": 571,
+   "id": 2001
+  },
+  {
+   "line": 60522,
+   "surface": "彼女は旅行を計画している",
+   "en": "She is contemplating a trip .",
+   "chunks": [
+    {
+     "surface": "彼女は",
+     "reading": "かのじょは",
+     "words": [
+      "かのじょ",
+      "は"
+     ]
+    },
+    {
+     "surface": "旅行を",
+     "reading": "りょこうを",
+     "words": [
+      "りょこう",
+      "を"
+     ]
+    },
+    {
+     "surface": "計画",
+     "reading": "けいかく",
+     "words": [
+      "けいかく"
+     ]
+    },
+    {
+     "surface": "している",
+     "reading": "している",
+     "words": [
+      "している"
+     ]
+    }
+   ],
+   "rank": 244,
+   "pair_words": [
+    "している"
+   ],
+   "test_index": 373,
+   "id": 2002
+  },
+  {
+   "line": 58076,
+   "surface": "彼の提案はまったく価値がなかった",
+   "en": "His proposal counted for nothing .",
+   "chunks": [
+    {
+     "surface": "彼の",
+     "reading": "かれの",
+     "words": [
+      "かれの"
+     ]
+    },
+    {
+     "surface": "提案は",
+     "reading": "ていあんは",
+     "words": [
+      "ていあん",
+      "は"
+     ]
+    },
+    {
+     "surface": "まったく",
+     "reading": "まったく",
+     "words": [
+      "まったく"
+     ]
+    },
+    {
+     "surface": "価値がなかった",
+     "reading": "かちがなかった",
+     "words": [
+      "かち",
+      "が",
+      "なかった"
+     ]
+    }
+   ],
+   "rank": 411,
+   "pair_words": [],
+   "test_index": 607,
+   "id": 2003
+  },
+  {
+   "line": 142692,
+   "surface": "私のことばを注意して聞いてください",
+   "en": "Please note my words .",
+   "chunks": [
+    {
+     "surface": "私の",
+     "reading": "わたしの",
+     "words": [
+      "わたしの"
+     ]
+    },
+    {
+     "surface": "ことばを",
+     "reading": "ことばを",
+     "words": [
+      "ことば",
+      "を"
+     ]
+    },
+    {
+     "surface": "注意して",
+     "reading": "ちゅういして",
+     "words": [
+      "ちゅうい",
+      "して"
+     ]
+    },
+    {
+     "surface": "聞いて",
+     "reading": "きいて",
+     "words": [
+      "きいて"
+     ]
+    },
+    {
+     "surface": "ください",
+     "reading": "ください",
+     "words": [
+      "ください"
+     ]
+    }
+   ],
+   "rank": 306,
+   "pair_words": [
+    "きいて"
+   ],
+   "test_index": 331,
+   "id": 2004
+  },
+  {
+   "line": 9052,
+   "surface": "今日の午後は忙しいでしょう",
+   "en": "I will be busy this afternoon .",
+   "chunks": [
+    {
+     "surface": "今日の",
+     "reading": "きょうの",
+     "words": [
+      "きょう",
+      "の"
+     ]
+    },
+    {
+     "surface": "午後は",
+     "reading": "ごごは",
+     "words": [
+      "ごご",
+      "は"
+     ]
+    },
+    {
+     "surface": "忙しいでしょう",
+     "reading": "いそがしいでしょう",
+     "words": [
+      "いそがしい",
+      "でしょう"
+     ]
+    }
+   ],
+   "rank": 479,
+   "pair_words": [],
+   "test_index": 483,
+   "id": 2005
+  },
+  {
+   "line": 32505,
+   "surface": "この女の子は昨日来た子だ",
+   "en": "This is the girl that came yesterday .",
+   "chunks": [
+    {
+     "surface": "この",
+     "reading": "この",
+     "words": [
+      "この"
+     ]
+    },
+    {
+     "surface": "女の子は",
+     "reading": "おんなのこは",
+     "words": [
+      "おんなのこ",
+      "は"
+     ]
+    },
+    {
+     "surface": "昨日",
+     "reading": "きのう",
+     "words": [
+      "きのう"
+     ]
+    },
+    {
+     "surface": "来た",
+     "reading": "きた",
+     "words": [
+      "きた"
+     ]
+    },
+    {
+     "surface": "子だ",
+     "reading": "こだ",
+     "words": [
+      "こ",
+      "だ"
+     ]
+    }
+   ],
+   "rank": 338,
+   "pair_words": [
+    "きた"
+   ],
+   "test_index": 192,
+   "id": 2006
+  },
+  {
+   "line": 78578,
+   "surface": "トム夕食は何がいいですか",
+   "en": "Tom , what would you like to have for dinner ?",
+   "chunks": [
+    {
+     "surface": "トム",
+     "reading": "とむ",
+     "words": [
+      "とむ"
+     ]
+    },
+    {
+     "surface": "夕食は",
+     "reading": "ゆうしょくは",
+     "words": [
+      "ゆうしょく",
+      "は"
+     ]
+    },
+    {
+     "surface": "何が",
+     "reading": "なにが",
+     "words": [
+      "なに",
+      "が"
+     ]
+    },
+    {
+     "surface": "いいですか",
+     "reading": "いいですか",
+     "words": [
+      "いい",
+      "ですか"
+     ]
+    }
+   ],
+   "rank": 480,
+   "pair_words": [],
+   "test_index": 554,
+   "id": 2007
+  },
+  {
+   "line": 9886,
+   "surface": "なぜあなたは彼の家へ行ったのですか",
+   "en": "Why did you go to his house ?",
+   "chunks": [
+    {
+     "surface": "なぜ",
+     "reading": "なぜ",
+     "words": [
+      "なぜ"
+     ]
+    },
+    {
+     "surface": "あなたは",
+     "reading": "あなたは",
+     "words": [
+      "あなた",
+      "は"
+     ]
+    },
+    {
+     "surface": "彼の",
+     "reading": "かれの",
+     "words": [
+      "かれ",
+      "の"
+     ]
+    },
+    {
+     "surface": "家へ",
+     "reading": "いえへ",
+     "words": [
+      "いえ",
+      "へ"
+     ]
+    },
+    {
+     "surface": "行ったのですか",
+     "reading": "いったのですか",
+     "words": [
+      "いった",
+      "のです",
+      "か"
+     ]
+    }
+   ],
+   "rank": 346,
+   "pair_words": [
+    "いえ",
+    "いった"
+   ],
+   "test_index": 205,
+   "id": 2008
+  },
+  {
+   "line": 42847,
+   "surface": "彼女はいつも自分のことでいっぱいだ",
+   "en": "She is always full of her own affairs .",
+   "chunks": [
+    {
+     "surface": "彼女は",
+     "reading": "かのじょは",
+     "words": [
+      "かのじょ",
+      "は"
+     ]
+    },
+    {
+     "surface": "いつも",
+     "reading": "いつも",
+     "words": [
+      "いつも"
+     ]
+    },
+    {
+     "surface": "自分の",
+     "reading": "じぶんの",
+     "words": [
+      "じぶん",
+      "の"
+     ]
+    },
+    {
+     "surface": "ことで",
+     "reading": "ことで",
+     "words": [
+      "こと",
+      "で"
+     ]
+    },
+    {
+     "surface": "いっぱいだ",
+     "reading": "いっぱいだ",
+     "words": [
+      "いっぱい",
+      "だ"
+     ]
+    }
+   ],
+   "rank": 597,
+   "pair_words": [],
+   "test_index": 656,
+   "id": 2009
+  },
+  {
+   "line": 73676,
+   "surface": "君はどうしてここへ来たのか",
+   "en": "What have you come here for ?",
+   "chunks": [
+    {
+     "surface": "君は",
+     "reading": "きみは",
+     "words": [
+      "きみ",
+      "は"
+     ]
+    },
+    {
+     "surface": "どうして",
+     "reading": "どうして",
+     "words": [
+      "どうして"
+     ]
+    },
+    {
+     "surface": "ここへ",
+     "reading": "ここへ",
+     "words": [
+      "ここ",
+      "へ"
+     ]
+    },
+    {
+     "surface": "来たのか",
+     "reading": "きたのか",
+     "words": [
+      "きた",
+      "の",
+      "か"
+     ]
+    }
+   ],
+   "rank": 413,
+   "pair_words": [
+    "きた"
+   ],
+   "test_index": 311,
+   "id": 2010
+  },
+  {
+   "line": 15699,
+   "surface": "魚を食べることは体にいい",
+   "en": "Eating fish is good for your health .",
+   "chunks": [
+    {
+     "surface": "魚を",
+     "reading": "さかなを",
+     "words": [
+      "さかな",
+      "を"
+     ]
+    },
+    {
+     "surface": "食べる",
+     "reading": "たべる",
+     "words": [
+      "たべる"
+     ]
+    },
+    {
+     "surface": "ことは",
+     "reading": "ことは",
+     "words": [
+      "こと",
+      "は"
+     ]
+    },
+    {
+     "surface": "体に",
+     "reading": "からだに",
+     "words": [
+      "からだ",
+      "に"
+     ]
+    },
+    {
+     "surface": "いい",
+     "reading": "いい",
+     "words": [
+      "いい"
+     ]
+    }
+   ],
+   "rank": 670,
+   "pair_words": [],
+   "test_index": 650,
+   "id": 2011
+  },
+  {
+   "line": 10331,
+   "surface": "私は店まで自転車で行った",
+   "en": "I rode my bicycle to the store .",
+   "chunks": [
+    {
+     "surface": "私は",
+     "reading": "わたしは",
+     "words": [
+      "わたし",
+      "は"
+     ]
+    },
+    {
+     "surface": "店まで",
+     "reading": "みせまで",
+     "words": [
+      "みせ",
+      "まで"
+     ]
+    },
+    {
+     "surface": "自転車で",
+     "reading": "じてんしゃで",
+     "words": [
+      "じてんしゃ",
+      "で"
+     ]
+    },
+    {
+     "surface": "行った",
+     "reading": "いった",
+     "words": [
+      "いった"
+     ]
+    }
+   ],
+   "rank": 433,
+   "pair_words": [
+    "いった"
+   ],
+   "test_index": 24,
+   "id": 2012
+  },
+  {
+   "line": 23910,
+   "surface": "私の町には大きな城があった",
+   "en": "There was a large castle in my city .",
+   "chunks": [
+    {
+     "surface": "私の",
+     "reading": "わたしの",
+     "words": [
+      "わたしの"
+     ]
+    },
+    {
+     "surface": "町には",
+     "reading": "まちには",
+     "words": [
+      "まち",
+      "には"
+     ]
+    },
+    {
+     "surface": "大きな",
+     "reading": "おおきな",
+     "words": [
+      "おおきな"
+     ]
+    },
+    {
+     "surface": "城が",
+     "reading": "しろが",
+     "words": [
+      "しろ",
+      "が"
+     ]
+    },
+    {
+     "surface": "あった",
+     "reading": "あった",
+     "words": [
+      "あった"
+     ]
+    }
+   ],
+   "rank": 704,
+   "pair_words": [],
+   "test_index": 507,
+   "id": 2013
+  },
+  {
+   "line": 64840,
+   "surface": "彼女は美しい声をしている",
+   "en": "She has a beautiful voice .",
+   "chunks": [
+    {
+     "surface": "彼女は",
+     "reading": "かのじょは",
+     "words": [
+      "かのじょ",
+      "は"
+     ]
+    },
+    {
+     "surface": "美しい",
+     "reading": "うつくしい",
+     "words": [
+      "うつくしい"
+     ]
+    },
+    {
+     "surface": "声を",
+     "reading": "こえを",
+     "words": [
+      "こえ",
+      "を"
+     ]
+    },
+    {
+     "surface": "している",
+     "reading": "している",
+     "words": [
+      "している"
+     ]
+    }
+   ],
+   "rank": 464,
+   "pair_words": [
+    "している"
+   ],
+   "test_index": 0,
+   "id": 2014
+  },
+  {
+   "line": 63136,
+   "surface": "メアリーはジョンにその秘密を話した",
+   "en": "Mary told John the secret .",
+   "chunks": [
+    {
+     "surface": "メアリーは",
+     "reading": "めありーは",
+     "words": [
+      "めありー",
+      "は"
+     ]
+    },
+    {
+     "surface": "ジョンに",
+     "reading": "じょんに",
+     "words": [
+      "じょん",
+      "に"
+     ]
+    },
+    {
+     "surface": "その",
+     "reading": "その",
+     "words": [
+      "その"
+     ]
+    },
+    {
+     "surface": "秘密を",
+     "reading": "ひみつを",
+     "words": [
+      "ひみつ",
+      "を"
+     ]
+    },
+    {
+     "surface": "話した",
+     "reading": "はなした",
+     "words": [
+      "はなした"
+     ]
+    }
+   ],
+   "rank": 731,
+   "pair_words": [],
+   "test_index": 688,
+   "id": 2015
+  },
+  {
+   "line": 23704,
+   "surface": "彼等は仕事に満足している",
+   "en": "They are pleased with your work .",
+   "chunks": [
+    {
+     "surface": "彼等は",
+     "reading": "かれらは",
+     "words": [
+      "かれら",
+      "は"
+     ]
+    },
+    {
+     "surface": "仕事に",
+     "reading": "しごとに",
+     "words": [
+      "しごと",
+      "に"
+     ]
+    },
+    {
+     "surface": "満足",
+     "reading": "まんぞく",
+     "words": [
+      "まんぞく"
+     ]
+    },
+    {
+     "surface": "している",
+     "reading": "している",
+     "words": [
+      "している"
+     ]
+    }
+   ],
+   "rank": 469,
+   "pair_words": [
+    "している"
+   ],
+   "test_index": 161,
+   "id": 2016
+  },
+  {
+   "line": 122919,
+   "surface": "タクシーを呼んで頂けますか",
+   "en": "Could you please get me a taxi ?",
+   "chunks": [
+    {
+     "surface": "タクシーを",
+     "reading": "たくしーを",
+     "words": [
+      "たくしー",
+      "を"
+     ]
+    },
+    {
+     "surface": "呼んで",
+     "reading": "よんで",
+     "words": [
+      "よんで"
+     ]
+    },
+    {
+     "surface": "頂けますか",
+     "reading": "いただけますか",
+     "words": [
+      "いただけます",
+      "か"
+     ]
+    }
+   ],
+   "rank": 738,
+   "pair_words": [],
+   "test_index": 528,
+   "id": 2017
+  },
+  {
+   "line": 117285,
+   "surface": "我々学生はみな野球が好きだ",
+   "en": "We students all like baseball .",
+   "chunks": [
+    {
+     "surface": "我々",
+     "reading": "われわれ",
+     "words": [
+      "われわれ"
+     ]
+    },
+    {
+     "surface": "学生は",
+     "reading": "がくせいは",
+     "words": [
+      "がくせい",
+      "は"
+     ]
+    },
+    {
+     "surface": "みな",
+     "reading": "みな",
+     "words": [
+      "みな"
+     ]
+    },
+    {
+     "surface": "野球が",
+     "reading": "やきゅうが",
+     "words": [
+      "やきゅう",
+      "が"
+     ]
+    },
+    {
+     "surface": "好きだ",
+     "reading": "すきだ",
+     "words": [
+      "すき",
+      "だ"
+     ]
+    }
+   ],
+   "rank": 499,
+   "pair_words": [
+    "みな"
+   ],
+   "test_index": 95,
+   "id": 2018
+  },
+  {
+   "line": 92468,
+   "surface": "亡くなったスミス氏は医者でした",
+   "en": "The late Mr Smith was a doctor .",
+   "chunks": [
+    {
+     "surface": "亡くなった",
+     "reading": "なくなった",
+     "words": [
+      "なくなった"
+     ]
+    },
+    {
+     "surface": "スミス",
+     "reading": "すみす",
+     "words": [
+      "すみす"
+     ]
+    },
+    {
+     "surface": "氏は",
+     "reading": "しは",
+     "words": [
+      "し",
+      "は"
+     ]
+    },
+    {
+     "surface": "医者でした",
+     "reading": "いしゃでした",
+     "words": [
+      "いしゃ",
+      "でした"
+     ]
+    }
+   ],
+   "rank": 867,
+   "pair_words": [],
+   "test_index": 442,
+   "id": 2019
+  },
+  {
+   "line": 67322,
+   "surface": "どちらでも好きな方を取りなさい",
+   "en": "Take whichever you like .",
+   "chunks": [
+    {
+     "surface": "どちらでも",
+     "reading": "どちらでも",
+     "words": [
+      "どちら",
+      "でも"
+     ]
+    },
+    {
+     "surface": "好きな",
+     "reading": "すきな",
+     "words": [
+      "すきな"
+     ]
+    },
+    {
+     "surface": "方を",
+     "reading": "ほうを",
+     "words": [
+      "ほう",
+      "を"
+     ]
+    },
+    {
+     "surface": "取りなさい",
+     "reading": "とりなさい",
+     "words": [
+      "とり",
+      "なさい"
+     ]
+    }
+   ],
+   "rank": 508,
+   "pair_words": [
+    "とり"
+   ],
+   "test_index": 80,
+   "id": 2020
+  },
+  {
+   "line": 74845,
+   "surface": "あなたは本当に幸せなのかしら",
+   "en": "I wonder if you are truly happy .",
+   "chunks": [
+    {
+     "surface": "あなたは",
+     "reading": "あなたは",
+     "words": [
+      "あなた",
+      "は"
+     ]
+    },
+    {
+     "surface": "本当に",
+     "reading": "ほんとうに",
+     "words": [
+      "ほんとうに"
+     ]
+    },
+    {
+     "surface": "幸せなのかしら",
+     "reading": "しあわせなのかしら",
+     "words": [
+      "しあわせ",
+      "な",
+      "の",
+      "かしら"
+     ]
+    }
+   ],
+   "rank": 935,
+   "pair_words": [],
+   "test_index": 438,
+   "id": 2021
+  },
+  {
+   "line": 37201,
+   "surface": "ジェーンは今家にいないかもしれない",
+   "en": "Jane may not be at home now .",
+   "chunks": [
+    {
+     "surface": "ジェーンは",
+     "reading": "じぇーんは",
+     "words": [
+      "じぇーん",
+      "は"
+     ]
+    },
+    {
+     "surface": "今",
+     "reading": "いま",
+     "words": [
+      "いま"
+     ]
+    },
+    {
+     "surface": "家に",
+     "reading": "いえに",
+     "words": [
+      "いえ",
+      "に"
+     ]
+    },
+    {
+     "surface": "いない",
+     "reading": "いない",
+     "words": [
+      "いない"
+     ]
+    },
+    {
+     "surface": "かもしれない",
+     "reading": "かもしれない",
+     "words": [
+      "かもしれない"
+     ]
+    }
+   ],
+   "rank": 520,
+   "pair_words": [
+    "いえ"
+   ],
+   "test_index": 223,
+   "id": 2022
+  },
+  {
+   "line": 142177,
+   "surface": "彼女は朝食を食べた方がいい",
+   "en": "She had better eat breakfast .",
+   "chunks": [
+    {
+     "surface": "彼女は",
+     "reading": "かのじょは",
+     "words": [
+      "かのじょ",
+      "は"
+     ]
+    },
+    {
+     "surface": "朝食を",
+     "reading": "ちょうしょくを",
+     "words": [
+      "ちょうしょく",
+      "を"
+     ]
+    },
+    {
+     "surface": "食べた",
+     "reading": "たべた",
+     "words": [
+      "たべた"
+     ]
+    },
+    {
+     "surface": "方がいい",
+     "reading": "ほうがいい",
+     "words": [
+      "ほうがいい"
+     ]
+    }
+   ],
+   "rank": 1108,
+   "pair_words": [],
+   "test_index": 424,
+   "id": 2023
+  },
+  {
+   "line": 53788,
+   "surface": "私と一緒にきたほうがよいでしょう",
+   "en": "You may as well come with me .",
+   "chunks": [
+    {
+     "surface": "私と",
+     "reading": "わたしと",
+     "words": [
+      "わたし",
+      "と"
+     ]
+    },
+    {
+     "surface": "一緒に",
+     "reading": "いっしょに",
+     "words": [
+      "いっしょに"
+     ]
+    },
+    {
+     "surface": "きた",
+     "reading": "きた",
+     "words": [
+      "きた"
+     ]
+    },
+    {
+     "surface": "ほうがよいでしょう",
+     "reading": "ほうがよいでしょう",
+     "words": [
+      "ほうがよい",
+      "でしょう"
+     ]
+    }
+   ],
+   "rank": 537,
+   "pair_words": [
+    "きた"
+   ],
+   "test_index": 226,
+   "id": 2024
+  },
+  {
+   "line": 34661,
+   "surface": "先生は今日の授業を終えた",
+   "en": "The teacher finished today 's lesson .",
+   "chunks": [
+    {
+     "surface": "先生は",
+     "reading": "せんせいは",
+     "words": [
+      "せんせい",
+      "は"
+     ]
+    },
+    {
+     "surface": "今日の",
+     "reading": "きょうの",
+     "words": [
+      "きょう",
+      "の"
+     ]
+    },
+    {
+     "surface": "授業を",
+     "reading": "じゅぎょうを",
+     "words": [
+      "じゅぎょう",
+      "を"
+     ]
+    },
+    {
+     "surface": "終えた",
+     "reading": "おえた",
+     "words": [
+      "おえた"
+     ]
+    }
+   ],
+   "rank": 1124,
+   "pair_words": [],
+   "test_index": 681,
+   "id": 2025
+  },
+  {
+   "line": 129134,
+   "surface": "あなたはもっと本を読むほうがよい",
+   "en": "It would be better for you to read more books .",
+   "chunks": [
+    {
+     "surface": "あなたは",
+     "reading": "あなたは",
+     "words": [
+      "あなた",
+      "は"
+     ]
+    },
+    {
+     "surface": "もっと",
+     "reading": "もっと",
+     "words": [
+      "もっと"
+     ]
+    },
+    {
+     "surface": "本を",
+     "reading": "ほんを",
+     "words": [
+      "ほん",
+      "を"
+     ]
+    },
+    {
+     "surface": "読む",
+     "reading": "よむ",
+     "words": [
+      "よむ"
+     ]
+    },
+    {
+     "surface": "ほうがよい",
+     "reading": "ほうがよい",
+     "words": [
+      "ほうがよい"
+     ]
+    }
+   ],
+   "rank": 537,
+   "pair_words": [
+    "もっと"
+   ],
+   "test_index": 109,
+   "id": 2026
+  },
+  {
+   "line": 61384,
+   "surface": "ある村に一人の老人が住んでいた",
+   "en": "There lived an old man in a village .",
+   "chunks": [
+    {
+     "surface": "ある",
+     "reading": "ある",
+     "words": [
+      "ある"
+     ]
+    },
+    {
+     "surface": "村に",
+     "reading": "むらに",
+     "words": [
+      "むら",
+      "に"
+     ]
+    },
+    {
+     "surface": "一人の",
+     "reading": "ひとりの",
+     "words": [
+      "ひとり",
+      "の"
+     ]
+    },
+    {
+     "surface": "老人が",
+     "reading": "ろうじんが",
+     "words": [
+      "ろうじん",
+      "が"
+     ]
+    },
+    {
+     "surface": "住んでいた",
+     "reading": "すんでいた",
+     "words": [
+      "すんでいた"
+     ]
+    }
+   ],
+   "rank": 1258,
+   "pair_words": [],
+   "test_index": 599,
+   "id": 2027
+  },
+  {
+   "line": 145309,
+   "surface": "丘の上から彼の家が見えた",
+   "en": "His house was in sight from the top of the hill .",
+   "chunks": [
+    {
+     "surface": "丘の",
+     "reading": "おかの",
+     "words": [
+      "おか",
+      "の"
+     ]
+    },
+    {
+     "surface": "上から",
+     "reading": "うえから",
+     "words": [
+      "うえ",
+      "から"
+     ]
+    },
+    {
+     "surface": "彼の",
+     "reading": "かれの",
+     "words": [
+      "かれ",
+      "の"
+     ]
+    },
+    {
+     "surface": "家が",
+     "reading": "いえが",
+     "words": [
+      "いえ",
+      "が"
+     ]
+    },
+    {
+     "surface": "見えた",
+     "reading": "みえた",
+     "words": [
+      "みえた"
+     ]
+    }
+   ],
+   "rank": 613,
+   "pair_words": [
+    "いえ"
+   ],
+   "test_index": 312,
+   "id": 2028
+  },
+  {
+   "line": 113277,
+   "surface": "詩なんかには全然興味がないよ",
+   "en": "I do n't give a damn about poetry .",
+   "chunks": [
+    {
+     "surface": "詩なんかには",
+     "reading": "しなんかには",
+     "words": [
+      "し",
+      "なんか",
+      "には"
+     ]
+    },
+    {
+     "surface": "全然",
+     "reading": "ぜんぜん",
+     "words": [
+      "ぜんぜん"
+     ]
+    },
+    {
+     "surface": "興味がないよ",
+     "reading": "きょうみがないよ",
+     "words": [
+      "きょうみ",
+      "が",
+      "ない",
+      "よ"
+     ]
+    }
+   ],
+   "rank": 1402,
+   "pair_words": [],
+   "test_index": 531,
+   "id": 2029
+  },
+  {
+   "line": 121900,
+   "surface": "彼の要求は次の通りであった",
+   "en": "His request was as follows .",
+   "chunks": [
+    {
+     "surface": "彼の",
+     "reading": "かれの",
+     "words": [
+      "かれ",
+      "の"
+     ]
+    },
+    {
+     "surface": "要求は",
+     "reading": "ようきゅうは",
+     "words": [
+      "ようきゅう",
+      "は"
+     ]
+    },
+    {
+     "surface": "次の",
+     "reading": "つぎの",
+     "words": [
+      "つぎの"
+     ]
+    },
+    {
+     "surface": "通り",
+     "reading": "とおり",
+     "words": [
+      "とおり"
+     ]
+    },
+    {
+     "surface": "であった",
+     "reading": "であった",
+     "words": [
+      "であった"
+     ]
+    }
+   ],
+   "rank": 620,
+   "pair_words": [
+    "とおり"
+   ],
+   "test_index": 285,
+   "id": 2030
+  },
+  {
+   "line": 94180,
+   "surface": "彼らはジェーンが正直であると信じている",
+   "en": "They believe Jane honest .",
+   "chunks": [
+    {
+     "surface": "彼らは",
+     "reading": "かれらは",
+     "words": [
+      "かれら",
+      "は"
+     ]
+    },
+    {
+     "surface": "ジェーンが",
+     "reading": "じぇーんが",
+     "words": [
+      "じぇーん",
+      "が"
+     ]
+    },
+    {
+     "surface": "正直",
+     "reading": "しょうじき",
+     "words": [
+      "しょうじき"
+     ]
+    },
+    {
+     "surface": "であると",
+     "reading": "であると",
+     "words": [
+      "である",
+      "と"
+     ]
+    },
+    {
+     "surface": "信じている",
+     "reading": "しんじている",
+     "words": [
+      "しんじている"
+     ]
+    }
+   ],
+   "rank": 1440,
+   "pair_words": [],
+   "test_index": 406,
+   "id": 2031
+  },
+  {
+   "line": 113389,
+   "surface": "この建物もまた銀行です",
+   "en": "This building also is a bank .",
+   "chunks": [
+    {
+     "surface": "この",
+     "reading": "この",
+     "words": [
+      "この"
+     ]
+    },
+    {
+     "surface": "建物も",
+     "reading": "たてものも",
+     "words": [
+      "たてもの",
+      "も"
+     ]
+    },
+    {
+     "surface": "また",
+     "reading": "また",
+     "words": [
+      "また"
+     ]
+    },
+    {
+     "surface": "銀行です",
+     "reading": "ぎんこうです",
+     "words": [
+      "ぎんこう",
+      "です"
+     ]
+    }
+   ],
+   "rank": 665,
+   "pair_words": [
+    "また"
+   ],
+   "test_index": 144,
+   "id": 2032
+  },
+  {
+   "line": 127121,
+   "surface": "私達は金持ちではあるまいし",
+   "en": "It is n't as if we were rich .",
+   "chunks": [
+    {
+     "surface": "私達は",
+     "reading": "わたしたちは",
+     "words": [
+      "わたしたち",
+      "は"
+     ]
+    },
+    {
+     "surface": "金持ちでは",
+     "reading": "かねもちでは",
+     "words": [
+      "かねもち",
+      "で",
+      "は"
+     ]
+    },
+    {
+     "surface": "あるまいし",
+     "reading": "あるまいし",
+     "words": [
+      "ある",
+      "まい",
+      "し"
+     ]
+    }
+   ],
+   "rank": 1452,
+   "pair_words": [],
+   "test_index": 427,
+   "id": 2033
+  },
+  {
+   "line": 46799,
+   "surface": "今日は昼食をとる時間がない",
+   "en": "I do n't have enough time to eat lunch today .",
+   "chunks": [
+    {
+     "surface": "今日は",
+     "reading": "きょうは",
+     "words": [
+      "きょう",
+      "は"
+     ]
+    },
+    {
+     "surface": "昼食をとる",
+     "reading": "ちゅうしょくをとる",
+     "words": [
+      "ちゅうしょく",
+      "を",
+      "とる"
+     ]
+    },
+    {
+     "surface": "時間がない",
+     "reading": "じかんがない",
+     "words": [
+      "じかん",
+      "が",
+      "ない"
+     ]
+    }
+   ],
+   "rank": 744,
+   "pair_words": [
+    "とる"
+   ],
+   "test_index": 67,
+   "id": 2034
+  },
+  {
+   "line": 29342,
+   "surface": "事故についての彼の説明は君のと一致する",
+   "en": "His account of the accident accords with yours .",
+   "chunks": [
+    {
+     "surface": "事故についての",
+     "reading": "じこについての",
+     "words": [
+      "じこ",
+      "について",
+      "の"
+     ]
+    },
+    {
+     "surface": "彼の",
+     "reading": "かれの",
+     "words": [
+      "かれの"
+     ]
+    },
+    {
+     "surface": "説明は",
+     "reading": "せつめいは",
+     "words": [
+      "せつめい",
+      "は"
+     ]
+    },
+    {
+     "surface": "君のと",
+     "reading": "きみのと",
+     "words": [
+      "きみの",
+      "と"
+     ]
+    },
+    {
+     "surface": "一致する",
+     "reading": "いっちする",
+     "words": [
+      "いっち",
+      "する"
+     ]
+    }
+   ],
+   "rank": 1525,
+   "pair_words": [],
+   "test_index": 689,
+   "id": 2035
+  },
+  {
+   "line": 124584,
+   "surface": "彼はみんなが来てからやってきた",
+   "en": "He came after everybody had come .",
+   "chunks": [
+    {
+     "surface": "彼は",
+     "reading": "かれは",
+     "words": [
+      "かれ",
+      "は"
+     ]
+    },
+    {
+     "surface": "みんなが",
+     "reading": "みんなが",
+     "words": [
+      "みんな",
+      "が"
+     ]
+    },
+    {
+     "surface": "来てから",
+     "reading": "きてから",
+     "words": [
+      "きて",
+      "から"
+     ]
+    },
+    {
+     "surface": "やってきた",
+     "reading": "やってきた",
+     "words": [
+      "やってきた"
+     ]
+    }
+   ],
+   "rank": 762,
+   "pair_words": [
+    "きて",
+    "みんな"
+   ],
+   "test_index": 86,
+   "id": 2036
+  },
+  {
+   "line": 18230,
+   "surface": "それはあまりにもうますぎる話だ",
+   "en": "That 's too good a story to be true .",
+   "chunks": [
+    {
+     "surface": "それは",
+     "reading": "それは",
+     "words": [
+      "それ",
+      "は"
+     ]
+    },
+    {
+     "surface": "あまりにも",
+     "reading": "あまりにも",
+     "words": [
+      "あまりにも"
+     ]
+    },
+    {
+     "surface": "うま",
+     "reading": "うま",
+     "words": [
+      "うま"
+     ]
+    },
+    {
+     "surface": "すぎる",
+     "reading": "すぎる",
+     "words": [
+      "すぎる"
+     ]
+    },
+    {
+     "surface": "話だ",
+     "reading": "はなしだ",
+     "words": [
+      "はなし",
+      "だ"
+     ]
+    }
+   ],
+   "rank": 1662,
+   "pair_words": [],
+   "test_index": 553,
+   "id": 2037
+  },
+  {
+   "line": 149147,
+   "surface": "彼女には多くの欠点がある",
+   "en": "She has many faults .",
+   "chunks": [
+    {
+     "surface": "彼女には",
+     "reading": "かのじょには",
+     "words": [
+      "かのじょ",
+      "には"
+     ]
+    },
+    {
+     "surface": "多くの",
+     "reading": "おおくの",
+     "words": [
+      "おおく",
+      "の"
+     ]
+    },
+    {
+     "surface": "欠点が",
+     "reading": "けってんが",
+     "words": [
+      "けってん",
+      "が"
+     ]
+    },
+    {
+     "surface": "ある",
+     "reading": "ある",
+     "words": [
+      "ある"
+     ]
+    }
+   ],
+   "rank": 910,
+   "pair_words": [
+    "おおく"
+   ],
+   "test_index": 62,
+   "id": 2038
+  },
+  {
+   "line": 55405,
+   "surface": "何もすることがないなら寝た方がいい",
+   "en": "There 's nothing to do , so I may as well go to bed .",
+   "chunks": [
+    {
+     "surface": "何もする",
+     "reading": "なにもする",
+     "words": [
+      "なにも",
+      "する"
+     ]
+    },
+    {
+     "surface": "ことがないなら",
+     "reading": "ことがないなら",
+     "words": [
+      "こと",
+      "が",
+      "ない",
+      "なら"
+     ]
+    },
+    {
+     "surface": "寝た",
+     "reading": "ねた",
+     "words": [
+      "ねた"
+     ]
+    },
+    {
+     "surface": "方がいい",
+     "reading": "ほうがいい",
+     "words": [
+      "ほうがいい"
+     ]
+    }
+   ],
+   "rank": 1682,
+   "pair_words": [],
+   "test_index": 445,
+   "id": 2039
+  },
+  {
+   "line": 59505,
+   "surface": "雪のため列車が遅れた",
+   "en": "Owing to the snow , the train was delayed .",
+   "chunks": [
+    {
+     "surface": "雪の",
+     "reading": "ゆきの",
+     "words": [
+      "ゆき",
+      "の"
+     ]
+    },
+    {
+     "surface": "ため",
+     "reading": "ため",
+     "words": [
+      "ため"
+     ]
+    },
+    {
+     "surface": "列車が",
+     "reading": "れっしゃが",
+     "words": [
+      "れっしゃ",
+      "が"
+     ]
+    },
+    {
+     "surface": "遅れた",
+     "reading": "おくれた",
+     "words": [
+      "おくれた"
+     ]
+    }
+   ],
+   "rank": 938,
+   "pair_words": [
+    "ゆき"
+   ],
+   "test_index": 314,
+   "id": 2040
+  },
+  {
+   "line": 56153,
+   "surface": "昔ここにお城がありました",
+   "en": "There was a castle here many years ago .",
+   "chunks": [
+    {
+     "surface": "昔",
+     "reading": "むかし",
+     "words": [
+      "むかし"
+     ]
+    },
+    {
+     "surface": "ここに",
+     "reading": "ここに",
+     "words": [
+      "ここ",
+      "に"
+     ]
+    },
+    {
+     "surface": "お城が",
+     "reading": "おしろが",
+     "words": [
+      "お",
+      "しろ",
+      "が"
+     ]
+    },
+    {
+     "surface": "ありました",
+     "reading": "ありました",
+     "words": [
+      "ありました"
+     ]
+    }
+   ],
+   "rank": 1721,
+   "pair_words": [],
+   "test_index": 537,
+   "id": 2041
+  },
+  {
+   "line": 63755,
+   "surface": "自由すぎると人はみなだめになる",
+   "en": "Too much liberty spoils all .",
+   "chunks": [
+    {
+     "surface": "自由",
+     "reading": "じゆう",
+     "words": [
+      "じゆう"
+     ]
+    },
+    {
+     "surface": "すぎると",
+     "reading": "すぎると",
+     "words": [
+      "すぎる",
+      "と"
+     ]
+    },
+    {
+     "surface": "人は",
+     "reading": "ひとは",
+     "words": [
+      "ひと",
+      "は"
+     ]
+    },
+    {
+     "surface": "みな",
+     "reading": "みな",
+     "words": [
+      "みな"
+     ]
+    },
+    {
+     "surface": "だめになる",
+     "reading": "だめになる",
+     "words": [
+      "だめ",
+      "になる"
+     ]
+    }
+   ],
+   "rank": 954,
+   "pair_words": [
+    "みな"
+   ],
+   "test_index": 399,
+   "id": 2042
+  },
+  {
+   "line": 125250,
+   "surface": "私たちは生きるために食べる",
+   "en": "We eat so that we can live .",
+   "chunks": [
+    {
+     "surface": "私たちは",
+     "reading": "わたしたちは",
+     "words": [
+      "わたしたち",
+      "は"
+     ]
+    },
+    {
+     "surface": "生きる",
+     "reading": "いきる",
+     "words": [
+      "いきる"
+     ]
+    },
+    {
+     "surface": "ために",
+     "reading": "ために",
+     "words": [
+      "ために"
+     ]
+    },
+    {
+     "surface": "食べる",
+     "reading": "たべる",
+     "words": [
+      "たべる"
+     ]
+    }
+   ],
+   "rank": 1772,
+   "pair_words": [],
+   "test_index": 646,
+   "id": 2043
+  },
+  {
+   "line": 102410,
+   "surface": "正直いって私は彼女が嫌いだ",
+   "en": "Frankly speaking , I do n't like her .",
+   "chunks": [
+    {
+     "surface": "正直",
+     "reading": "しょうじき",
+     "words": [
+      "しょうじき"
+     ]
+    },
+    {
+     "surface": "いって",
+     "reading": "いって",
+     "words": [
+      "いって"
+     ]
+    },
+    {
+     "surface": "私は",
+     "reading": "わたしは",
+     "words": [
+      "わたし",
+      "は"
+     ]
+    },
+    {
+     "surface": "彼女が",
+     "reading": "かのじょが",
+     "words": [
+      "かのじょ",
+      "が"
+     ]
+    },
+    {
+     "surface": "嫌いだ",
+     "reading": "きらいだ",
+     "words": [
+      "きらい",
+      "だ"
+     ]
+    }
+   ],
+   "rank": 964,
+   "pair_words": [
+    "いって"
+   ],
+   "test_index": 191,
+   "id": 2044
+  },
+  {
+   "line": 102964,
+   "surface": "調べてもらう必要がある",
+   "en": "It wants looking into .",
+   "chunks": [
+    {
+     "surface": "調べて",
+     "reading": "しらべて",
+     "words": [
+      "しらべて"
+     ]
+    },
+    {
+     "surface": "もらう",
+     "reading": "もらう",
+     "words": [
+      "もらう"
+     ]
+    },
+    {
+     "surface": "必要が",
+     "reading": "ひつようが",
+     "words": [
+      "ひつよう",
+      "が"
+     ]
+    },
+    {
+     "surface": "ある",
+     "reading": "ある",
+     "words": [
+      "ある"
+     ]
+    }
+   ],
+   "rank": 1782,
+   "pair_words": [],
+   "test_index": 450,
+   "id": 2045
+  },
+  {
+   "line": 13269,
+   "surface": "すみませんもう一度ゆっくり言ってください",
+   "en": "Excuse me , could you say that again more slowly ?",
+   "chunks": [
+    {
+     "surface": "すみません",
+     "reading": "すみません",
+     "words": [
+      "すみません"
+     ]
+    },
+    {
+     "surface": "もう一度",
+     "reading": "もういちど",
+     "words": [
+      "もういちど"
+     ]
+    },
+    {
+     "surface": "ゆっくり",
+     "reading": "ゆっくり",
+     "words": [
+      "ゆっくり"
+     ]
+    },
+    {
+     "surface": "言って",
+     "reading": "いって",
+     "words": [
+      "いって"
+     ]
+    },
+    {
+     "surface": "ください",
+     "reading": "ください",
+     "words": [
+      "ください"
+     ]
+    }
+   ],
+   "rank": 999,
+   "pair_words": [
+    "いって"
+   ],
+   "test_index": 357,
+   "id": 2046
+  },
+  {
+   "line": 86907,
+   "surface": "父が死んで十年になる",
+   "en": "It is ten years since my father died .",
+   "chunks": [
+    {
+     "surface": "父が",
+     "reading": "ちちが",
+     "words": [
+      "ちち",
+      "が"
+     ]
+    },
+    {
+     "surface": "死んで",
+     "reading": "しんで",
+     "words": [
+      "しんで"
+     ]
+    },
+    {
+     "surface": "十",
+     "reading": "じゅう",
+     "words": [
+      "じゅう"
+     ]
+    },
+    {
+     "surface": "年になる",
+     "reading": "ねんになる",
+     "words": [
+      "ねん",
+      "になる"
+     ]
+    }
+   ],
+   "rank": 2112,
+   "pair_words": [],
+   "test_index": 691,
+   "id": 2047
+  },
+  {
+   "line": 1524,
+   "surface": "彼がその問題を解くのは難しい",
+   "en": "It is difficult for him to solve the problem .",
+   "chunks": [
+    {
+     "surface": "彼が",
+     "reading": "かれが",
+     "words": [
+      "かれ",
+      "が"
+     ]
+    },
+    {
+     "surface": "その",
+     "reading": "その",
+     "words": [
+      "その"
+     ]
+    },
+    {
+     "surface": "問題を",
+     "reading": "もんだいを",
+     "words": [
+      "もんだい",
+      "を"
+     ]
+    },
+    {
+     "surface": "解くのは",
+     "reading": "とくのは",
+     "words": [
+      "とく",
+      "の",
+      "は"
+     ]
+    },
+    {
+     "surface": "難しい",
+     "reading": "むずかしい",
+     "words": [
+      "むずかしい"
+     ]
+    }
+   ],
+   "rank": 1004,
+   "pair_words": [
+    "とく"
+   ],
+   "test_index": 111,
+   "id": 2048
+  },
+  {
+   "line": 75376,
+   "surface": "彼の目標は医者になることだ",
+   "en": "His aim is to become a doctor .",
+   "chunks": [
+    {
+     "surface": "彼の",
+     "reading": "かれの",
+     "words": [
+      "かれの"
+     ]
+    },
+    {
+     "surface": "目標は",
+     "reading": "もくひょうは",
+     "words": [
+      "もくひょう",
+      "は"
+     ]
+    },
+    {
+     "surface": "医者になる",
+     "reading": "いしゃになる",
+     "words": [
+      "いしゃ",
+      "になる"
+     ]
+    },
+    {
+     "surface": "ことだ",
+     "reading": "ことだ",
+     "words": [
+      "こと",
+      "だ"
+     ]
+    }
+   ],
+   "rank": 2115,
+   "pair_words": [],
+   "test_index": 403,
+   "id": 2049
+  },
+  {
+   "line": 20575,
+   "surface": "その問題を解くのはやさしい",
+   "en": "It is easy to solve the problem .",
+   "chunks": [
+    {
+     "surface": "その",
+     "reading": "その",
+     "words": [
+      "その"
+     ]
+    },
+    {
+     "surface": "問題を",
+     "reading": "もんだいを",
+     "words": [
+      "もんだい",
+      "を"
+     ]
+    },
+    {
+     "surface": "解くのは",
+     "reading": "とくのは",
+     "words": [
+      "とく",
+      "の",
+      "は"
+     ]
+    },
+    {
+     "surface": "やさしい",
+     "reading": "やさしい",
+     "words": [
+      "やさしい"
+     ]
+    }
+   ],
+   "rank": 1004,
+   "pair_words": [
+    "とく"
+   ],
+   "test_index": 221,
+   "id": 2050
+  },
+  {
+   "line": 127370,
+   "surface": "私たちは森の中で道に迷った",
+   "en": "We lost our way in the woods .",
+   "chunks": [
+    {
+     "surface": "私たちは",
+     "reading": "わたしたちは",
+     "words": [
+      "わたしたち",
+      "は"
+     ]
+    },
+    {
+     "surface": "森の",
+     "reading": "もりの",
+     "words": [
+      "もり",
+      "の"
+     ]
+    },
+    {
+     "surface": "中で",
+     "reading": "なかで",
+     "words": [
+      "なか",
+      "で"
+     ]
+    },
+    {
+     "surface": "道に迷った",
+     "reading": "みちにまよった",
+     "words": [
+      "みちにまよった"
+     ]
+    }
+   ],
+   "rank": 2124,
+   "pair_words": [],
+   "test_index": 444,
+   "id": 2051
+  },
+  {
+   "line": 15041,
+   "surface": "だれでもがみな正直とは限らない",
+   "en": "Everyone is not honest .",
+   "chunks": [
+    {
+     "surface": "だれでもが",
+     "reading": "だれでもが",
+     "words": [
+      "だれ",
+      "でも",
+      "が"
+     ]
+    },
+    {
+     "surface": "みな",
+     "reading": "みな",
+     "words": [
+      "みな"
+     ]
+    },
+    {
+     "surface": "正直",
+     "reading": "しょうじき",
+     "words": [
+      "しょうじき"
+     ]
+    },
+    {
+     "surface": "とは限らない",
+     "reading": "とはかぎらない",
+     "words": [
+      "とはかぎらない"
+     ]
+    }
+   ],
+   "rank": 1171,
+   "pair_words": [
+    "みな"
+   ],
+   "test_index": 227,
+   "id": 2052
+  },
+  {
+   "line": 9180,
+   "surface": "猫でも王様は見ることが出来る",
+   "en": "Even a cat may look at a king .",
+   "chunks": [
+    {
+     "surface": "猫でも",
+     "reading": "ねこでも",
+     "words": [
+      "ねこ",
+      "でも"
+     ]
+    },
+    {
+     "surface": "王様は",
+     "reading": "おうさまは",
+     "words": [
+      "おうさま",
+      "は"
+     ]
+    },
+    {
+     "surface": "見る",
+     "reading": "みる",
+     "words": [
+      "みる"
+     ]
+    },
+    {
+     "surface": "ことが出来る",
+     "reading": "ことができる",
+     "words": [
+      "ことができる"
+     ]
+    }
+   ],
+   "rank": 2417,
+   "pair_words": [],
+   "test_index": 405,
+   "id": 2053
+  },
+  {
+   "line": 10212,
+   "surface": "通りの騒音で仕事に影響が出た",
+   "en": "The noise from the street affected our work .",
+   "chunks": [
+    {
+     "surface": "通りの",
+     "reading": "とおりの",
+     "words": [
+      "とおり",
+      "の"
+     ]
+    },
+    {
+     "surface": "騒音で",
+     "reading": "そうおんで",
+     "words": [
+      "そうおん",
+      "で"
+     ]
+    },
+    {
+     "surface": "仕事に",
+     "reading": "しごとに",
+     "words": [
+      "しごと",
+      "に"
+     ]
+    },
+    {
+     "surface": "影響が",
+     "reading": "えいきょうが",
+     "words": [
+      "えいきょう",
+      "が"
+     ]
+    },
+    {
+     "surface": "出た",
+     "reading": "でた",
+     "words": [
+      "でた"
+     ]
+    }
+   ],
+   "rank": 1200,
+   "pair_words": [
+    "とおり"
+   ],
+   "test_index": 272,
+   "id": 2054
+  },
+  {
+   "line": 9071,
+   "surface": "ほかの男たちが数人やってきた",
+   "en": "Some other boys came along .",
+   "chunks": [
+    {
+     "surface": "ほかの",
+     "reading": "ほかの",
+     "words": [
+      "ほかの"
+     ]
+    },
+    {
+     "surface": "男",
+     "reading": "おとこ",
+     "words": [
+      "おとこ"
+     ]
+    },
+    {
+     "surface": "たちが",
+     "reading": "たちが",
+     "words": [
+      "たち",
+      "が"
+     ]
+    },
+    {
+     "surface": "数人",
+     "reading": "すうにん",
+     "words": [
+      "すうにん"
+     ]
+    },
+    {
+     "surface": "やってきた",
+     "reading": "やってきた",
+     "words": [
+      "やってきた"
+     ]
+    }
+   ],
+   "rank": 2560,
+   "pair_words": [],
+   "test_index": 452,
+   "id": 2055
+  },
+  {
+   "line": 104511,
+   "surface": "父は中国へ行ってしまった",
+   "en": "My father has gone to China .",
+   "chunks": [
+    {
+     "surface": "父は",
+     "reading": "ちちは",
+     "words": [
+      "ちち",
+      "は"
+     ]
+    },
+    {
+     "surface": "中国へ",
+     "reading": "ちゅうごくへ",
+     "words": [
+      "ちゅうごく",
+      "へ"
+     ]
+    },
+    {
+     "surface": "行って",
+     "reading": "いって",
+     "words": [
+      "いって"
+     ]
+    },
+    {
+     "surface": "しまった",
+     "reading": "しまった",
+     "words": [
+      "しまった"
+     ]
+    }
+   ],
+   "rank": 1221,
+   "pair_words": [
+    "いって"
+   ],
+   "test_index": 26,
+   "id": 2056
+  },
+  {
+   "line": 45793,
+   "surface": "人を外見で判断してはいけない",
+   "en": "Do n't judge people by their appearance .",
+   "chunks": [
+    {
+     "surface": "人を",
+     "reading": "ひとを",
+     "words": [
+      "ひと",
+      "を"
+     ]
+    },
+    {
+     "surface": "外見で",
+     "reading": "がいけんで",
+     "words": [
+      "がいけん",
+      "で"
+     ]
+    },
+    {
+     "surface": "判断しては",
+     "reading": "はんだんしては",
+     "words": [
+      "はんだん",
+      "して",
+      "は"
+     ]
+    },
+    {
+     "surface": "いけない",
+     "reading": "いけない",
+     "words": [
+      "いけない"
+     ]
+    }
+   ],
+   "rank": 2824,
+   "pair_words": [],
+   "test_index": 520,
+   "id": 2057
+  },
+  {
+   "line": 110338,
+   "surface": "私達はもっと早く起きるべきだろう",
+   "en": "Should we get up earlier ?",
+   "chunks": [
+    {
+     "surface": "私達は",
+     "reading": "わたしたちは",
+     "words": [
+      "わたしたち",
+      "は"
+     ]
+    },
+    {
+     "surface": "もっと",
+     "reading": "もっと",
+     "words": [
+      "もっと"
+     ]
+    },
+    {
+     "surface": "早く",
+     "reading": "はやく",
+     "words": [
+      "はやく"
+     ]
+    },
+    {
+     "surface": "起きるべきだろう",
+     "reading": "おきるべきだろう",
+     "words": [
+      "おきる",
+      "べき",
+      "だろう"
+     ]
+    }
+   ],
+   "rank": 1232,
+   "pair_words": [
+    "もっと"
+   ],
+   "test_index": 390,
+   "id": 2058
+  },
+  {
+   "line": 50169,
+   "surface": "カメラを持っていくのを忘れないでください",
+   "en": "Do n't forget to take a camera with you .",
+   "chunks": [
+    {
+     "surface": "カメラを",
+     "reading": "かめらを",
+     "words": [
+      "かめら",
+      "を"
+     ]
+    },
+    {
+     "surface": "持って",
+     "reading": "もって",
+     "words": [
+      "もって"
+     ]
+    },
+    {
+     "surface": "いくのを",
+     "reading": "いくのを",
+     "words": [
+      "いく",
+      "の",
+      "を"
+     ]
+    },
+    {
+     "surface": "忘れないで",
+     "reading": "わすれないで",
+     "words": [
+      "わすれないで"
+     ]
+    },
+    {
+     "surface": "ください",
+     "reading": "ください",
+     "words": [
+      "ください"
+     ]
+    }
+   ],
+   "rank": 2859,
+   "pair_words": [],
+   "test_index": 600,
+   "id": 2059
+  },
+  {
+   "line": 83660,
+   "surface": "それはホテルから遠くありません",
+   "en": "It is not far away from the hotel .",
+   "chunks": [
+    {
+     "surface": "それは",
+     "reading": "それは",
+     "words": [
+      "それ",
+      "は"
+     ]
+    },
+    {
+     "surface": "ホテルから",
+     "reading": "ほてるから",
+     "words": [
+      "ほてる",
+      "から"
+     ]
+    },
+    {
+     "surface": "遠く",
+     "reading": "とおく",
+     "words": [
+      "とおく"
+     ]
+    },
+    {
+     "surface": "ありません",
+     "reading": "ありません",
+     "words": [
+      "ありません"
+     ]
+    }
+   ],
+   "rank": 1263,
+   "pair_words": [
+    "とおく"
+   ],
+   "test_index": 96,
+   "id": 2060
+  },
+  {
+   "line": 20038,
+   "surface": "太陽は時折顔を見せた",
+   "en": "The sun sometimes shone .",
+   "chunks": [
+    {
+     "surface": "太陽は",
+     "reading": "たいようは",
+     "words": [
+      "たいよう",
+      "は"
+     ]
+    },
+    {
+     "surface": "時折",
+     "reading": "ときおり",
+     "words": [
+      "ときおり"
+     ]
+    },
+    {
+     "surface": "顔を",
+     "reading": "かおを",
+     "words": [
+      "かお",
+      "を"
+     ]
+    },
+    {
+     "surface": "見せた",
+     "reading": "みせた",
+     "words": [
+      "みせた"
+     ]
+    }
+   ],
+   "rank": 2961,
+   "pair_words": [],
+   "test_index": 508,
+   "id": 2061
+  },
+  {
+   "line": 80445,
+   "surface": "来て下さい君にぜひ会いたいから",
+   "en": "Please come . I 'm anxious to see you .",
+   "chunks": [
+    {
+     "surface": "来て",
+     "reading": "きて",
+     "words": [
+      "きて"
+     ]
+    },
+    {
+     "surface": "下さい",
+     "reading": "ください",
+     "words": [
+      "ください"
+     ]
+    },
+    {
+     "surface": "君に",
+     "reading": "きみに",
+     "words": [
+      "きみ",
+      "に"
+     ]
+    },
+    {
+     "surface": "ぜひ",
+     "reading": "ぜひ",
+     "words": [
+      "ぜひ"
+     ]
+    },
+    {
+     "surface": "会いたいから",
+     "reading": "あいたいから",
+     "words": [
+      "あい",
+      "たい",
+      "から"
+     ]
+    }
+   ],
+   "rank": 1364,
+   "pair_words": [
+    "きて"
+   ],
+   "test_index": 252,
+   "id": 2062
+  },
+  {
+   "line": 48780,
+   "surface": "もうそろそろ失礼しなくては",
+   "en": "Well , I have to be going .",
+   "chunks": [
+    {
+     "surface": "もう",
+     "reading": "もう",
+     "words": [
+      "もう"
+     ]
+    },
+    {
+     "surface": "そろそろ",
+     "reading": "そろそろ",
+     "words": [
+      "そろそろ"
+     ]
+    },
+    {
+     "surface": "失礼",
+     "reading": "しつれい",
+     "words": [
+      "しつれい"
+     ]
+    },
+    {
+     "surface": "しなくては",
+     "reading": "しなくては",
+     "words": [
+      "しなくて",
+      "は"
+     ]
+    }
+   ],
+   "rank": 4288,
+   "pair_words": [],
+   "test_index": 484,
+   "id": 2063
+  },
+  {
+   "line": 83247,
+   "surface": "彼の名は町のみんなに知られている",
+   "en": "His name is known to everybody in our town .",
+   "chunks": [
+    {
+     "surface": "彼の",
+     "reading": "かれの",
+     "words": [
+      "かれの"
+     ]
+    },
+    {
+     "surface": "名は",
+     "reading": "なは",
+     "words": [
+      "な",
+      "は"
+     ]
+    },
+    {
+     "surface": "町の",
+     "reading": "まちの",
+     "words": [
+      "まち",
+      "の"
+     ]
+    },
+    {
+     "surface": "みんなに",
+     "reading": "みんなに",
+     "words": [
+      "みんな",
+      "に"
+     ]
+    },
+    {
+     "surface": "知られている",
+     "reading": "しられている",
+     "words": [
+      "しられている"
+     ]
+    }
+   ],
+   "rank": 1369,
+   "pair_words": [
+    "みんな"
+   ],
+   "test_index": 132,
+   "id": 2064
+  },
+  {
+   "line": 97314,
+   "surface": "お見送りくださってどうもありがとう",
+   "en": "It 's nice of you to see me off .",
+   "chunks": [
+    {
+     "surface": "お見送り",
+     "reading": "おみおくり",
+     "words": [
+      "お",
+      "みおくり"
+     ]
+    },
+    {
+     "surface": "くださって",
+     "reading": "くださって",
+     "words": [
+      "くださって"
+     ]
+    },
+    {
+     "surface": "どうもありがとう",
+     "reading": "どうもありがとう",
+     "words": [
+      "どうもありがとう"
+     ]
+    }
+   ],
+   "rank": 4333,
+   "pair_words": [],
+   "test_index": 634,
+   "id": 2065
+  },
+  {
+   "line": 85343,
+   "surface": "私はおじさんからすてきな時計をもらった",
+   "en": "I was given a nice watch by my uncle .",
+   "chunks": [
+    {
+     "surface": "私は",
+     "reading": "わたしは",
+     "words": [
+      "わたし",
+      "は"
+     ]
+    },
+    {
+     "surface": "おじさんから",
+     "reading": "おじさんから",
+     "words": [
+      "おじさん",
+      "から"
+     ]
+    },
+    {
+     "surface": "すてきな",
+     "reading": "すてきな",
+     "words": [
+      "すてきな"
+     ]
+    },
+    {
+     "surface": "時計を",
+     "reading": "とけいを",
+     "words": [
+      "とけい",
+      "を"
+     ]
+    },
+    {
+     "surface": "もらった",
+     "reading": "もらった",
+     "words": [
+      "もらった"
+     ]
+    }
+   ],
+   "rank": 1592,
+   "pair_words": [
+    "おじさん"
+   ],
+   "test_index": 196,
+   "id": 2066
+  },
+  {
+   "line": 140008,
+   "surface": "光が刺激となって花が咲く",
+   "en": "Light is the stimulus that causes a flower to open .",
+   "chunks": [
+    {
+     "surface": "光が",
+     "reading": "ひかりが",
+     "words": [
+      "ひかり",
+      "が"
+     ]
+    },
+    {
+     "surface": "刺激",
+     "reading": "しげき",
+     "words": [
+      "しげき"
+     ]
+    },
+    {
+     "surface": "となって",
+     "reading": "となって",
+     "words": [
+      "となって"
+     ]
+    },
+    {
+     "surface": "花が",
+     "reading": "はなが",
+     "words": [
+      "はな",
+      "が"
+     ]
+    },
+    {
+     "surface": "咲く",
+     "reading": "さく",
+     "words": [
+      "さく"
+     ]
+    }
+   ],
+   "rank": 4407,
+   "pair_words": [],
+   "test_index": 441,
+   "id": 2067
+  },
+  {
+   "line": 16710,
+   "surface": "あなたはいつも夫の不平ばかり言っている",
+   "en": "You are always complaining about your husband .",
+   "chunks": [
+    {
+     "surface": "あなたは",
+     "reading": "あなたは",
+     "words": [
+      "あなた",
+      "は"
+     ]
+    },
+    {
+     "surface": "いつも",
+     "reading": "いつも",
+     "words": [
+      "いつも"
+     ]
+    },
+    {
+     "surface": "夫の",
+     "reading": "おっとの",
+     "words": [
+      "おっと",
+      "の"
+     ]
+    },
+    {
+     "surface": "不平ばかり",
+     "reading": "ふへいばかり",
+     "words": [
+      "ふへい",
+      "ばかり"
+     ]
+    },
+    {
+     "surface": "言っている",
+     "reading": "いっている",
+     "words": [
+      "いっている"
+     ]
+    }
+   ],
+   "rank": 1596,
+   "pair_words": [
+    "おっと"
+   ],
+   "test_index": 39,
+   "id": 2068
+  },
+  {
+   "line": 74432,
+   "surface": "暴力犯罪は郊外にも広がった",
+   "en": "Violent crime spread into the suburbs .",
+   "chunks": [
+    {
+     "surface": "暴力",
+     "reading": "ぼうりょく",
+     "words": [
+      "ぼうりょく"
+     ]
+    },
+    {
+     "surface": "犯罪は",
+     "reading": "はんざいは",
+     "words": [
+      "はんざい",
+      "は"
+     ]
+    },
+    {
+     "surface": "郊外にも",
+     "reading": "こうがいにも",
+     "words": [
+      "こうがい",
+      "にも"
+     ]
+    },
+    {
+     "surface": "広がった",
+     "reading": "ひろがった",
+     "words": [
+      "ひろがった"
+     ]
+    }
+   ],
+   "rank": 4581,
+   "pair_words": [],
+   "test_index": 530,
+   "id": 2069
+  },
+  {
+   "line": 138963,
+   "surface": "私たちは彼の成功を聞いて喜んだ",
+   "en": "We were delighted to hear of his success .",
+   "chunks": [
+    {
+     "surface": "私たちは",
+     "reading": "わたしたちは",
+     "words": [
+      "わたしたち",
+      "は"
+     ]
+    },
+    {
+     "surface": "彼の",
+     "reading": "かれの",
+     "words": [
+      "かれの"
+     ]
+    },
+    {
+     "surface": "成功を",
+     "reading": "せいこうを",
+     "words": [
+      "せいこう",
+      "を"
+     ]
+    },
+    {
+     "surface": "聞いて",
+     "reading": "きいて",
+     "words": [
+      "きいて"
+     ]
+    },
+    {
+     "surface": "喜んだ",
+     "reading": "よろこんだ",
+     "words": [
+      "よろこんだ"
+     ]
+    }
+   ],
+   "rank": 1649,
+   "pair_words": [
+    "きいて"
+   ],
+   "test_index": 182,
+   "id": 2070
+  },
+  {
+   "line": 58425,
+   "surface": "君と君の弟を見分けるのは難しい",
+   "en": "It is hard to distinguish you from your brother .",
+   "chunks": [
+    {
+     "surface": "君と",
+     "reading": "きみと",
+     "words": [
+      "きみ",
+      "と"
+     ]
+    },
+    {
+     "surface": "君の",
+     "reading": "きみの",
+     "words": [
+      "きみの"
+     ]
+    },
+    {
+     "surface": "弟を",
+     "reading": "おとうとを",
+     "words": [
+      "おとうと",
+      "を"
+     ]
+    },
+    {
+     "surface": "見分けるのは",
+     "reading": "みわけるのは",
+     "words": [
+      "みわける",
+      "の",
+      "は"
+     ]
+    },
+    {
+     "surface": "難しい",
+     "reading": "むずかしい",
+     "words": [
+      "むずかしい"
+     ]
+    }
+   ],
+   "rank": 4806,
+   "pair_words": [],
+   "test_index": 684,
+   "id": 2071
+  },
+  {
+   "line": 49010,
+   "surface": "たいていの少年は彼の名前を知っている",
+   "en": "Most boys know his name .",
+   "chunks": [
+    {
+     "surface": "たいていの",
+     "reading": "たいていの",
+     "words": [
+      "たいていの"
+     ]
+    },
+    {
+     "surface": "少年は",
+     "reading": "しょうねんは",
+     "words": [
+      "しょうねん",
+      "は"
+     ]
+    },
+    {
+     "surface": "彼の",
+     "reading": "かれの",
+     "words": [
+      "かれ",
+      "の"
+     ]
+    },
+    {
+     "surface": "名前を",
+     "reading": "なまえを",
+     "words": [
+      "なまえ",
+      "を"
+     ]
+    },
+    {
+     "surface": "知っている",
+     "reading": "しっている",
+     "words": [
+      "しっている"
+     ]
+    }
+   ],
+   "rank": 1674,
+   "pair_words": [
+    "しっている"
+   ],
+   "test_index": 282,
+   "id": 2072
+  },
+  {
+   "line": 130209,
+   "surface": "どのくらい日本にいらっしゃいますか",
+   "en": "How long have you been in Japan ?",
+   "chunks": [
+    {
+     "surface": "どのくらい",
+     "reading": "どのくらい",
+     "words": [
+      "どのくらい"
+     ]
+    },
+    {
+     "surface": "日本に",
+     "reading": "にほんに",
+     "words": [
+      "にほん",
+      "に"
+     ]
+    },
+    {
+     "surface": "いらっしゃいますか",
+     "reading": "いらっしゃいますか",
+     "words": [
+      "いらっしゃいます",
+      "か"
+     ]
+    }
+   ],
+   "rank": 4927,
+   "pair_words": [],
+   "test_index": 430,
+   "id": 2073
+  },
+  {
+   "line": 137335,
+   "surface": "音楽家は音の小さな違いが分かる",
+   "en": "A musician can appreciate small differences in sounds .",
+   "chunks": [
+    {
+     "surface": "音楽家は",
+     "reading": "おんがくかは",
+     "words": [
+      "おんがくか",
+      "は"
+     ]
+    },
+    {
+     "surface": "音の",
+     "reading": "おとの",
+     "words": [
+      "おと",
+      "の"
+     ]
+    },
+    {
+     "surface": "小さな",
+     "reading": "ちいさな",
+     "words": [
+      "ちいさな"
+     ]
+    },
+    {
+     "surface": "違いが",
+     "reading": "ちがいが",
+     "words": [
+      "ちがい",
+      "が"
+     ]
+    },
+    {
+     "surface": "分かる",
+     "reading": "わかる",
+     "words": [
+      "わかる"
+     ]
+    }
+   ],
+   "rank": 1887,
+   "pair_words": [
+    "おと"
+   ],
+   "test_index": 263,
+   "id": 2074
+  },
+  {
+   "line": 85589,
+   "surface": "君の心を傷つけるつもりはなかった",
+   "en": "I did n't mean to hurt you .",
+   "chunks": [
+    {
+     "surface": "君の",
+     "reading": "きみの",
+     "words": [
+      "きみの"
+     ]
+    },
+    {
+     "surface": "心を",
+     "reading": "こころを",
+     "words": [
+      "こころ",
+      "を"
+     ]
+    },
+    {
+     "surface": "傷つける",
+     "reading": "きずつける",
+     "words": [
+      "きずつける"
+     ]
+    },
+    {
+     "surface": "つもりはなかった",
+     "reading": "つもりはなかった",
+     "words": [
+      "つもり",
+      "は",
+      "なかった"
+     ]
+    }
+   ],
+   "rank": 4962,
+   "pair_words": [],
+   "test_index": 496,
+   "id": 2075
+  },
+  {
+   "line": 58463,
+   "surface": "暑い気候が雪を水にかえた",
+   "en": "The hot weather changed snow into water .",
+   "chunks": [
+    {
+     "surface": "暑い",
+     "reading": "あつい",
+     "words": [
+      "あつい"
+     ]
+    },
+    {
+     "surface": "気候が",
+     "reading": "きこうが",
+     "words": [
+      "きこう",
+      "が"
+     ]
+    },
+    {
+     "surface": "雪を",
+     "reading": "ゆきを",
+     "words": [
+      "ゆき",
+      "を"
+     ]
+    },
+    {
+     "surface": "水に",
+     "reading": "みずに",
+     "words": [
+      "みず",
+      "に"
+     ]
+    },
+    {
+     "surface": "かえた",
+     "reading": "かえた",
+     "words": [
+      "かえた"
+     ]
+    }
+   ],
+   "rank": 2020,
+   "pair_words": [
+    "ゆき"
+   ],
+   "test_index": 309,
+   "id": 2076
+  },
+  {
+   "line": 102341,
+   "surface": "それを考えるとぞっとする",
+   "en": "I shudder to think of it .",
+   "chunks": [
+    {
+     "surface": "それを",
+     "reading": "それを",
+     "words": [
+      "それ",
+      "を"
+     ]
+    },
+    {
+     "surface": "考えると",
+     "reading": "かんがえると",
+     "words": [
+      "かんがえる",
+      "と"
+     ]
+    },
+    {
+     "surface": "ぞっとする",
+     "reading": "ぞっとする",
+     "words": [
+      "ぞっと",
+      "する"
+     ]
+    }
+   ],
+   "rank": 4988,
+   "pair_words": [],
+   "test_index": 517,
+   "id": 2077
+  },
+  {
+   "line": 87818,
+   "surface": "その実験は偉大な発見をもたらした",
+   "en": "The experiments led to great discoveries .",
+   "chunks": [
+    {
+     "surface": "その",
+     "reading": "その",
+     "words": [
+      "その"
+     ]
+    },
+    {
+     "surface": "実験は",
+     "reading": "じっけんは",
+     "words": [
+      "じっけん",
+      "は"
+     ]
+    },
+    {
+     "surface": "偉大な",
+     "reading": "いだいな",
+     "words": [
+      "いだいな"
+     ]
+    },
+    {
+     "surface": "発見を",
+     "reading": "はっけんを",
+     "words": [
+      "はっけん",
+      "を"
+     ]
+    },
+    {
+     "surface": "もたらした",
+     "reading": "もたらした",
+     "words": [
+      "もたらした"
+     ]
+    }
+   ],
+   "rank": 2206,
+   "pair_words": [
+    "じっけん"
+   ],
+   "test_index": 72,
+   "id": 2078
+  },
+  {
+   "line": 136339,
+   "surface": "女は自らの成功を幸運のせいにした",
+   "en": "She attributed her success to luck .",
+   "chunks": [
+    {
+     "surface": "女は",
+     "reading": "おんなは",
+     "words": [
+      "おんな",
+      "は"
+     ]
+    },
+    {
+     "surface": "自らの",
+     "reading": "みずからの",
+     "words": [
+      "みずから",
+      "の"
+     ]
+    },
+    {
+     "surface": "成功を",
+     "reading": "せいこうを",
+     "words": [
+      "せいこう",
+      "を"
+     ]
+    },
+    {
+     "surface": "幸運の",
+     "reading": "こううんの",
+     "words": [
+      "こううん",
+      "の"
+     ]
+    },
+    {
+     "surface": "せいにした",
+     "reading": "せいにした",
+     "words": [
+      "せいにした"
+     ]
+    }
+   ],
+   "rank": 5035,
+   "pair_words": [],
+   "test_index": 518,
+   "id": 2079
+  },
+  {
+   "line": 52825,
+   "surface": "立派な羽が立派な鳥をつくる",
+   "en": "Fine feathers make fine birds .",
+   "chunks": [
+    {
+     "surface": "立派な",
+     "reading": "りっぱな",
+     "words": [
+      "りっぱな"
+     ]
+    },
+    {
+     "surface": "羽が",
+     "reading": "はねが",
+     "words": [
+      "はね",
+      "が"
+     ]
+    },
+    {
+     "surface": "立派な",
+     "reading": "りっぱな",
+     "words": [
+      "りっぱな"
+     ]
+    },
+    {
+     "surface": "鳥を",
+     "reading": "とりを",
+     "words": [
+      "とり",
+      "を"
+     ]
+    },
+    {
+     "surface": "つくる",
+     "reading": "つくる",
+     "words": [
+      "つくる"
+     ]
+    }
+   ],
+   "rank": 2303,
+   "pair_words": [
+    "とり"
+   ],
+   "test_index": 395,
+   "id": 2080
+  },
+  {
+   "line": 62725,
+   "surface": "もう少し安くなりませんか",
+   "en": "Can you give me a discount ?",
+   "chunks": [
+    {
+     "surface": "もう少し",
+     "reading": "もうすこし",
+     "words": [
+      "もうすこし"
+     ]
+    },
+    {
+     "surface": "安く",
+     "reading": "やすく",
+     "words": [
+      "やすく"
+     ]
+    },
+    {
+     "surface": "なりませんか",
+     "reading": "なりませんか",
+     "words": [
+      "なりません",
+      "か"
+     ]
+    }
+   ],
+   "rank": 5118,
+   "pair_words": [],
+   "test_index": 616,
+   "id": 2081
+  },
+  {
+   "line": 121451,
+   "surface": "いいえまた近いうちに来てね",
+   "en": "No problem . Come again soon .",
+   "chunks": [
+    {
+     "surface": "いいえ",
+     "reading": "いいえ",
+     "words": [
+      "いいえ"
+     ]
+    },
+    {
+     "surface": "また",
+     "reading": "また",
+     "words": [
+      "また"
+     ]
+    },
+    {
+     "surface": "近いうちに",
+     "reading": "ちかいうちに",
+     "words": [
+      "ちかいうちに"
+     ]
+    },
+    {
+     "surface": "来てね",
+     "reading": "きてね",
+     "words": [
+      "きて",
+      "ね"
+     ]
+    }
+   ],
+   "rank": 2349,
+   "pair_words": [
+    "いいえ",
+    "きて",
+    "また"
+   ],
+   "test_index": 231,
+   "id": 2082
+  },
+  {
+   "line": 13512,
+   "surface": "余暇をうまく利用するように努めなさい",
+   "en": "Try to make good use of your spare time .",
+   "chunks": [
+    {
+     "surface": "余暇を",
+     "reading": "よかを",
+     "words": [
+      "よか",
+      "を"
+     ]
+    },
+    {
+     "surface": "うまく",
+     "reading": "うまく",
+     "words": [
+      "うまく"
+     ]
+    },
+    {
+     "surface": "利用する",
+     "reading": "りようする",
+     "words": [
+      "りよう",
+      "する"
+     ]
+    },
+    {
+     "surface": "ように",
+     "reading": "ように",
+     "words": [
+      "ように"
+     ]
+    },
+    {
+     "surface": "努めなさい",
+     "reading": "つとめなさい",
+     "words": [
+      "つとめ",
+      "なさい"
+     ]
+    }
+   ],
+   "rank": 5288,
+   "pair_words": [],
+   "test_index": 567,
+   "id": 2083
+  },
+  {
+   "line": 116218,
+   "surface": "この時期に雪が降るのはふつうではない",
+   "en": "Snowing at this time of the year is unusual .",
+   "chunks": [
+    {
+     "surface": "この",
+     "reading": "この",
+     "words": [
+      "この"
+     ]
+    },
+    {
+     "surface": "時期に",
+     "reading": "じきに",
+     "words": [
+      "じき",
+      "に"
+     ]
+    },
+    {
+     "surface": "雪が",
+     "reading": "ゆきが",
+     "words": [
+      "ゆき",
+      "が"
+     ]
+    },
+    {
+     "surface": "降るのは",
+     "reading": "ふるのは",
+     "words": [
+      "ふる",
+      "の",
+      "は"
+     ]
+    },
+    {
+     "surface": "ふつうではない",
+     "reading": "ふつうではない",
+     "words": [
+      "ふつう",
+      "ではない"
+     ]
+    }
+   ],
+   "rank": 2366,
+   "pair_words": [
+    "ゆき"
+   ],
+   "test_index": 131,
+   "id": 2084
+  },
+  {
+   "line": 34476,
+   "surface": "平等は憲法で保障されている",
+   "en": "Equality is guaranteed by the Constitution .",
+   "chunks": [
+    {
+     "surface": "平等は",
+     "reading": "びょうどうは",
+     "words": [
+      "びょうどう",
+      "は"
+     ]
+    },
+    {
+     "surface": "憲法で",
+     "reading": "けんぽうで",
+     "words": [
+      "けんぽう",
+      "で"
+     ]
+    },
+    {
+     "surface": "保障",
+     "reading": "ほしょう",
+     "words": [
+      "ほしょう"
+     ]
+    },
+    {
+     "surface": "されている",
+     "reading": "されている",
+     "words": [
+      "されている"
+     ]
+    }
+   ],
+   "rank": 5568,
+   "pair_words": [],
+   "test_index": 558,
+   "id": 2085
+  },
+  {
+   "line": 36987,
+   "surface": "君はもっと分別をもちなさい",
+   "en": "You should know better .",
+   "chunks": [
+    {
+     "surface": "君は",
+     "reading": "きみは",
+     "words": [
+      "きみ",
+      "は"
+     ]
+    },
+    {
+     "surface": "もっと",
+     "reading": "もっと",
+     "words": [
+      "もっと"
+     ]
+    },
+    {
+     "surface": "分別を",
+     "reading": "ぶんべつを",
+     "words": [
+      "ぶんべつ",
+      "を"
+     ]
+    },
+    {
+     "surface": "もちなさい",
+     "reading": "もちなさい",
+     "words": [
+      "もち",
+      "なさい"
+     ]
+    }
+   ],
+   "rank": 2725,
+   "pair_words": [
+    "もっと"
+   ],
+   "test_index": 135,
+   "id": 2086
+  },
+  {
+   "line": 84974,
+   "surface": "この靴下の片方はどこだ",
+   "en": "Where is the mate to this sock ?",
+   "chunks": [
+    {
+     "surface": "この",
+     "reading": "この",
+     "words": [
+      "この"
+     ]
+    },
+    {
+     "surface": "靴下の",
+     "reading": "くつしたの",
+     "words": [
+      "くつした",
+      "の"
+     ]
+    },
+    {
+     "surface": "片方は",
+     "reading": "かたほうは",
+     "words": [
+      "かたほう",
+      "は"
+     ]
+    },
+    {
+     "surface": "どこだ",
+     "reading": "どこだ",
+     "words": [
+      "どこ",
+      "だ"
+     ]
+    }
+   ],
+   "rank": 5728,
+   "pair_words": [],
+   "test_index": 694,
+   "id": 2087
+  },
+  {
+   "line": 131943,
+   "surface": "自由にクッキーをお取り下さい",
+   "en": "Please help yourself to the cookies .",
+   "chunks": [
+    {
+     "surface": "自由に",
+     "reading": "じゆうに",
+     "words": [
+      "じゆうに"
+     ]
+    },
+    {
+     "surface": "クッキーを",
+     "reading": "くっきーを",
+     "words": [
+      "くっきー",
+      "を"
+     ]
+    },
+    {
+     "surface": "お取り",
+     "reading": "おとり",
+     "words": [
+      "お",
+      "とり"
+     ]
+    },
+    {
+     "surface": "下さい",
+     "reading": "ください",
+     "words": [
+      "ください"
+     ]
+    }
+   ],
+   "rank": 2811,
+   "pair_words": [
+    "とり"
+   ],
+   "test_index": 94,
+   "id": 2088
+  },
+  {
+   "line": 97687,
+   "surface": "まあ当分はそれで間に合うだろう",
+   "en": "Well , it 'll do for the time being .",
+   "chunks": [
+    {
+     "surface": "まあ",
+     "reading": "まあ",
+     "words": [
+      "まあ"
+     ]
+    },
+    {
+     "surface": "当分は",
+     "reading": "とうぶんは",
+     "words": [
+      "とうぶん",
+      "は"
+     ]
+    },
+    {
+     "surface": "それで",
+     "reading": "それで",
+     "words": [
+      "それ",
+      "で"
+     ]
+    },
+    {
+     "surface": "間に合うだろう",
+     "reading": "まにあうだろう",
+     "words": [
+      "まにあう",
+      "だろう"
+     ]
+    }
+   ],
+   "rank": 6074,
+   "pair_words": [],
+   "test_index": 503,
+   "id": 2089
+  },
+  {
+   "line": 38403,
+   "surface": "多くの観光客がその事故で負傷した",
+   "en": "A number of tourists were injured in the accident .",
+   "chunks": [
+    {
+     "surface": "多くの",
+     "reading": "おおくの",
+     "words": [
+      "おおく",
+      "の"
+     ]
+    },
+    {
+     "surface": "観光客が",
+     "reading": "かんこうきゃくが",
+     "words": [
+      "かんこうきゃく",
+      "が"
+     ]
+    },
+    {
+     "surface": "その",
+     "reading": "その",
+     "words": [
+      "その"
+     ]
+    },
+    {
+     "surface": "事故で",
+     "reading": "じこで",
+     "words": [
+      "じこ",
+      "で"
+     ]
+    },
+    {
+     "surface": "負傷した",
+     "reading": "ふしょうした",
+     "words": [
+      "ふしょう",
+      "した"
+     ]
+    }
+   ],
+   "rank": 2942,
+   "pair_words": [
+    "おおく"
+   ],
+   "test_index": 371,
+   "id": 2090
+  },
+  {
+   "line": 91532,
+   "surface": "一台の車が全速力で通り過ぎた",
+   "en": "A car passed by at top speed .",
+   "chunks": [
+    {
+     "surface": "一台の",
+     "reading": "いちだいの",
+     "words": [
+      "いちだい",
+      "の"
+     ]
+    },
+    {
+     "surface": "車が",
+     "reading": "くるまが",
+     "words": [
+      "くるま",
+      "が"
+     ]
+    },
+    {
+     "surface": "全速力で",
+     "reading": "ぜんそくりょくで",
+     "words": [
+      "ぜんそくりょく",
+      "で"
+     ]
+    },
+    {
+     "surface": "通り過ぎた",
+     "reading": "とおりすぎた",
+     "words": [
+      "とおりすぎた"
+     ]
+    }
+   ],
+   "rank": 6090,
+   "pair_words": [],
+   "test_index": 497,
+   "id": 2091
+  },
+  {
+   "line": 78631,
+   "surface": "みんな旅行の用意はできましたか",
+   "en": "Is everybody ready for the trip ?",
+   "chunks": [
+    {
+     "surface": "みんな",
+     "reading": "みんな",
+     "words": [
+      "みんな"
+     ]
+    },
+    {
+     "surface": "旅行の",
+     "reading": "りょこうの",
+     "words": [
+      "りょこう",
+      "の"
+     ]
+    },
+    {
+     "surface": "用意は",
+     "reading": "よういは",
+     "words": [
+      "ようい",
+      "は"
+     ]
+    },
+    {
+     "surface": "できましたか",
+     "reading": "できましたか",
+     "words": [
+      "できました",
+      "か"
+     ]
+    }
+   ],
+   "rank": 3058,
+   "pair_words": [
+    "みんな"
+   ],
+   "test_index": 361,
+   "id": 2092
+  },
+  {
+   "line": 27267,
+   "surface": "最寄りの郵便局へはどう行けばいいですか",
+   "en": "How can I get to the nearest post office ?",
+   "chunks": [
+    {
+     "surface": "最寄りの",
+     "reading": "もよりの",
+     "words": [
+      "もよりの"
+     ]
+    },
+    {
+     "surface": "郵便局へは",
+     "reading": "ゆうびんきょくへは",
+     "words": [
+      "ゆうびんきょく",
+      "へ",
+      "は"
+     ]
+    },
+    {
+     "surface": "どう",
+     "reading": "どう",
+     "words": [
+      "どう"
+     ]
+    },
+    {
+     "surface": "行けば",
+     "reading": "いけば",
+     "words": [
+      "いけば"
+     ]
+    },
+    {
+     "surface": "いいですか",
+     "reading": "いいですか",
+     "words": [
+      "いい",
+      "ですか"
+     ]
+    }
+   ],
+   "rank": 6256,
+   "pair_words": [],
+   "test_index": 597,
+   "id": 2093
+  },
+  {
+   "line": 23004,
+   "surface": "かつてアメリカにはたくさんの奴隷がいた",
+   "en": "At one time there were many slaves in America .",
+   "chunks": [
+    {
+     "surface": "かつて",
+     "reading": "かつて",
+     "words": [
+      "かつて"
+     ]
+    },
+    {
+     "surface": "アメリカには",
+     "reading": "あめりかには",
+     "words": [
+      "あめりか",
+      "には"
+     ]
+    },
+    {
+     "surface": "たくさんの",
+     "reading": "たくさんの",
+     "words": [
+      "たくさん",
+      "の"
+     ]
+    },
+    {
+     "surface": "奴隷が",
+     "reading": "どれいが",
+     "words": [
+      "どれい",
+      "が"
+     ]
+    },
+    {
+     "surface": "いた",
+     "reading": "いた",
+     "words": [
+      "いた"
+     ]
+    }
+   ],
+   "rank": 3472,
+   "pair_words": [
+    "いた"
+   ],
+   "test_index": 166,
+   "id": 2094
+  },
+  {
+   "line": 93252,
+   "surface": "私の努力は全て役に立たなかった",
+   "en": "All my efforts went for nothing .",
+   "chunks": [
+    {
+     "surface": "私の",
+     "reading": "わたしの",
+     "words": [
+      "わたしの"
+     ]
+    },
+    {
+     "surface": "努力は",
+     "reading": "どりょくは",
+     "words": [
+      "どりょく",
+      "は"
+     ]
+    },
+    {
+     "surface": "全て",
+     "reading": "すべて",
+     "words": [
+      "すべて"
+     ]
+    },
+    {
+     "surface": "役に立たなかった",
+     "reading": "やくにたたなかった",
+     "words": [
+      "やくにたたなかった"
+     ]
+    }
+   ],
+   "rank": 6273,
+   "pair_words": [],
+   "test_index": 534,
+   "id": 2095
+  },
+  {
+   "line": 37551,
+   "surface": "私は彼の勇気を賞賛せざるをえない",
+   "en": "I can not help admiring his courage .",
+   "chunks": [
+    {
+     "surface": "私は",
+     "reading": "わたしは",
+     "words": [
+      "わたし",
+      "は"
+     ]
+    },
+    {
+     "surface": "彼の",
+     "reading": "かれの",
+     "words": [
+      "かれの"
+     ]
+    },
+    {
+     "surface": "勇気を",
+     "reading": "ゆうきを",
+     "words": [
+      "ゆうき",
+      "を"
+     ]
+    },
+    {
+     "surface": "賞賛せ",
+     "reading": "しょうさんせ",
+     "words": [
+      "しょうさん",
+      "せ"
+     ]
+    },
+    {
+     "surface": "ざるをえない",
+     "reading": "ざるをえない",
+     "words": [
+      "ざるをえない"
+     ]
+    }
+   ],
+   "rank": 3617,
+   "pair_words": [
+    "ゆうき"
+   ],
+   "test_index": 370,
+   "id": 2096
+  },
+  {
+   "line": 127096,
+   "surface": "できるならあなたにお目にかかりたい",
+   "en": "I 'd like to see you if possible .",
+   "chunks": [
+    {
+     "surface": "できるなら",
+     "reading": "できるなら",
+     "words": [
+      "できる",
+      "なら"
+     ]
+    },
+    {
+     "surface": "あなたに",
+     "reading": "あなたに",
+     "words": [
+      "あなた",
+      "に"
+     ]
+    },
+    {
+     "surface": "お目にかかりたい",
+     "reading": "おめにかかりたい",
+     "words": [
+      "おめにかかり",
+      "たい"
+     ]
+    }
+   ],
+   "rank": 6357,
+   "pair_words": [],
+   "test_index": 491,
+   "id": 2097
+  },
+  {
+   "line": 51602,
+   "surface": "私たちはその実験を試みた",
+   "en": "We attempted the experiment .",
+   "chunks": [
+    {
+     "surface": "私たちは",
+     "reading": "わたしたちは",
+     "words": [
+      "わたしたち",
+      "は"
+     ]
+    },
+    {
+     "surface": "その",
+     "reading": "その",
+     "words": [
+      "その"
+     ]
+    },
+    {
+     "surface": "実験を",
+     "reading": "じっけんを",
+     "words": [
+      "じっけん",
+      "を"
+     ]
+    },
+    {
+     "surface": "試みた",
+     "reading": "こころみた",
+     "words": [
+      "こころみた"
+     ]
+    }
+   ],
+   "rank": 3648,
+   "pair_words": [
+    "じっけん"
+   ],
+   "test_index": 64,
+   "id": 2098
+  },
+  {
+   "line": 105795,
+   "surface": "君が僕の立場にあったらどうするかね",
+   "en": "What would you do if you were in my place ?",
+   "chunks": [
+    {
+     "surface": "君が",
+     "reading": "きみが",
+     "words": [
+      "きみ",
+      "が"
+     ]
+    },
+    {
+     "surface": "僕の",
+     "reading": "ぼくの",
+     "words": [
+      "ぼく",
+      "の"
+     ]
+    },
+    {
+     "surface": "立場に",
+     "reading": "たちばに",
+     "words": [
+      "たちば",
+      "に"
+     ]
+    },
+    {
+     "surface": "あったら",
+     "reading": "あったら",
+     "words": [
+      "あったら"
+     ]
+    },
+    {
+     "surface": "どうするかね",
+     "reading": "どうするかね",
+     "words": [
+      "どうするか",
+      "ね"
+     ]
+    }
+   ],
+   "rank": 6508,
+   "pair_words": [],
+   "test_index": 513,
+   "id": 2099
+  }
+ ]
+}

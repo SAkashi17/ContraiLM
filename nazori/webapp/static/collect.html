@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>なぞり入力 データ収集</title>
+<link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+
+<section id="start">
+  <h1>日本語なぞり入力のデータ収集</h1>
+  <div class="panel">
+    <p>人工知能演習の自由課題で、スマホのキーボードをローマ字でなぞって日本語を入力する仕組みを研究しています。表示される単語を、ふだん打つローマ字の綴りで、指を離さずになぞってください。</p>
+    <ul class="muted">
+      <li>練習 <span id="nPractice">5</span> 語のあと、本番 <span id="nTrials">100</span> 語です（<span id="minutes">15〜20</span>分ほど）。途中で休憩できます。</li>
+      <li>記録するのは、なぞった軌跡、下の質問への回答、端末の種類（ブラウザの情報）です。名前やメールアドレスは記録しません。</li>
+      <li>データは研究（授業の発表と、学会発表の可能性があります）にだけ使い、個人が分からない形で扱います。</li>
+      <li>いつでも途中でやめられます。参加者 ID を伝えてもらえれば、あとからデータを削除します。</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <label for="pid"><b>参加者 ID</b>（実験担当から伝えられた英数字。例: P01）</label>
+    <input type="text" id="pid" autocomplete="off" autocapitalize="characters" maxlength="16" placeholder="P01">
+    <fieldset>
+      <legend>ふだんのスマホの日本語入力</legend>
+      <label><input type="radio" name="usual" value="flick"> フリック入力</label>
+      <label><input type="radio" name="usual" value="qwerty_romaji"> ローマ字入力（QWERTY）</label>
+      <label><input type="radio" name="usual" value="other"> その他</label>
+    </fieldset>
+    <fieldset>
+      <legend>なぞり入力（スワイプ入力）を使ったことは</legend>
+      <label><input type="radio" name="exp" value="often"> よく使う</label>
+      <label><input type="radio" name="exp" value="sometimes"> 試したことがある</label>
+      <label><input type="radio" name="exp" value="never"> ない</label>
+    </fieldset>
+    <fieldset>
+      <legend>なぞる指（実験中はこれで統一してください）</legend>
+      <label><input type="radio" name="finger" value="one_thumb"> 片手の親指</label>
+      <label><input type="radio" name="finger" value="index"> 人差し指</label>
+      <label><input type="radio" name="finger" value="other"> その他</label>
+    </fieldset>
+    <label><input type="checkbox" id="consent"> 上の説明を読み、参加に同意します</label>
+    <div class="actions"><button class="primary" id="startBtn">始める</button></div>
+    <p class="muted hidden" id="resumeBox">前回の続きがあります。<button class="link" id="resumeBtn">続きから再開する</button></p>
+    <p class="error" id="startErr"></p>
+  </div>
+</section>
+
+<section id="task" class="hidden">
+  <div class="row"><div class="grow muted" id="phaseLabel"></div><div class="muted" id="count"></div></div>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="prompt">
+    <div class="reading" id="reading"></div>
+    <div class="surface" id="surface"></div>
+  </div>
+  <p class="muted" id="hint">ふだん打つローマ字の綴りで、指を離さずになぞってください。</p>
+  <div class="kb-wrap"><canvas id="kb"></canvas></div>
+  <div class="actions">
+    <button id="retry" disabled>やり直し</button>
+    <button id="ok" class="primary" disabled>OK・次へ</button>
+  </div>
+  <div class="row" style="justify-content: space-between">
+    <button class="link" id="skip">この語をとばす</button>
+    <span class="muted" id="status"></span>
+  </div>
+</section>
+
+<section id="pause" class="hidden">
+  <div class="panel">
+    <h2 id="pauseTitle"></h2>
+    <p id="pauseText"></p>
+    <div class="actions"><button class="primary" id="pauseBtn">続ける</button></div>
+  </div>
+</section>
+
+<section id="done" class="hidden">
+  <div class="panel">
+    <h2>ありがとうございました</h2>
+    <p>これで終わりです。画面を閉じてください。</p>
+    <p class="muted" id="doneStats"></p>
+  </div>
+</section>
+
+<script src="/static/nazori.js?v=2"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const BREAK_EVERY = 25;
+let S = null;          // 進行状況
+let pending = null;    // 直前のなぞり
+
+function save() { if (S) { localStorage.setItem("nazori-progress", JSON.stringify(S)); } }
+function show(id) {
+  for (const s of ["start", "task", "pause", "done"]) $(s).classList.toggle("hidden", s !== id);
+  if (id === "task") kb.layout();
+}
+function list() { return S.phase === "practice" ? S.words.practice : S.words.trials; }
+
+const kb = new GestureKeyboard($("kb"), (points, px, touch, pointerType) => {
+  pending = { points, px, touch, pointerType };
+  $("ok").disabled = false;
+  $("retry").disabled = false;
+});
+
+function showWord() {
+  const w = list()[S.idx];
+  const total = list().length;
+  $("phaseLabel").textContent = S.phase === "practice" ? "練習" : "本番";
+  $("count").textContent = `${S.idx + 1} / ${total}`;
+  $("bar").style.width = `${(S.idx / total) * 100}%`;
+  $("reading").textContent = w.reading;
+  $("surface").textContent = w.surface || "";
+  $("status").textContent = S.attempt > 1 ? `${S.attempt}回目` : "";
+  pending = null;
+  kb.clear();
+  kb.enabled = true;
+  $("ok").disabled = true;
+  $("retry").disabled = true;
+}
+
+async function send(status) {
+  const w = list()[S.idx];
+  const p = pending || { points: [], px: [], touch: [], pointerType: "" };
+  await NAZORI.api("/api/trace", {
+    pid: S.pid, session_id: S.sessionId, phase: S.phase, index: S.idx,
+    word_id: w.id, reading: w.reading, surface: w.surface, category: w.category, set: w.set,
+    pair_id: w.pair_id ?? null, pair_type: w.pair_type || "", rep: w.rep || 0,
+    attempt: S.attempt, status, points: p.points, px: p.px, touch: p.touch, pointer_type: p.pointerType,
+    canvas: kb.geometry(), device: NAZORI.device(), layout: "qwerty-v1",
+  });
+}
+
+async function act(status) {
+  for (const b of ["ok", "retry", "skip"]) $(b).disabled = true;
+  kb.enabled = false;
+  $("status").textContent = "保存中…";
+  try {
+    await send(status);
+  } catch (e) {
+    $("status").textContent = "保存できませんでした（" + e.message + "）。もう一度押してください。";
+    for (const b of ["ok", "retry", "skip"]) $(b).disabled = false;
+    kb.enabled = true;
+    return;
+  }
+  $("skip").disabled = false;
+  if (status === "retry") {
+    S.attempt += 1; save(); showWord();
+    return;
+  }
+  S.idx += 1; S.attempt = 1;
+  next();
+}
+
+function next() {
+  if (S.phase === "practice" && S.idx >= S.words.practice.length) {
+    S.phase = "trial"; S.idx = 0; save();
+    $("pauseTitle").textContent = "練習が終わりました";
+    $("pauseText").textContent = `本番の ${S.words.trials.length} 語を始めます。同じように、ふだんの綴りでなぞってください。`;
+    show("pause");
+    return;
+  }
+  if (S.phase === "trial" && S.idx >= S.words.trials.length) {
+    S.finished = true; save();
+    $("doneStats").textContent = `参加者 ID: ${S.pid}`;
+    localStorage.removeItem("nazori-progress");
+    show("done");
+    return;
+  }
+  save();
+  if (S.phase === "trial" && S.idx > 0 && S.idx % BREAK_EVERY === 0 && !S.breakShown?.includes(S.idx)) {
+    S.breakShown = [...(S.breakShown || []), S.idx]; save();
+    $("pauseTitle").textContent = "休憩できます";
+    $("pauseText").textContent = `${S.idx} / ${S.words.trials.length} 語まで終わりました。準備ができたら続けてください。`;
+    show("pause");
+    return;
+  }
+  show("task");
+  showWord();
+}
+
+$("ok").onclick = () => act("accepted");
+$("retry").onclick = () => act("retry");
+$("skip").onclick = () => { if (confirm("この語をとばしますか？")) { pending = null; act("skipped"); } };
+$("pauseBtn").onclick = () => { show("task"); showWord(); };
+
+$("startBtn").onclick = async () => {
+  $("startErr").textContent = "";
+  if (!NAZORI.key) { $("startErr").textContent = "URL に合言葉（key）が含まれていません。実験担当から受け取った URL を開いてください。"; return; }
+  const pid = $("pid").value.trim().toUpperCase();
+  const val = (name) => (document.querySelector(`input[name="${name}"]:checked`) || {}).value || "";
+  if (!pid) { $("startErr").textContent = "参加者 ID を入力してください。"; return; }
+  if (!val("usual") || !val("exp") || !val("finger")) { $("startErr").textContent = "3つの質問に答えてください。"; return; }
+  if (!$("consent").checked) { $("startErr").textContent = "参加への同意にチェックしてください。"; return; }
+  try {
+    await NAZORI.api("/api/session", { pid, consent: true, usual_input: val("usual"), gesture_experience: val("exp"), finger: val("finger"), device: NAZORI.device() });
+    const words = await NAZORI.api(`/api/words?pid=${encodeURIComponent(pid)}`);
+    S = { pid, sessionId: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), words, phase: "practice", idx: 0, attempt: 1 };
+    save();
+    show("task");
+    showWord();
+  } catch (e) {
+    $("startErr").textContent = "始められませんでした: " + e.message;
+  }
+};
+
+// 出題の量（サーバーの設定）を説明文に反映する
+if (NAZORI.key) {
+  NAZORI.api("/api/config").then((c) => {
+    $("nPractice").textContent = c.n_practice;
+    $("nTrials").textContent = c.n_trials;
+    $("minutes").textContent = c.minutes;
+  }).catch(() => { /* 取得できなければ既定の文のまま */ });
+}
+
+// 前回の続き
+const saved = JSON.parse(localStorage.getItem("nazori-progress") || "null");
+if (saved && !saved.finished) {
+  $("resumeBox").classList.remove("hidden");
+  $("resumeBtn").textContent = `${saved.pid} の続きから再開する`;
+  $("resumeBtn").onclick = () => { S = saved; next(); };
+}
+</script>
+</body>
+</html>

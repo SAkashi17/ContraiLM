@@ -1,0 +1,13 @@
+fugashi==1.5.2
+jaconv==0.5.0
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+scipy==1.18.1
+unidic-lite==1.0.8
+wordfreq==3.1.1
+torch==2.9.1
+fastapi==0.165.2
+qrcode==8.2
+uvicorn==0.55.0

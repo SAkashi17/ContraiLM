@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>なぞり入力 データ収集（文章）</title>
+<link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+
+<section id="start">
+  <h1>日本語なぞり入力のデータ収集（文章）</h1>
+  <div class="panel">
+    <p>人工知能演習の自由課題で、スマホのキーボードをローマ字でなぞって日本語を入力する仕組みを研究しています。今回は、ふだん文章を打つときのように、<b>短い文を速くなぞってください</b>。</p>
+    <ul class="muted">
+      <li>練習 <span id="nPractice">2</span> 文のあと、本番 <span id="nTrials">40</span> 文です（<span id="minutes">5〜10</span>分ほど）。途中で休憩できます。</li>
+      <li>記録するのは、なぞった軌跡、下の質問への回答、端末の種類（ブラウザの情報）です。名前やメールアドレスは記録しません。</li>
+      <li>データは研究（授業の発表と、学会発表の可能性があります）にだけ使い、個人が分からない形で扱います。</li>
+      <li>いつでも途中でやめられます。参加者 ID を伝えてもらえれば、あとからデータを削除します。</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <label for="pid"><b>参加者 ID</b>（実験担当から伝えられた英数字。例: P01）</label>
+    <input type="text" id="pid" autocomplete="off" autocapitalize="characters" maxlength="16" placeholder="P01">
+    <fieldset>
+      <legend>ふだんのスマホの日本語入力</legend>
+      <label><input type="radio" name="usual" value="flick"> フリック入力</label>
+      <label><input type="radio" name="usual" value="qwerty_romaji"> ローマ字入力（QWERTY）</label>
+      <label><input type="radio" name="usual" value="other"> その他</label>
+    </fieldset>
+    <fieldset>
+      <legend>なぞり入力（スワイプ入力）を使ったことは</legend>
+      <label><input type="radio" name="exp" value="often"> よく使う</label>
+      <label><input type="radio" name="exp" value="sometimes"> 試したことがある</label>
+      <label><input type="radio" name="exp" value="never"> ない</label>
+    </fieldset>
+    <fieldset>
+      <legend>なぞる指（実験中はこれで統一してください）</legend>
+      <label><input type="radio" name="finger" value="one_thumb"> 片手の親指</label>
+      <label><input type="radio" name="finger" value="index"> 人差し指</label>
+      <label><input type="radio" name="finger" value="other"> その他</label>
+    </fieldset>
+    <label><input type="checkbox" id="consent"> 上の説明を読み、参加に同意します</label>
+    <div class="actions"><button class="primary" id="startBtn">始める</button></div>
+    <p class="muted hidden" id="resumeBox">前回の続きがあります。<button class="link" id="resumeBtn">続きから再開する</button></p>
+    <p class="error" id="startErr"></p>
+  </div>
+</section>
+
+<section id="howto" class="hidden">
+  <div class="panel">
+    <h2>なぞり方</h2>
+    <ul>
+      <li>文は <b>｜</b> で区切ってあります。区切りごとに、指を離さずにローマ字でなぞってください。</li>
+      <li>指を離すと次の区切りに進みます。<b>ふだん文章を打つつもりで、できるだけ速く</b>なぞってください。</li>
+      <li>多少ずれても<b>直さずにそのまま進んで</b>かまいません。指が途中で離れてしまったときだけ「1つ戻る」を押してください。</li>
+      <li>読み方は表示されたかなのとおりにしてください（綴りはふだんの打ち方で大丈夫です）。</li>
+    </ul>
+    <div class="actions"><button class="primary" id="howtoBtn">練習を始める</button></div>
+  </div>
+</section>
+
+<section id="task" class="hidden">
+  <div class="row"><div class="grow muted" id="phaseLabel"></div><div class="muted" id="count"></div></div>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="sentence">
+    <div class="sentence-surface" id="sSurface"></div>
+    <div class="chunks" id="chunks"></div>
+  </div>
+  <div class="kb-wrap"><canvas id="kb"></canvas></div>
+  <div class="row" style="justify-content: space-between">
+    <button class="link" id="back" disabled>1つ戻る</button>
+    <span class="muted" id="status"></span>
+  </div>
+</section>
+
+<section id="pause" class="hidden">
+  <div class="panel">
+    <h2 id="pauseTitle"></h2>
+    <p id="pauseText"></p>
+    <div class="actions"><button class="primary" id="pauseBtn">続ける</button></div>
+  </div>
+</section>
+
+<section id="done" class="hidden">
+  <div class="panel">
+    <h2>ありがとうございました</h2>
+    <p>これで終わりです。画面を閉じてください。</p>
+    <p class="muted" id="doneStats"></p>
+  </div>
+</section>
+
+<script src="/static/nazori.js?v=3"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const STORE = "nazori-sent-progress";
+const BREAK_EVERY = 10;
+const CUT_MSG = "指が途中で離れたようです。この区切りを、最初からひと続きでなぞってください。";
+const MAX_AUTO_RETRY = 2;   // 同じ文節を自動でやり直しにする回数の上限（判定が合わない綴りの人が進めなくなるのを防ぐ）
+let S = null;          // 進行状況（localStorage に保存）
+let strokes = [];      // いまの文のなぞり（文が終わったらまとめて送る）
+let busy = false;
+
+function save() { if (S) localStorage.setItem(STORE, JSON.stringify(S)); }
+function show(id) {
+  for (const s of ["start", "howto", "task", "pause", "done"]) $(s).classList.toggle("hidden", s !== id);
+  if (id === "task") kb.layout();
+}
+function list() { return S.phase === "practice" ? S.data.practice : S.data.trials; }
+function current() { return list()[S.idx]; }
+function accepted() { return strokes.filter((s) => s.status === "accepted"); }
+
+const kb = new GestureKeyboard($("kb"), (points, px, touch, pointerType, t0, endType) => {
+  if (busy) return;
+  const sent = current();
+  const ci = accepted().length;
+  if (ci >= sent.chunks.length) return;
+  if (!strokes.length) S.sentenceT0 = t0;
+  const c = sent.chunks[ci];
+  const tries = strokes.filter((s) => s.chunk_index === ci).length;
+  // 文節の途中で指が離れたなぞりは、受理せずにやり直してもらう（サーバーが --check_cut のときだけ c.check が付く）
+  const autoTries = strokes.filter((s) => s.chunk_index === ci && s.auto_retry).length;
+  const cut = autoTries < MAX_AUTO_RETRY ? NAZORI.cutReason(points, c.check) : "";
+  strokes.push({
+    chunk_index: ci, reading: c.reading, surface: c.surface, chunk_words: c.words,
+    attempt: tries + 1, status: cut ? "retry" : "accepted", auto_retry: cut, end_type: endType || "",
+    points, px, touch, pointer_type: pointerType,
+    t_offset: +((t0 - S.sentenceT0) / 1000).toFixed(4), t_end: +((t0 - S.sentenceT0) / 1000 + points[points.length - 1][2]).toFixed(4),
+  });
+  if (cut) {
+    render();
+    $("status").textContent = CUT_MSG;
+    return;
+  }
+  if ($("status").textContent === CUT_MSG) $("status").textContent = S.lastTime ? `前の文: ${S.lastTime.toFixed(1)} 秒` : "";
+  if (accepted().length >= sent.chunks.length) finishSentence();
+  else render();
+});
+
+function render() {
+  const sent = current();
+  const total = list().length;
+  const done = accepted().length;
+  $("phaseLabel").textContent = S.phase === "practice" ? "練習" : "本番";
+  $("count").textContent = `${S.idx + 1} / ${total}`;
+  $("bar").style.width = `${(S.idx / total) * 100}%`;
+  $("sSurface").textContent = sent.surface;
+  const box = $("chunks");
+  box.textContent = "";
+  sent.chunks.forEach((c, i) => {
+    const group = document.createElement("span");       // 区切り記号は前の文節と一緒に折り返す
+    group.className = "group";
+    const el = document.createElement("span");
+    el.textContent = c.reading;
+    el.className = i < done ? "chunk done" : i === done ? "chunk now" : "chunk";
+    group.appendChild(el);
+    if (i < sent.chunks.length - 1) { const sep = document.createElement("span"); sep.className = "sep"; sep.textContent = "｜"; group.appendChild(sep); }
+    box.appendChild(group);
+  });
+  $("back").disabled = done === 0 || busy;
+  kb.clear();
+  kb.enabled = !busy;
+}
+
+function startSentence() {
+  strokes = [];
+  S.sentenceT0 = null;
+  busy = false;
+  $("status").textContent = S.lastTime ? `前の文: ${S.lastTime.toFixed(1)} 秒` : "";
+  render();
+}
+
+async function finishSentence() {
+  busy = true;
+  render();
+  const sent = current();
+  const ok = accepted();
+  const secs = ok[ok.length - 1].t_end;
+  $("status").textContent = "保存中…";
+  const common = {
+    pid: S.pid, session_id: S.sessionId, task: "sentences", phase: S.phase, index: S.idx,
+    word_id: -1, category: "", set: S.phase === "practice" ? "practice" : "sentence",
+    sentence_id: sent.id, sentence_line: sent.line, n_chunks: sent.chunks.length,
+    canvas: kb.geometry(), device: NAZORI.device(), layout: "qwerty-v1",
+  };
+  const body = strokes.map((s) => {
+    const { t_end, ...rest } = s;
+    return { ...common, ...rest };
+  });
+  try {
+    await NAZORI.api("/api/traces", body);
+  } catch (e) {
+    $("status").textContent = "保存できませんでした（" + e.message + "）。";
+    busy = false;
+    const retry = document.createElement("button");
+    retry.className = "link";
+    retry.textContent = "もう一度送る";
+    retry.onclick = () => { retry.remove(); finishSentence(); };
+    $("status").appendChild(retry);
+    return;
+  }
+  S.lastTime = secs;
+  S.idx += 1;
+  save();
+  next();
+}
+
+function next() {
+  if (S.phase === "practice" && S.idx >= S.data.practice.length) {
+    S.phase = "trial"; S.idx = 0; S.lastTime = null; save();
+    $("pauseTitle").textContent = "練習が終わりました";
+    $("pauseText").textContent = `本番の ${S.data.trials.length} 文を始めます（${S.data.minutes || "5〜10"}分ほど）。同じように、ふだん文章を打つつもりで速くなぞってください。`;
+    show("pause");
+    return;
+  }
+  if (S.phase === "trial" && S.idx >= S.data.trials.length) {
+    S.finished = true; save();
+    $("doneStats").textContent = `参加者 ID: ${S.pid}`;
+    localStorage.removeItem(STORE);
+    show("done");
+    return;
+  }
+  if (S.phase === "trial" && S.idx > 0 && S.idx % BREAK_EVERY === 0 && !S.breakShown?.includes(S.idx)) {
+    S.breakShown = [...(S.breakShown || []), S.idx]; save();
+    $("pauseTitle").textContent = "休憩できます";
+    $("pauseText").textContent = `${S.idx} / ${S.data.trials.length} 文まで終わりました。準備ができたら続けてください。`;
+    show("pause");
+    return;
+  }
+  show("task");
+  startSentence();
+}
+
+$("back").onclick = () => {
+  // 直前の区切りのなぞりを「やり直し」にして、もう一度なぞってもらう
+  for (let i = strokes.length - 1; i >= 0; i--) {
+    if (strokes[i].status === "accepted") { strokes[i].status = "retry"; break; }
+  }
+  render();
+};
+$("pauseBtn").onclick = () => { show("task"); startSentence(); };
+$("howtoBtn").onclick = () => { show("task"); startSentence(); };
+
+$("startBtn").onclick = async () => {
+  $("startErr").textContent = "";
+  if (!NAZORI.key) { $("startErr").textContent = "URL に合言葉（key）が含まれていません。実験担当から受け取った URL を開いてください。"; return; }
+  const pid = $("pid").value.trim().toUpperCase();
+  const val = (name) => (document.querySelector(`input[name="${name}"]:checked`) || {}).value || "";
+  if (!pid) { $("startErr").textContent = "参加者 ID を入力してください。"; return; }
+  if (!val("usual") || !val("exp") || !val("finger")) { $("startErr").textContent = "3つの質問に答えてください。"; return; }
+  if (!$("consent").checked) { $("startErr").textContent = "参加への同意にチェックしてください。"; return; }
+  try {
+    // その人がすでに終えた文は、サーバーが除いて返す。残りがなければ始めない
+    const data = await NAZORI.api(`/api/sentences?pid=${encodeURIComponent(pid)}`);
+    if (!data.trials.length) { $("startErr").textContent = `${pid} は、今回の文をすべて終えています。実験担当に伝えてください。`; return; }
+    await NAZORI.api("/api/session", { pid, consent: true, task: "sentences", usual_input: val("usual"), gesture_experience: val("exp"), finger: val("finger"), device: NAZORI.device() });
+    S = { pid, sessionId: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), data, phase: "practice", idx: 0 };
+    save();
+    show("howto");
+  } catch (e) {
+    $("startErr").textContent = "始められませんでした: " + e.message;
+  }
+};
+
+// 出題の数（サーバーの設定）を説明文に反映する
+if (NAZORI.key) {
+  NAZORI.api("/api/sentences?pid=CONFIG").then((d) => {
+    $("nPractice").textContent = d.practice.length;
+    $("nTrials").textContent = d.trials.length;
+    if (d.minutes) $("minutes").textContent = d.minutes;
+  }).catch(() => { /* 取得できなければ既定の文のまま */ });
+}
+
+// 前回の続き（文の途中で閉じた場合は、その文の最初から）
+const saved = JSON.parse(localStorage.getItem(STORE) || "null");
+if (saved && !saved.finished) {
+  $("resumeBox").classList.remove("hidden");
+  $("resumeBtn").textContent = `${saved.pid} の続きから再開する`;
+  $("resumeBtn").onclick = () => { S = saved; next(); };
+}
+</script>
+</body>
+</html>

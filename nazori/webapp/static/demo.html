@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>なぞり入力 デモ</title>
+<link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+  <div class="row">
+    <h1 class="grow">日本語なぞり入力 デモ</h1>
+    <div class="toggle" role="group" aria-label="推定の方法">
+      <button id="mCtc" class="on">CTC</button>
+      <button id="mShark">SHARK2</button>
+    </div>
+  </div>
+  <div class="composed" id="composed" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <div class="row">
+    <span class="muted grow" id="info">ローマ字で1語ずつなぞると、候補の1位が入ります。候補を押すと入れ替わります。</span>
+  </div>
+  <div class="kb-wrap" style="margin-top: 8px"><canvas id="kb"></canvas></div>
+  <div class="actions">
+    <button id="undo">1語消す</button>
+    <button id="clearAll">全部消す</button>
+  </div>
+  <p class="error" id="err"></p>
+
+<script src="/static/nazori.js?v=2"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let method = "ctc";
+let words = [];          // 入力した語（表示する文字列）
+let lastCands = [];
+
+function label(c) { return (c.surfaces && c.surfaces[0]) || c.reading; }
+
+function render() {
+  $("composed").textContent = words.join("");
+  $("chips").innerHTML = "";
+  lastCands.forEach((c, k) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (k === 0 ? " top" : "");
+    b.innerHTML = "";
+    b.append(document.createTextNode(label(c)));
+    if (label(c) !== c.reading) {
+      const s = document.createElement("small");
+      s.textContent = c.reading;
+      b.append(s);
+    }
+    b.onclick = () => { if (words.length) { words[words.length - 1] = label(c); render(); } };
+    $("chips").append(b);
+  });
+}
+
+const kb = new GestureKeyboard($("kb"), async (points) => {
+  $("err").textContent = "";
+  try {
+    const r = await NAZORI.api("/api/decode", { points, method });
+    lastCands = r.candidates;
+    if (lastCands.length) words.push(label(lastCands[0]));
+    $("info").textContent = `${method === "ctc" ? "CTC" : "SHARK2"}：${r.ms} ms`;
+    render();
+  } catch (e) {
+    $("err").textContent = "推定できませんでした: " + e.message;
+  }
+  setTimeout(() => kb.clear(), 400);
+});
+
+function setMethod(m) {
+  method = m;
+  $("mCtc").classList.toggle("on", m === "ctc");
+  $("mShark").classList.toggle("on", m === "shark2");
+}
+$("mCtc").onclick = () => setMethod("ctc");
+$("mShark").onclick = () => setMethod("shark2");
+$("undo").onclick = () => { words.pop(); lastCands = []; render(); };
+$("clearAll").onclick = () => { words = []; lastCands = []; render(); };
+if (!NAZORI.key) $("err").textContent = "URL に合言葉（key）が含まれていません。";
+</script>
+</body>
+</html>

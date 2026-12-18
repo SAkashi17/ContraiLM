@@ -1,0 +1,12 @@
+# VM（Ubuntu 24.04 / Python 3.12 / T4）で、なぞり→文モデルの学習と評価に使うもの。torch は CUDA 12.6 版を別に入れる（vm_setup.sh）。
+transformers==5.27.0
+peft==0.22.0
+accelerate==1.16.0
+safetensors==0.8.0
+tokenizers==0.23.3
+jaconv==0.5.0
+numpy==2.5.5
+scipy==1.18.1
+wordfreq==3.1.1
+fugashi==1.5.2
+unidic-lite==1.0.8
