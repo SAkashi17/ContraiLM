@@ -62,6 +62,32 @@ final class CTCGuide {
         spellings(kana, isComplete: isComplete).map { isComplete ? fullScore($0) : prefixScore($0) }.max().map { max($0, Self.unreadable) } ?? Self.unreadable
     }
 
+    // Float の対数確率は各フレームで総和がわずかに 1 を超える場合がある。
+    // すべての後続フレームの増分を上から抑え、丸めで境界の候補を落とさない。
+    private lazy var massSlack: Double = {
+        let v = GestureEncoder.classes
+        var slack = 1e-6
+        for t in 0..<frames {
+            var mass = 0.0
+            for j in 0..<v { mass += exp(logProbs[t * v + j]) }
+            slack += max(0, log(mass))
+        }
+        return slack
+    }()
+
+    /// 続きの読みが取れる軌跡点の上限。確定した綴りで始まる全経路の確率を使う。
+    func continuationBound(_ kana: String) -> Double {
+        var best = Self.unreadable
+        for style in Romaji.Style.allCases {
+            for n in Romaji.Nasal.allCases {
+                guard let s = Romaji.fixedPart(kana, style, n) else { return massSlack }
+                best = max(best, prefixScore(s))
+                if !kana.contains("ン") && !kana.contains("ん") { break }
+            }
+        }
+        return best + massSlack
+    }
+
     /// ちょうどこの綴りになぞった、という点。
     func fullScore(_ s: Romaji.Spelling) -> Double {
         let f = forward(node(for: s))

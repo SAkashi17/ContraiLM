@@ -16,6 +16,17 @@ struct Romaji {
         syllables(kana, style).map { join($0[...], next: [], n) }
     }
 
+    /// 次の文字を採点する前の上界用。末尾の音節が小書きかなと結びつくと、
+    /// その直前の「っ」「ん」の綴りまで変わりうるので、そこも含めて保留する。
+    static func fixedPart(_ kana: String, _ style: Style, _ n: Nasal) -> Spelling? {
+        guard let parts = syllables(kana, style) else { return nil }
+        let head = parts.dropLast()
+        if let last = head.last, last == small || last == nasal {
+            return join(head.dropLast(), next: last, n)
+        }
+        return join(head, next: [], n)
+    }
+
     /// かなの出だし → この先に何が続いても変わらない、綴りの出だし（キ → キャ のように、最後のかなの後ろは変わりうる）。
     static func safePrefix(_ kana: String, _ style: Style, _ n: Nasal = .strict) -> Spelling? {
         guard let s = syllables(kana, style) else { return nil }

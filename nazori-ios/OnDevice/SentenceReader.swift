@@ -24,6 +24,7 @@ final class SentenceReader {
         var maxTokens = 80
         var unknownWordCost = 3.0                    // 短い入力で、辞書にない読みから引く点
         var bonusWeight = 1.0                        // よく使う言葉に足す点の、効かせ方
+        var earlyTrajectory = false                  // 実験用。最初の絞り込みも言語モデルと軌跡の合計点で行う
 
         static let standard = Settings()
         /// なぞっている途中で使う、速い設定。
@@ -155,6 +156,47 @@ final class SentenceReader {
         var branch: Int32?
     }
 
+    /// 先に採点済みの候補で暫定の下限を作り、残りの全語彙にも軌跡点込みで入れ替わる機会を与える。
+    /// 下限に届き得ないものだけ計算を省く。出だしを固定した場合も top と同じ制約を守る。
+    private func includeContinuations(_ found: inout [Hypothesis], live: [Hypothesis], next: [[Float]],
+                                      start: [UInt8], guide: CTCGuide, settings: Settings) {
+        let width = settings.beams
+        let seed = Self.best(width, of: found, by: \.total)
+        guard seed.count == width, settings.alpha > 0 else { return }
+        let floor = seed[width - 1].total
+        for (i, h) in live.enumerated() {
+            let rest = start.dropFirst(h.bytes.count)
+            let limit = settings.alpha * guide.continuationBound(h.reading)
+            // top は言語モデル点の降順、同点なら番号順。最後に採点したトークンを境界にする。
+            guard let last = found.last(where: { $0.parent == i }) else { continue }
+            let boundary = last.endsWithoutSeparator ? weights.eos : last.tokens.last!
+            let values = next[i], threshold = values[Int(boundary)]
+            if h.score + Double(threshold) + limit < floor { continue }
+            for t in values.indices {
+                let value = values[t]
+                if h.score + Double(value) + limit < floor { continue }
+                if value > threshold || (value == threshold && Int32(t) <= boundary) { continue }
+                let ends = Int32(t) == weights.eos
+                if !rest.isEmpty && (ends || vocabulary[t].isEmpty || !zip(vocabulary[t], rest).allSatisfy(==)) { continue }
+                let bytes = ends ? h.bytes : h.bytes + vocabulary[t]
+                let (reading, _, separated) = Self.split(bytes)
+                let score = h.score + Double(value)
+                let total = score + settings.alpha * guide.score(reading, isComplete: separated || ends)
+                guard total >= floor else { continue }
+                var c = h
+                c.parent = i
+                c.score = score
+                c.total = total
+                if !ends { c.tokens.append(Int32(t)) }
+                c.bytes = bytes
+                c.reading = reading
+                c.isComplete = separated || ends
+                c.endsWithoutSeparator = ends
+                found.append(c)
+            }
+        }
+    }
+
     private func findReadings(prefix: [Float], length: Int32, guide: CTCGuide, start: [UInt8], settings: Settings, isCancelled: () -> Bool) throws -> [Hypothesis] {
         var live = [Hypothesis()], done: [Hypothesis] = []
         var branches = [LanguageModel.trunk]
@@ -179,6 +221,9 @@ final class SentenceReader {
                     c.total = c.score + settings.alpha * guide.score(reading, isComplete: c.isComplete)
                     found.append(c)
                 }
+            }
+            if settings.earlyTrajectory {
+                includeContinuations(&found, live: live, next: next, start: start, guide: guide, settings: settings)
             }
             live = []
             let kept = Self.best(settings.beams, of: found, by: \.total)
