@@ -23,8 +23,39 @@ struct Conversion: Equatable {
     /// いま選んでいる候補。
     var current: Reading? { candidates.indices.contains(selected) ? candidates[selected] : nil }
 
+    private struct BeforeEdit: Equatable {
+        let candidates: [Reading]
+        let selected: Int
+        let isChoosing: Bool
+    }
+    private var original: BeforeEdit?
+    var hasCorrection: Bool { original != nil }
+    var corrections: [LocalCorrection] {
+        guard !isWaiting, !hasCorrection, let current else { return [] }
+        return LocalCorrection.options(for: current, among: candidates)
+    }
+
+    /// 新しい線の答えに古い一覧の訂正を適用しない。決めるまでは元に戻せる。
+    mutating func preview(_ edit: LocalCorrection, seq: Int) -> Bool {
+        guard self.seq == seq, corrections.contains(edit) else { return false }
+        original = BeforeEdit(candidates: candidates, selected: selected, isChoosing: isChoosing)
+        candidates = [Reading(kana: "", text: edit.text)]
+        selected = 0
+        isChoosing = true
+        return true
+    }
+
+    mutating func undoCorrection() {
+        guard let original else { return }
+        candidates = original.candidates
+        selected = original.selected
+        isChoosing = original.isChoosing
+        self.original = nil
+    }
+
     /// 線が増えた・減ったので、読み直しを頼む。返すのは、頼んだ番号。前の候補は、答えが出るまで見せておく。
     mutating func request() -> Int {
+        original = nil
         seq += 1
         isWaiting = true
         problem = nil

@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// 入れ物のアプリの画面。キーボードを有効にする手順と、試し書きの欄だけ。
+/// キーボードを有効にする手順、試し書きと部分訂正の練習。
 struct SetupView: View {
     @State private var text = ""
     @Environment(\.openURL) private var openURL
@@ -22,6 +22,7 @@ struct SetupView: View {
                         .lineLimit(4...8)
                     Button("消す", role: .destructive) { text = "" }
                         .disabled(text.isEmpty)
+                    NavigationLink("「直す」を例文で試す") { CorrectionPractice() }
                 } header: {
                     Text("試し書き")
                 } footer: {

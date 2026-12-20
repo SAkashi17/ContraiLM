@@ -6,6 +6,7 @@ final class CandidateBar: UIView {
     static let expandWidth: CGFloat = 45
 
     var onSelect: ((Int) -> Void)?
+    var onCorrect: (() -> Void)?
     var onToggleList: (() -> Void)?
     var onInspect: (() -> Void)?
 
@@ -17,6 +18,8 @@ final class CandidateBar: UIView {
     private let row = UIStackView()
     private let message = UILabel()
     private let separator = UIView()
+    private let correct = UIButton(type: .system)
+    private lazy var correctionWidth = correct.widthAnchor.constraint(equalToConstant: 0)
     private let expand = UIButton(type: .system)
     private var shown: (items: [String], chosen: Int?) = ([], nil)
 
@@ -33,12 +36,15 @@ final class CandidateBar: UIView {
         message.adjustsFontSizeToFitWidth = true
         message.minimumScaleFactor = 0.7
         separator.backgroundColor = Palette.separator
+        correct.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
+        correct.isHidden = true
+        correct.addAction(UIAction { [weak self] _ in self?.onCorrect?() }, for: .touchUpInside)
         expand.tintColor = Palette.label
         expand.addAction(UIAction { [weak self] _ in self?.onToggleList?() }, for: .touchUpInside)
         expand.addGestureRecognizer(UILongPressGestureRecognizer(target: self, action: #selector(expandHeld)))
         setExpanded(false)
 
-        for v in [scroll, message, separator, expand] {
+        for v in [scroll, message, correct, separator, expand] {
             v.translatesAutoresizingMaskIntoConstraints = false
             addSubview(v)
         }
@@ -46,7 +52,11 @@ final class CandidateBar: UIView {
         scroll.addSubview(row)
         NSLayoutConstraint.activate([
             scroll.leadingAnchor.constraint(equalTo: leadingAnchor),
-            scroll.trailingAnchor.constraint(equalTo: separator.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: correct.leadingAnchor),
+            correct.trailingAnchor.constraint(equalTo: separator.leadingAnchor),
+            correct.centerYAnchor.constraint(equalTo: scroll.centerYAnchor),
+            correct.heightAnchor.constraint(equalToConstant: 44),
+            correctionWidth,
             scroll.centerYAnchor.constraint(equalTo: topAnchor, constant: Self.centerY),
             scroll.heightAnchor.constraint(equalToConstant: Self.rowHeight),
             row.leadingAnchor.constraint(equalTo: scroll.contentLayoutGuide.leadingAnchor),
@@ -73,7 +83,11 @@ final class CandidateBar: UIView {
     required init?(coder: NSCoder) { fatalError("init(coder:) は使わない") }
 
     /// chosen：空白のキーで選んでいる候補。
-    func show(_ items: [String], chosen: Int?) {
+    func show(_ items: [String], chosen: Int?, correctionTitle: String? = nil) {
+        correct.setTitle(correctionTitle, for: .normal)
+        correct.accessibilityLabel = correctionTitle == "戻す" ? "訂正を元に戻す" : "文の一部を直す"
+        correct.isHidden = correctionTitle == nil
+        correctionWidth.constant = correctionTitle == nil ? 0 : 56
         message.isHidden = true
         scroll.isHidden = false
         separator.isHidden = items.isEmpty
@@ -101,12 +115,13 @@ final class CandidateBar: UIView {
         row.arrangedSubviews.forEach { $0.removeFromSuperview() }
         message.text = problem
         message.isHidden = false
-        for v in [scroll, separator, expand] { v.isHidden = true }
+        for v in [scroll, correct, separator, expand] { v.isHidden = true }
     }
 
     /// 一覧を広げている間は、帯の候補を隠す（一覧の 1 段目と重なるため）。
     func setExpanded(_ isExpanded: Bool) {
         row.alpha = isExpanded ? 0 : 1
+        correct.alpha = isExpanded ? 0 : 1
         separator.alpha = isExpanded ? 0 : 1
         expand.setImage(UIImage(systemName: isExpanded ? "chevron.up" : "chevron.down", withConfiguration: UIImage.SymbolConfiguration(pointSize: 15, weight: .regular)), for: .normal)
         expand.accessibilityLabel = isExpanded ? "候補の一覧を閉じる" : "候補の一覧を広げる"

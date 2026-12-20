@@ -63,6 +63,7 @@ final class KeyboardViewController: UIInputViewController {
         canvas.delegate = self
         canvas.mode = UserDefaults.standard.string(forKey: Self.modeKey).flatMap(KeyboardMode.init) ?? .full
         bar.onSelect = { [weak self] in self?.choose($0) }
+        bar.onCorrect = { [weak self] in self?.correct() }
         menu.onSelect = { [weak self] in self?.setMode($0) }
         bar.onToggleList = { [weak self] in self?.toggleList() }
         #if DEBUG
@@ -301,7 +302,33 @@ final class KeyboardViewController: UIInputViewController {
         } else if !showsCandidates {                 // 最初の候補が出るまでは、前の並びのまま
             bar.show(Self.marks, chosen: nil)
         } else if typed.isEmpty || !conversion.isWaiting {                     // 打つたびに帯がちらつかないように、答えが出てから替える
-            bar.show(shownCandidates, chosen: conversion.isChoosing ? conversion.selected : nil)
+            bar.show(shownCandidates, chosen: conversion.isChoosing ? conversion.selected : nil,
+                     correctionTitle: correctionTitle)
+        }
+    }
+
+    // すでに残した文や手打ちの部分には触れない。最後の線の計算が終わってから表示する。
+    private var correctionTitle: String? {
+        guard typed.isEmpty, session.hasPieces, session.active == nil, base == nil, !conversion.isWaiting else { return nil }
+        if conversion.hasCorrection { return "戻す" }
+        return conversion.corrections.isEmpty ? nil : "直す"
+    }
+
+    private func correct() {
+        guard list.isHidden, correctionTitle != nil else { return }
+        if conversion.hasCorrection {
+            conversion.undoCorrection()
+            showUnconfirmed(shownText)
+            refresh()
+            return
+        }
+        let edits = conversion.corrections, seq = conversion.seq
+        openList(edits.map(\.label), fontSize: 16) { [weak self] i in
+            guard let self, !self.list.isHidden, edits.indices.contains(i) else { return }
+            self.closeList()
+            guard self.correctionTitle != nil, self.conversion.preview(edits[i], seq: seq) else { return }
+            self.showUnconfirmed(self.shownText)
+            self.refresh()
         }
     }
 
@@ -361,6 +388,13 @@ final class KeyboardViewController: UIInputViewController {
 
 extension KeyboardViewController: KeyCanvasViewDelegate {
     func canvasStrokeBegan(at time: TimeInterval) {
+        if conversion.hasCorrection, let corrected = conversion.current {
+            // 訂正済みの部分を次の読み直しで上書きしない。
+            base = .init(strokes: [], reading: corrected, kept: corrected.text)
+            session.dropPieces()
+            conversion.shorten(to: corrected.text)
+            refresh()
+        }
         conversion.keepGoing()
         session.begin(at: time)
         lastDraft = time
