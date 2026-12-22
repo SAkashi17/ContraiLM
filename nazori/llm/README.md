@@ -1,3 +1,164 @@
+# ContraiLM の学習と評価
+
+ContraiLM は、ローマ字をなぞった線から日本語の読みと漢字かな交じり文を出します。ここでは学習と評価の手順を説明します。精度や速度、誤りの内訳は[なぞり入力の性能診断](../../reports/なぞり入力の性能診断.md)にまとめています。
+
+## 最終評価版（X）と iPhone 高速化版
+
+| 役割 | 構成とコード |
+|---|---|
+| 線を読み取る | 会話文を加えて学習し、本人の単語の線で仕上げた読み取り部（EC1）を使います。採用版の学習手順は [run_night15.sh](run_night15.sh) の「① 読み取り部 EC1」です。 |
+| 読みと文を出す | [make_model.py](../../nazori-ios/onphone/make_model.py) で 4 モデルの言語モデルとつなぎ部の重みを平均し（Mall）、言語モデルを 8 ビットに変換します。 |
+| 候補を選ぶ | [iPhone 側の実装](../../nazori-ios/OnDevice/SentenceReader.swift)では、幅 16 で読みを探し、上位 4 件までの読みを文にします。最終評価版は長い文も辞書を使い、iPhone 高速化版は 1 位の読みが 15 かな以上なら辞書を省きます。 |
+
+実験で使う略号は[モデル名の対応表](../../README.md#モデル名の対応表)、端末での使い方は[iPhone 版の README](../../nazori-ios/README.md)を参照してください。
+
+## 隣接キーの取り違えを減らす実験
+
+[隣接キーの対照学習の結果](../../reports/なぞり入力_隣接キーの対照学習.md)に、最終評価版と通常の追加学習を含む比較をまとめました。実験用の重みと集計値は `results/adjacent_contrast/` に分けています。iPhone のモデルは更新しません。
+
+同じローカルの学習データ、開発用の記録と実行ファイルがある Mac で、次のように再現できます。`--run` には未使用の名前を指定します。初回の実験名は `paired` です。
+
+```bash
+cd nazori/llm
+source ~/venvs/nazori/bin/activate
+python -m unittest test_adjacent
+python train_adjacent.py --device mps --run repeat01
+python replay_adjacent.py --run repeat01 X ctc_mean contrast_mean
+python eval_adjacent.py --run repeat01
+```
+
+読み取り部だけなら Swift の再生を省き、最後に `--encoder-only` を付けます。各実験の `ctc_mean.pt` が通常の追加学習、`contrast_mean.pt` が隣接キーの対照学習です。それぞれ単独で推論できる重みです。
+
+### 隣接キーを取り違えやすい軌跡の合成
+
+[重点合成と対照学習の結果](../../reports/なぞり入力_隣接キーの重点合成.md)では、前回の対照学習と、同じ文脈で隣接キーが 1 字だけ違う語を使う 2 条件を比べています。[合成器](synth_adjacent.py) は 1 バッチにつき 6 組の綴りを引き、同じ語を通常の軌跡と、通過・行き過ぎ・境界へのずれを含む軌跡で描きます。両条件とも X のコピーから同じ対照損失で学習します。
+
+上の手順で作った `repeat01` の結果を再利用する場合は、`nazori/llm` で次を実行します。初回の実験名は `focused`、比較元は `paired` です。
+
+```bash
+python train_adjacent.py --device mps --focus --run repeat02
+python replay_adjacent.py --run repeat02 targeted_mean matched_mean
+python eval_adjacent.py --run repeat02 --previous repeat01
+```
+
+`matched_mean.pt` は語の選び方をそろえた通常合成版、`targeted_mean.pt` は重点合成版です。前回と同じ開発用の線、辞書、言語モデル、Swift の実行ファイルを使います。実際の入力の集計は `summary.json` の `encoder`、`golden_real`、`short_all` にあります。合成した線の 2 択テストは `synthetic_check` に分けています。
+
+### 隣接キー周辺の動きの測定
+
+[実際の指の動きと合成の差](../../reports/なぞり入力_実際の指の動きと合成の差.md)では、本人の線と同じ綴りから通常合成・重点合成の線を各 5 回作って比較しました。手元の開発用の記録、X の重み、`focused` の Swift の結果を使います。次の順で `nazori/llm` から実行できます。
+
+```bash
+python -m unittest test_key_motion test_adjacent
+python diag_key_motion.py --workers 3
+python summarize_key_motion.py
+python plot_key_motion.py
+```
+
+測定量と集計値は `results/adjacent_geometry/`、図は `reports/なぞり入力_キー周辺の動き.png` に出力します。入力した文や生の座標を集計ファイルに保存しません。
+
+<a name="adjacent-timing"></a>
+
+### h・g から a へ通過するときの減速位置と時間
+
+[減速を変えた場合の結果](../../reports/なぞり入力_減速位置と時間の合成.md)では、前回の重点合成と同じ語、同じ折れ線を使います。[時刻の合成器](timing_adjacent.py)は前後の進行方向の差が 45° 以内の h・g だけで、最も遅くなる位置と 0.25 キー幅にかける時間を変えます。対照損失は両条件で共通です。
+
+上の実験の `repeat01` と `repeat02` を比較元にする場合は、次のように実行します。初回の実験名は順に `paired`、`focused`、`timing` です。
+
+```bash
+python -m unittest test_key_motion test_adjacent
+python check_timing.py
+python check_timing.py --matched
+python train_adjacent.py --device mps --focus --timing --run repeat03
+python replay_adjacent.py --run repeat03 timed_mean targeted_mean
+python eval_adjacent.py --run repeat03 --previous repeat01 --timing --focused repeat02
+```
+
+`check_timing.py` は学習用の語で線の形と減速を検査します。`--matched` は前節の測定記録があるときに使い、開発用の綴りで同じ折れ線の変更前後を比べます。学習結果は新しい実験名の下に保存します。`targeted_mean.pt` が前回と同じ方法で再学習した重み、`timed_mean.pt` が減速を変えた重みです。`--focused` を指定すると、前回保存した重点合成版（`previous_targeted`）の成績も併記します。
+
+<a name="mixed-timing"></a>
+
+### 従来と変更後の減速を半分ずつ混ぜる
+
+[混合版の結果](../../reports/なぞり入力_減速パターンの混合.md)では、前節と同じ線を使い、対象の通過の約半分だけに新しい時間配分を適用しました。両方とも通過になる h・g の組には同じ種類の時間配分を選びます。片方だけが通過になる場合は別に数えます。実験名は `mixed` です。
+
+```bash
+python -m unittest test_key_motion test_adjacent
+python check_timing.py --mix
+python check_timing.py --mix-training
+python train_adjacent.py --device mps --focus --timing --mix --run repeat04
+python replay_adjacent.py --run repeat04 mixed_mean
+python eval_adjacent.py --run repeat04 --previous repeat01 --timing --focused repeat02 --mix-from repeat03
+```
+
+上の例では、前節までの実験を `repeat01`、`repeat02`、`repeat03` としています。`--mix-training` は学習する 3 回分の重点合成を再生成し、配分と形を検査します。混合版の重みは `mixed_mean.pt` に保存されます。集計時は `--mix-from` で指定した前回の従来版と今回の比較用モデルの重みが一致することを確認し、前回の両条件の Swift の結果を再利用します。
+
+<a name="ha-ga-scores"></a>
+
+### 「は／が」だけを誤った 6 文の採点
+
+[6 文のスコア分析](../../reports/なぞり入力_はとがの6文のスコア分析.md)では、混合版の開発用 180 文から該当例を抽出し、軌跡と読み、表記、辞書の点差を分けました。手元の `mixed/swift/mixed_mean` の重みと結果、Mac 用の llama フレームワーク、開発用の記録を使います。Swift の一時コピーに計測処理を追加します。
+
+```bash
+python diag_ha_ga.py build
+python diag_ha_ga.py run
+python diag_ha_ga.py summarize
+```
+
+結果は `results/adjacent_contrast/ha_ga/` に保存されます。`scores.json` の順位 0 は候補外です。`summary.json` の差は正解から元の 1 位を引いた値で、`forced_pair` は両方の読みを固定して再採点した比較です。
+
+### 言語モデルで隣接キーの 1 文字に対照損失を加える
+
+[今回の結果と 6 文の変化](../../reports/なぞり入力_言語モデルの隣接キー対照学習.md)をまとめました。混合版の読み取り部を固定し、同じ合成入力で通常の追加学習と対照損失を加えた追加学習を比べます。読みの 1 位正解は学習前 135 文、通常学習 105 文、対照学習 107 文でした。最終評価用の重みはそのままです。
+
+手元の Mac 用環境で、このディレクトリから実行します。前節の混合版、`paired/swift/X` の開発用再生結果、[元の 4 モデル](lm_adjacent_model.py)、Mac 用の Swift の採点プログラムと量子化ツールを使います。保存した実験名は `kana` です。再実行時は未使用の名前を指定します。
+
+```bash
+python -m unittest test_lm_adjacent test_adjacent test_key_motion
+python lm_adjacent_model.py
+python train_lm_adjacent.py --device mps --run repeat_kana
+python export_lm_adjacent.py --run repeat_kana
+python export_lm_adjacent.py --run repeat_kana --replay
+python eval_lm_adjacent.py build --run repeat_kana
+python eval_lm_adjacent.py pairs --run repeat_kana
+python eval_lm_adjacent.py summary --run repeat_kana
+python verify_lm_adjacent.py --run repeat_kana
+python diag_lm_transfer.py --run repeat_kana
+```
+
+`results/lm_adjacent/<実験名>/` の `ce_mean.pt` が通常学習、`focus_mean.pt` が対照学習の LoRA 差分です。`swift/` 以下に統合後のモデルと再生結果、`summary.json` に正解数と 6 文の点差、`verification.json` に再変換の検算、`overlap.json` に学習例と開発用の読みの一致件数、`transfer.json` に順位の変化と一筆での次トークン予測を保存します。
+
+### 学習前の言語モデルを教師にした KL 制約
+
+[KL 制約の結果](../../reports/なぞり入力_言語モデルのKL制約.md)では、前節と同じ混合版から、最大の学習率を 1/10、ステップ数を 1/3 にした対照学習を 2 条件で行います。`gentle_mean` は学習率とステップ数を変えた対照学習、`kl_mean` はさらに対象の 1 文字以外で教師の予測に近づける条件です。前節の `kana` の結果を比較に使います。
+
+保存した実験名は `teacher_kl` です。以下の再実行では、空いている実験名を指定してください。
+
+```bash
+python -m unittest test_lm_adjacent test_adjacent test_key_motion
+python train_lm_adjacent.py --device mps --run repeat_kl --lr 1e-5 --steps 40 --kl-weight 2
+python export_lm_adjacent.py --run repeat_kl
+python export_lm_adjacent.py --run repeat_kl --replay
+python eval_lm_adjacent.py build --run repeat_kl
+python eval_lm_adjacent.py pairs --run repeat_kl
+python eval_lm_adjacent.py summary --run repeat_kl
+python verify_lm_adjacent.py --run repeat_kl
+python diag_lm_kl.py --run repeat_kl
+python diag_lm_kl.py --run repeat_kl --training-pairs
+python diag_lm_transfer.py --run repeat_kl
+```
+
+`results/lm_adjacent/<実験名>/` に学習結果を保存します。`--kl-weight` を正にすると、両条件に同じ対照損失を適用し、後者にだけ KL 制約を加えます。値を省くと前節の実験になります。`train_*.json` の最後の列は更新直前の学習入力で測った KL です。`drift.json` では開発用の実入力と正しい読みの接頭辞を使い、量子化前の予測分布が教師からどれだけ変わったかを集計します。通常の認識での正解数は `summary.json` で確認します。
+
+## 実験記録の読み方
+
+- 学習の流れは[初期の事前検証](#precheck)と [VM での学習](#vm)にまとめています。
+- 文節ごとに指を離す制約をどう外したかは、[一筆入力の実験](#onestroke)と[合成の線の見直し](#synthesis)で説明しています。
+- [ファイル一覧](#ファイル)には各プログラムの役割を、[12 月 16 日以降の実験](#recent)には個人に合わせた学習や誤りの分析に使うコードを載せています。
+
+以下の「今のモデル」や所要時間は各実験当時のものです。初期のコマンドで作るのは事前検証用のモデルです。実行に必要な学習データ、重み、`results/` の記録は公開リポジトリに含まれません。
+
+<a name="precheck"></a>
+
 # なぞり→文モデル（事前検証）
 
 研究計画書（`../../自由課題_なぞり入力_研究計画.md`）の 15 章「なぞり→文モデル」の事前検証（15.8）。
@@ -161,6 +322,8 @@ python check_real_sentences.py --which eval2   # 測るための追加の 100 �
 - P01 の 40 文のうち 7 文が該当し、ほとんど当たらない（7 文のうち、最後の 1 文字だけが切れた 1 文は、のちに大きい LLM の選び直しで当たった。残りの 6 文はどの方式でも当たっていない）。なぞりがそろっている 33 文に限ると、一体型 54.5%、カスケード型 54.5%、組み合わせ 69.7%。
 - 主な結果は全 40 文の値で報告する。33 文の値は参考。
 
+<a name="vm"></a>
+
 ## VM（Azure の T4）で学習する
 
 LLM を大きくする実験（zenz-v2.5-medium、310M）は VM で行う。Mac での準備は済み。VM の起動と停止は Azure Portal で本人が行う。
@@ -220,7 +383,11 @@ bash vm_fetch_os.sh                                  # Mac で回収
 - 学習率の選び方は、測る前に決めた：大きさごとに、開発用の文の読みの一致（いちばん良かった値）が高い方（Mac の 3e-4 か、VM の 1e-4）を選び、その組み合わせで大きさを比べる。本物のなぞりの成績を見てから選び直さない。Mac と VM の違いは残る。
 - 2026-12-15 に、Mac の中のフォルダへ写し、`MINI=1 LEAD=ctx LR3=1e-4 S2FROM=mac BENCH=0 SIZES=small` で最後まで通ることを確かめた（段階③ の重みに lr 1e-4・lead ctx・Mac の段階② が記録され、段階② の重みは全部読めた）。
 
+<a name="onestroke"></a>
+
 ## 一筆入力の実験 1（文節の区切りなしで、一文を 1 本でなぞる。合成だけ）
+
+この節は準備時点の記録です。実施後の数値は[一筆入力 実験 1 の結果](../../reports/一筆入力%20実験1%20の結果.md)にあります。
 
 これまでは、文節ごとに指を離してなぞる入力だった。一筆入力は、一文を最後まで 1 本でなぞる。実験 1 は、合成の軌跡だけで、読み取り部と一体型を一筆に合わせて学習し直し、今のモデルと比べる（研究計画書 `../../自由課題_なぞり入力_研究計画_第2版.md`）。このフォルダには、その準備（プログラムと検査）が入っている。長い学習と、測る文の評価は、まだ回していない。
 
@@ -367,6 +534,8 @@ python -B test_backcompat.py --backup ~/Downloads/人工知能演習_控え_2026
 - `test_backcompat.py` は、変えないはずのファイルが控えと同じこと、`train_llm.py` と、この README が「足しただけ」であること、データ生成の指紋が同じこと、これまでの道の学習が同じ重みになることを確かめる。
 - `bash run_onestroke.sh smoke` は、モデルを使う検査のあと、`run_onestroke.sh` の全部の段を、表示だけの形（`DRY=1`）と小さい形（`MINI=1`）で通す。
 
+<a name="synthesis"></a>
+
 ## 本物の線に近づけた合成（`realsynth.py`・`run_realsynth.sh`。2026-12-14）
 
 一筆入力の実験 0（P01 の本物の一筆 24 文）で、本物の線は合成からの見込みより読めず、実験 1 で効いた「一筆を混ぜた学習」の効きも見えなかった。
@@ -447,6 +616,7 @@ bash run_merge.sh                                    # merge と、対照の chu
 
 ```bash
 python stitch.py build                         # 部品の表 data/stitch_units.npz（約 200MB、40 秒ほど）
+python export_stitch_dataset.py                # 公開用に 1 万文分を固定して書き出す（../../datasets/japanese-swipe-stitched/）
 bash run_stitch.sh                             # 読み取り部：今の合成・継ぎ合わせ・＋行き過ぎ の 3 条件（Mac）
 python eval_stitch.py A=results/st_enc_v1_rw.pt C=results/st_enc_stitcho_rw.pt    # 本物の文の線 281 本での誤り
 python eval_pairs.py C=results/stitch/st_enc_stitcho.pt                          # きて／きって のような組の区別
@@ -513,12 +683,20 @@ bash run_stitch_lm.sh                          # VM：言語モデルの側を�
 | `eval_gboard_type.py` | Gboard と同じ作りの方式（読み取り部＋文節の辞書＋n-gram）を、ContraiLM と同じ読み取り部・同じ 40 文で測る（2026-12-17） |
 | `test_onestroke.py`・`test_backcompat.py` | 一筆入力の実験 1 の自己検査と、後方互換の検査（控えのプログラムと比べる） |
 
+<a name="recent"></a>
+
 ### 2026-12-16 からあとに足したもの
 
 どれも、結果を見る前に決め方を `results/<名前>/決め方.md` に書いてから動かした（`results/` はこのリポジトリに入っていない）。使い方は各ファイルの先頭にある。
 
 | ファイル | 内容 |
 |---|---|
+| **現行キーボード版の分析と比較実験** | |
+| `diag_lm.py`・`diag_alpha.py` | 正解の読みが候補に残ったかを調べ、線の点数の重みを変えた効果を交差検証する |
+| `diag_adjacent.py`・`diag_doubles.py`・`diag_ctc_pairs.py` | 隣のキーの取り違えと同じ文字の読み落としを調べ、綴りを 1 文字変えたときの CTC の点を比べる |
+| `finetune_personal.py`・`run_mac_ec2.sh` | 本人の練習用の線を追加した読み取り部（EC1_pr）と、学習時間を延ばした読み取り部（EC2）をそれぞれ作る |
+| `rerank_eval.py` | 現行版の候補を別の言語モデルで並べ直す。合成の線で重みを決め、効果がなければそこで終える |
+| `nazori-ios/compare/final_run.py` | 最終評価用の 100 文と短い言葉 50 個で、現行版・比較用の旧版・iOS 標準を比べる。以下の「新しい 100 文」はそれ以前に集めた開発用の文 |
 | **新しい 100 文と、本物の線での確かめ** | |
 | `eval_new100.py` | 新しい 100 文（`nazori-ios/compare/new_data`）で、モデルどうしと iOS 標準の読みを比べる（`check`・`run`・`judge`） |
 | `enc_new100.py`・`why_wrong.py` | 同じ 100 文を、読み取り部だけで読んだときの文字の誤りと、外れた文の最初の原因 |

@@ -50,7 +50,7 @@ final class DeviceReader {
                 let isOutdated = { self.newest.withLock { $0 != seq } }
                 guard !isOutdated() else { return done.resume(returning: .failure(.outdated)) }
                 let start = Date()
-                let result = self.read(strokes, after: base, settings: isDraft ? .draft : .standard, isCancelled: isOutdated)
+                let result = self.read(strokes, after: base, settings: .keyboard(isDraft: isDraft), isCancelled: isOutdated)
                 self.lastDuration = Date().timeIntervalSince(start)
                 done.resume(returning: result)
             }

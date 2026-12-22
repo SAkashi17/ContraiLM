@@ -128,6 +128,7 @@ def main():
     ap.add_argument("--corpus", default="", help="--forms のとき、読みを直した学習の文（data/sentences_train_<名前>.jsonl・words_<名前>.jsonl。fix_readings.py）。空ならこれまでの文")
     ap.add_argument("--proj", default="plain", choices=["plain", "ln"], help="つなぎ部の形。plain＝これまで、ln＝出口で大きさを言葉の埋め込みにそろえる（projnorm.py）")
     ap.add_argument("--lead", default="none", choices=["none", "ctx", "bos"], help="文の先頭に置く記号。none＝これまで（なぞりが先頭）、ctx＝zenz の文脈の記号、bos＝<s>（projnorm.py）")
+    ap.add_argument("--text_only", action="store_true", help="アブレーション：線のベクトルを入れず、CTC の貪欲解の文字列だけを入れる（textonly.py、2026-12-20）")
     args = ap.parse_args()
     if args.synth != "v1" and not args.forms:
         ap.error("--synth は --forms と一緒に使う")
@@ -148,6 +149,9 @@ def main():
     amp = (lambda: torch.autocast("cuda", dtype=torch.float16)) if use_amp else contextlib.nullcontext
     scaler = torch.amp.GradScaler("cuda") if use_amp else None
     model, tok = build_model(Path(args.encoder), args.size, lora=args.stage == 3, r=args.lora_r, hybrid=args.hybrid, grad_ckpt=grad_ckpt)
+    if args.text_only:                               # アブレーション（textonly.py）。apply_lead より前に置く
+        from textonly import apply_text_only
+        apply_text_only(model)
     if args.proj != "plain":                         # つなぎ部の出口で大きさをそろえる（projnorm.py）。既定の plain はこれまでと同じ
         from projnorm import apply_proj
         apply_proj(model, args.proj)

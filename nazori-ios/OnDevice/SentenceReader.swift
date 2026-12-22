@@ -25,10 +25,24 @@ final class SentenceReader {
         var unknownWordCost = 3.0                    // 短い入力で、辞書にない読みから引く点
         var bonusWeight = 1.0                        // よく使う言葉に足す点の、効かせ方
         var earlyTrajectory = false                  // 実験用。最初の絞り込みも言語モデルと軌跡の合計点で行う
+        private(set) var skipLongLexicon = false
 
+        // 最終評価 X と既存の CLI は、長さによらず辞書を使う設定を維持する。
         static let standard = Settings()
         /// なぞっている途中で使う、速い設定。
         static let draft = Settings(beams: 6, readings: 2, surfaceBeams: 1)
+
+        static func keyboard(isDraft: Bool) -> Settings {
+            var settings = isDraft ? draft : standard
+            settings.skipLongLexicon = true
+            return settings
+        }
+
+        func shouldSearchLexicon(_ candidates: [Candidate]) -> Bool {
+            // lexicon.py の収録上限は 14 かな。辞書を混ぜる前の、表記点も含む 1 位で判定する。
+            guard skipLongLexicon, let best = candidates.max(by: { $0.totalScore < $1.totalScore }) else { return true }
+            return best.reading.count <= 14
+        }
     }
 
     enum Failure: Error { case cancelled }
@@ -40,6 +54,8 @@ final class SentenceReader {
     /// 文字（バイトの並び）→ 番号。
     let numbers: [[UInt8]: Int32]
     private let lexicon: Lexicon?
+    /// 開発用の実機比較で、実際に辞書を検索した回を数える。
+    private(set) var lastSearchedLexicon = false
     private static let separator: [UInt8] = Array("\u{EE01}".utf8)          // 読みと文の間の記号
 
     init(weights: URL, vocabulary: URL, model: URL, lexicon: URL? = nil, largest: Settings = .standard, memory: Int = 512, processor: LanguageModel.Processor = .cpu(threads: 4)) throws {
@@ -76,7 +92,11 @@ final class SentenceReader {
         var found = zip(readings, surfaces).map { r, s in
             Candidate(reading: r.reading, surface: s.text, readingScore: r.total, totalScore: r.total + s.score)
         }
-        if let lexicon, kept == nil { found = try mix(found, with: lexicon.search(guide), prefix: prefix, settings: settings) }
+        lastSearchedLexicon = false
+        if let lexicon, kept == nil, settings.shouldSearchLexicon(found) {
+            lastSearchedLexicon = true
+            found = try mix(found, with: lexicon.search(guide), prefix: prefix, settings: settings)
+        }
         return found.sorted { $0.totalScore > $1.totalScore }
     }
 

@@ -15,7 +15,7 @@ enum Bench {
         UIApplication.shared.isIdleTimerDisabled = true
         // 起動の途中で長く計算すると、iOS に止められるので、裏で動かす
         DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + 2) {
-            do { try run() } catch { print("失敗", error) }
+            do { try run() } catch { print("失敗", error); exit(1) }
             exit(0)
         }
     }
@@ -23,6 +23,10 @@ enum Bench {
     private static func run() throws {
         let keyboard = Bundle.main.builtInPlugInsURL!.appendingPathComponent("NazoriKeyboard.appex")
         let items = try JSONDecoder().decode([Item].self, from: Data(contentsOf: Bundle.main.url(forResource: "bench", withExtension: "json")!))
+        if ProcessInfo.processInfo.arguments.contains("lexicon") {
+            try compareLexicon(items, keyboard: keyboard, draft: ProcessInfo.processInfo.arguments.contains("draft"))
+            return
+        }
         var answers: [String] = []
         let all: [String: LanguageModel.Processor] = ["cpu6": .cpu(threads: 6), "cpu2": .cpu(threads: 2), "gpu64": .gpu(batch: 64, compact: false), "gpu64k": .gpu(batch: 64, compact: true), "gpu16k": .gpu(batch: 16, compact: true)]
         // メモリの最大は、1 回の起動で 1 通りだけ測る
@@ -48,6 +52,57 @@ enum Bench {
             print("幅 \(wide.beams) \(p)：CPU と同じ答え \(zip(found, answers).filter(==).count)/\(items.count)、ふつう \(text(full)) ｜ 途中 \(text(draft)) 秒 ｜ メモリ 前 \(String(format: "%.0f", before))、今 \(String(format: "%.0f", footprint().now))、最大 \(String(format: "%.0f", footprint().peak)) MB")
             }
         }
+    }
+
+    /// --bench lexicon [draft]。両方とも実際の辞書を読み込み、同じモデルで同じ線を順に再生する。
+    private static func compareLexicon(_ items: [Item], keyboard: URL, draft: Bool) throws {
+        let reader = try SentenceReader(weights: keyboard.appendingPathComponent("reader.bin"),
+                                        vocabulary: keyboard.appendingPathComponent("vocab.bin"),
+                                        model: keyboard.appendingPathComponent("model.gguf"),
+                                        lexicon: keyboard.appendingPathComponent("lexicon.bin"),
+                                        processor: .gpu(batch: 64, compact: false))
+        let baseline: SentenceReader.Settings = draft ? .draft : .standard
+        let fast = SentenceReader.Settings.keyboard(isDraft: draft)
+        struct Sample {
+            let ms: Double
+            let searched: Bool
+            let candidates: [SentenceReader.Candidate]
+        }
+        func pass(_ settings: SentenceReader.Settings) throws -> [Sample] {
+            try items.map { item in
+                let start = DispatchTime.now().uptimeNanoseconds
+                let candidates = try reader.read(item.strokes, settings: settings)
+                let ms = Double(DispatchTime.now().uptimeNanoseconds - start) / 1_000_000
+                return Sample(ms: ms, searched: reader.lastSearchedLexicon, candidates: candidates)
+            }
+        }
+        // 直前と同じ線だと入力の計算が再利用される。1 文ごとに切り替えず、4 文を一巡してから切り替える。
+        let rounds = 10
+        print("LEX_BEGIN mode=\(draft ? "draft" : "final") beams=\(fast.beams) gpu=64 rounds=\(rounds) items=\(items.count)")
+        _ = try pass(baseline)
+        _ = try pass(fast)
+        var matched = 0, skipped = 0
+        for round in 0..<rounds {
+            let fastFirst = !round.isMultiple(of: 2)
+            let first = try pass(fastFirst ? fast : baseline)
+            let second = try pass(fastFirst ? baseline : fast)
+            for i in items.indices {
+                let (old, new) = fastFirst ? (second[i], first[i]) : (first[i], second[i])
+                guard old.searched, let a = old.candidates.first, let b = new.candidates.first else {
+                    throw CocoaError(.fileReadCorruptFile)
+                }
+                let same = a.reading == b.reading && a.surface == b.surface
+                let same3 = old.candidates.prefix(3).elementsEqual(new.candidates.prefix(3)) {
+                    $0.reading == $1.reading && $0.surface == $1.surface
+                }
+                if same { matched += 1 }
+                if !new.searched { skipped += 1 }
+                print("LEX round=\(round + 1) item=\(i + 1) kana=\(items[i].reading.count) predicted=\(b.reading.count)" +
+                      " old=\(String(format: "%.3f", old.ms)) fast=\(String(format: "%.3f", new.ms))" +
+                      " skipped=\(new.searched ? 0 : 1) same=\(same ? 1 : 0) same3=\(same3 ? 1 : 0)")
+            }
+        }
+        print("LEX_END matched=\(matched) skipped=\(skipped) peakMiB=\(String(format: "%.1f", footprint().peak))")
     }
 
     private static func footprint() -> (now: Double, peak: Double) {

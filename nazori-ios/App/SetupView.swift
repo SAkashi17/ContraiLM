@@ -22,6 +22,7 @@ struct SetupView: View {
                         .lineLimit(4...8)
                     Button("消す", role: .destructive) { text = "" }
                         .disabled(text.isEmpty)
+                    NavigationLink("通常操作と部分訂正を比較") { CorrectionStudyView() }
                     NavigationLink("「直す」を例文で試す") { CorrectionPractice() }
                 } header: {
                     Text("試し書き")

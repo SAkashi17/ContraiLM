@@ -28,6 +28,7 @@ SYM2ID = {c: i + 1 for i, c in enumerate(SYMBOLS)}
 N_CLASSES = len(SYMBOLS) + 1
 SPACING = 0.25
 MAX_EXTRA = int(os.environ.get("NAZORI_MAX_EXTRA", "4"))     # 既定は 4。環境変数は、上限を変えて比べる実験（run_cap.sh）だけで使う
+NO_DWELL_ALL = os.environ.get("NAZORI_NO_DWELL") == "1"     # アブレーション（滞在時間なし、2026-12-20）だけで使う。既定は今まで通り
 _POS = key_positions()
 KEY_XY = np.stack([_POS[c] for c in SYMBOLS]).astype(np.float32)
 FEAT_DIM = 2 + 2 + len(SYMBOLS) + 1
@@ -38,8 +39,10 @@ def encode_raw(keys: str) -> list[int]:
     return [SYM2ID[c] for c in keys]
 
 
-def featurize(traj: np.ndarray, no_dwell: bool = False) -> np.ndarray:
-    """traj: (n, 3) [x, y, t]（キー幅単位・秒）→ (T, 32)。"""
+def featurize(traj: np.ndarray, no_dwell: bool | None = None) -> np.ndarray:
+    """traj: (n, 3) [x, y, t]（キー幅単位・秒）→ (T, 32)。no_dwell を省くと、環境変数 NAZORI_NO_DWELL=1 のときだけ止まりの情報を消す。"""
+    if no_dwell is None:
+        no_dwell = NO_DWELL_ALL
     traj = np.asarray(traj, dtype=float)
     xy, t = traj[:, :2], traj[:, 2] - traj[0, 2]
     seg = np.linalg.norm(np.diff(xy, axis=0), axis=1)

@@ -69,10 +69,16 @@ def sample_speed(rng: np.random.Generator, median: float = 24.0, sigma: float = 
 def synth_stroke(keys: str, pos: dict, rng: np.random.Generator, *,
                  v0: float = 15.0, target_sigma: float = 0.25, shift_sigma: float = 0.10,
                  jitter: float = 0.015, smooth_key: float = 0.25, overshoot: float = 0.4,
-                 dwell: DwellConfig = DwellConfig()) -> np.ndarray:
+                 dwell: DwellConfig = DwellConfig(),
+                 aim: tuple[int, np.ndarray] | None = None, key_times: list[float] | None = None) -> np.ndarray:
+    """aim は runs でまとめたキー列の途中 1 点の目標座標。key_times には各点の通過時刻を追記する。"""
     seq, dbl = runs(keys)
     centers = np.stack([pos[c] for c in seq])
     targets = centers + rng.normal(0, shift_sigma, 2) + rng.normal(0, target_sigma, centers.shape)
+    if aim is not None:
+        if not 0 < aim[0] < len(seq) - 1:
+            raise ValueError("目標を指定するキーは始点と終点の間に置いてください")
+        targets[aim[0]] = aim[1]
 
     if len(targets) == 1:                                   # 1キーだけ：その場で短く触れる
         dur = rng.uniform(0.08, 0.16)
@@ -80,6 +86,8 @@ def synth_stroke(keys: str, pos: dict, rng: np.random.Generator, *,
             dur += float(np.exp(np.log(dwell.pause_median) + rng.normal(0, dwell.pause_sigma)))
         n = max(3, int(dur * RATE))
         xy = targets[0] + rng.normal(0, jitter, (n, 2))
+        if key_times is not None:
+            key_times.append((n - 1) / (2 * RATE))
         return np.column_stack([xy, np.arange(n) / RATE])
 
     # 0. 角での行き過ぎ（実データの道のりは理想の折れ線の約 1.16 倍）と、折り返しでの一瞬の停止
@@ -90,7 +98,9 @@ def synth_stroke(keys: str, pos: dict, rng: np.random.Generator, *,
         if na < 1e-6 or nb < 1e-6:
             continue
         turn[i] = np.arccos(np.clip(np.dot(a, b) / (na * nb), -1, 1))       # 0 = まっすぐ、π = 折り返し
-        targets[i] = targets[i] + a / na * rng.uniform(0, overshoot) * turn[i] / np.pi
+        distance = rng.uniform(0, overshoot)
+        if aim is None or i != aim[0]:
+            targets[i] = targets[i] + a / na * distance * turn[i] / np.pi
 
     # 1. 細かい折れ線（キーの点の位置を覚えておく）
     pts, via = [targets[0]], [0]
@@ -155,6 +165,9 @@ def synth_stroke(keys: str, pos: dict, rng: np.random.Generator, *,
             shift += pauses[i]
             tx.append(t[i] + shift); xs.append(xy[i])
     tx, xs = np.asarray(tx), np.asarray(xs)
+    if key_times is not None:
+        key_times.extend(float(t[i] + sum(v for j, v in pauses.items() if j < i) + pauses.get(i, 0.) / 2)
+                         for i in via)
 
     # 6. 60 Hz で取り直し、揺れを加える
     grid = np.arange(0.0, tx[-1] + 1e-9, 1.0 / RATE)

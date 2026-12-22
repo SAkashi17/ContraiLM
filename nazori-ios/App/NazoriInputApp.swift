@@ -4,10 +4,14 @@ import SwiftUI
 struct NazoriInputApp: App {
     var body: some Scene {
         WindowGroup {
-            SetupView()
+            if ProcessInfo.processInfo.arguments.contains("--measureCorrection") {
+                NavigationStack { CorrectionStudyView() }
+            } else {
+                SetupView()
                 #if DEBUG
                 .onAppear { Bench.runIfAsked() }
                 #endif
+            }
         }
     }
 }
