@@ -83,6 +83,14 @@ pip install -r nazori/requirements.txt
 
 VM（GPU）で学習するときの手順は [`nazori/llm/README.md`](nazori/llm/README.md) にあります。
 
+## ライセンス
+
+| 対象 | ライセンス |
+|---|---|
+| コードと説明の文書 | [MIT](LICENSE) |
+| 本物のなぞりの線（`datasets/japanese-swipe-p01/`） | [CC BY 4.0](datasets/japanese-swipe-p01/LICENSE-CC-BY-4.0.txt) |
+| 継ぎ合わせて作った線（`datasets/japanese-swipe-stitched/`）、出題の文、同梱の llama.cpp | 下の表の、元のライセンスに従う |
+
 ## 使ったデータとソフトウェア
 
 | もの | ライセンス | 使い方 |

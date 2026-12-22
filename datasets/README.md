@@ -82,4 +82,8 @@ python export_stitch_dataset.py --n 10000             # このデータ。学習
 | `practice300` と `final` の短い言葉の一部 | [RealPersonaChat](https://github.com/nu-dialogue/real-persona-chat) によく出る 1〜2 文節 | CC BY-SA 4.0。話者の特定やなりすましに使わない |
 | `onestroke_first` の文、`new100` の半分（日常の 50 文）、くり返し出る練習の 2 文 | このプロジェクトのために作った文（日常の 50 文は AI の Claude が書いた） | — |
 
-本物の線そのもの（`japanese-swipe-p01/`）のライセンスは、まだ決めていません。
+**本物の線（`japanese-swipe-p01/`）は [CC BY 4.0](japanese-swipe-p01/LICENSE-CC-BY-4.0.txt) です。** 出典を書けば、変更も商用の利用もできます。例：
+
+> 「日本語ローマ字のなぞりのデータ（P01）」SAkashi17、https://github.com/SAkashi17/ContraiLM 、CC BY 4.0
+
+線と一緒に入っている出題の文と言葉には、上の表の元のライセンスがかかります。継ぎ合わせて作った線（`japanese-swipe-stitched/`）は、元の線（MIT）と文（CC BY 2.0 FR）のライセンスに従ってください。
