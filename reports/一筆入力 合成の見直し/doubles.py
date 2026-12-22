@@ -5,7 +5,6 @@ import numpy as np
 import torch
 sys.path.insert(0, ".")
 import eval_pilot as ep
-import onestroke as osk
 from encoder import load_encoder, greedy
 from feats import featurize
 from swipe_llm import pad_feats

@@ -5,7 +5,7 @@
 import json, re, sys, unicodedata
 from collections import Counter
 from pathlib import Path
-HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); import build_chat as b
+HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from build_chat import DROP, JP, N, ROOT, chunks, fix_chunk, hira, kana_to_romaji, words
 ASK = re.compile(r"((て|で)(ね|よ|くれ|くれる|くれない|くれますか|くれませんか|くださいね?|下さいね?|くださいますか|もらえる|もらえますか|もらえませんか|いただけますか|いただけませんか|ほしい|ほしいな|ほしいんだけど|おいて|おいてね|ちょうだい|みて|みてね|みない|きて|きてね|いって|て)|(っ|い|し|け|べ|え|せ|れ|め|ね|き|り|み|び)て|お願い(します|いたします|できますか|ね)|ませんか|ましょう(か|ね|よ)?|(よ|こ|と|ろ|も|そ|お|ぼ)う(か|ね|よ|ぜ)?|てもいい(ですか|かな)?|ますか|でしたっけ|だっけ)$")
 TALK = re.compile(r"(だよ|だね|よね|るよ|るね|たよ|たね|いよ|いね|かな|かも|けど|だって|じゃん|んだ|のに|ちゃった|てる|てた|ない(の)?|ですよ|ですね|ますね|ますよ|ましたよ|ました|です|ます)$")

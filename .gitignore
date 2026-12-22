@@ -5,6 +5,7 @@
 !/nazori/
 !/nazori-ios/
 !/reports/
+!/datasets/
 
 # どこでも除くもの
 .DS_Store
@@ -14,13 +15,14 @@ xcuserdata/
 *.xcuserstate
 *.log
 
-# 合言葉・鍵（段階②のサーバーの key.txt など）
+# 合言葉・鍵（段階②のサーバーの key.txt と、serve.py --setup が合言葉を書き込む ServerAddress.swift）
 key.txt
 *.key
 *.pem
 .env
+ServerAddress.swift
 
-# データ・結果・モデル（本人のなぞりの記録を含む）
+# データ・結果・モデル（なぞりの元の記録には、日時と端末の情報が入っている。公開用は datasets/ に書き出したものだけ）
 data/
 data_*/
 results/
@@ -43,6 +45,9 @@ results/
 /nazori-ios/控え_段階3_*/
 /nazori-ios/控え_モデル_*/
 /nazori-ios/compare/new_data/
+/nazori-ios/compare/personal_data/
+/nazori-ios/compare/final_data*
+/nazori-ios/compare/final_items.json
 /nazori-ios/compare/day_probe/*.json
 
 # nazori-ios/onphone：外から取ってきたもの（llama.cpp・gguf）と作業の出力
@@ -56,3 +61,8 @@ results/
 /nazori-ios/daily/out/
 /nazori-ios/daily/raw/
 /nazori-ios/daily/chat_dropped.txt
+
+# 公開用のデータ（nazori/webapp/export_strokes.py と nazori/llm/export_stitch_dataset.py が作る）
+!/datasets/japanese-swipe-p01/strokes.jsonl
+!/datasets/japanese-swipe-stitched/sentences.jsonl
+!/datasets/japanese-swipe-stitched/strokes.npz

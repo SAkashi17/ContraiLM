@@ -35,5 +35,5 @@
 | データ | 版 | 条件 | 使い道 |
 |---|---|---|---|
 | Tatoeba の日本語の文 | 2026-12-12 の書き出し（`raw/tatoeba/`） | CC BY 2.0 FR（一部 CC0） | 学習に使う。**発表・配布では「Tatoeba（tatoeba.org）、CC BY 2.0 FR」と書く** |
-| RealPersonaChat | `raw/rpc_commit.txt` | CC BY-SA 4.0。話者の特定・なりすましに使わない | 調べただけ。学習には使わない |
+| RealPersonaChat | `raw/rpc_commit.txt` | CC BY-SA 4.0。話者の特定・なりすましに使わない | この時点では調べただけ。その後、`make_conv.py` の学習の文（c50・k50）に使った |
 | zenz-v2.5-dataset の先頭 500 MB | `raw/zenz/` | ODC-BY と Common Crawl の利用条件 | 調べただけ。学習には使わない |

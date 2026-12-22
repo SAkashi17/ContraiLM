@@ -6,7 +6,7 @@ from collections import Counter
 import jaconv
 import numpy as np
 
-from common import ORDER, align, kana_to_romaji, load_all, load_sents, pct, table
+from common import ORDER, align, bounds_keys, load_all, load_sents, pct, pred_keys, table
 
 D, META = load_all()
 sents = load_sents()
@@ -44,28 +44,11 @@ def chunk_bounds_kana(i):
     return out
 
 
-def chunk_bounds_keys(i, sp):
-    whole = kana_to_romaji("".join(c["reading"] for c in sents[i]["chunks"]), sp)
-    n = len(sents[i]["chunks"])
-    out = []
-    for j in range(1, n):
-        tail = kana_to_romaji("".join(c["reading"] for c in sents[i]["chunks"][j:]), sp)
-        out.append(len(whole) - len(tail))
-    return whole, out
-
-
 VOW = {"ア": "a", "イ": "i", "ウ": "u", "エ": "e", "オ": "o"}
 
 
 def kana_class(ch):
     return "促音（ッ）" if ch == "ッ" else "撥音（ン）" if ch == "ン" else "長音記号（ー）" if ch == "ー" else "母音のかな（アイウエオ）" if ch in VOW else "小さいかな（ャュョ）" if ch in "ャュョァィゥェォ" else "そのほかのかな"
-
-
-def pred_keys(pred_r, sp):
-    try:
-        return kana_to_romaji(jaconv.kata2hira(pred_r), sp)
-    except Exception:
-        return None
 
 
 def analyse(r):
@@ -84,7 +67,7 @@ def analyse(r):
         ch = g[gi] if op in ("S", "D") else p[pi]
         kana_ops.append({"op": op, "pos": pos, "near": near, "cls": kana_class(ch), "g": g[gi] if op != "I" else "", "p": p[pi] if op != "D" else ""})
     # キーの単位
-    whole, bk = chunk_bounds_keys(i, sp)
+    whole, bk = bounds_keys(i, sp)
     pk = pred_keys(p, sp)
     key_ops = []
     if pk is not None:
@@ -192,7 +175,7 @@ rows = []
 for s in ("m1", "m2"):
     inner = bound = keys = 0
     for r in D["Bboth"][(s, "one")].values():
-        whole, bk = chunk_bounds_keys(r["idx"], r["sp"])
+        whole, bk = bounds_keys(r["idx"], r["sp"])
         keys += len(whole)
         for j in range(1, len(whole)):
             if whole[j] == whole[j - 1]:
@@ -209,7 +192,7 @@ print("\n## 同じキーの連続 1 つごとの成否（正解の綴りの連�
 
 def run_outcomes(r):
     """正解の綴りの、同じキーが 2 つ続く所ごとに (境目か, 保たれたか)。予測と正解の綴りの対応から見る。"""
-    whole, bk = chunk_bounds_keys(r["idx"], r["sp"])
+    whole, bk = bounds_keys(r["idx"], r["sp"])
     pk = pred_keys(r["pred_r"], r["sp"])
     if pk is None:
         return []

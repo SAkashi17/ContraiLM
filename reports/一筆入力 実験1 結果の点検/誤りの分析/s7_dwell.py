@@ -13,9 +13,8 @@ os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 sys.dont_write_bytecode = True
 
-import jaconv
 
-from common import PROJ, align, kana_to_romaji, load_all, load_sents, pct, table
+from common import PROJ, align, bounds_keys, load_all, load_sents, pct, pred_keys, table
 
 sys.path.insert(0, str(PROJ))
 import onestroke as osk  # noqa: E402
@@ -80,12 +79,6 @@ for it in items["chunk"]:
     assert [r["keys"] for r in rec_chunk[it["idx"]]] == it["meta"]["keys"], "chunk の記録の綴りが合わない"
 
 
-def bounds_keys(i, sp):
-    whole = kana_to_romaji("".join(c["reading"] for c in sents[i]["chunks"]), sp)
-    n = len(sents[i]["chunks"])
-    return whole, [len(whole) - len(kana_to_romaji("".join(c["reading"] for c in sents[i]["chunks"][j:]), sp)) for j in range(1, n)]
-
-
 def run_signals(rec):
     """記録 1 本（なぞり 1 本）→ 綴りの中の「同じキーが続く所」ごとに (綴りの中の位置 j（2 つ目のキーの位置）, 合図の種類, 止まりの長さ, 終点か)。
     同じキーが 3 つ続く所（nnn）は、2 か所として数えるが、合図は 1 つ（縮めたキー 1 つに 1 回）なので、同じ合図を 2 回数える。"""
@@ -99,13 +92,6 @@ def run_signals(rec):
         else:
             kidx += 1
     return out
-
-
-def pred_keys(pred_r, sp):
-    try:
-        return kana_to_romaji(jaconv.kata2hira(pred_r), sp)
-    except Exception:
-        return None
 
 
 print("\n## 合成のなぞりの中の、重なる文字（同じキーの連続）での合図の内訳")

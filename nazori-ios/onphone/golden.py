@@ -15,7 +15,7 @@ if w == "real":
     import data, new_run
     I = [(i["id"], i["reading"], data.for_ours(i)) for i in data.load(("m2", "c1", "s40")) + new_run.load()]
 else:
-    import onestroke as osk, distill
+    import onestroke as osk
     rng = np.random.default_rng(77); corpus = osk.load_corpus("train", "r2"); I = []
     for k in range(40): s = corpus.sents[int(rng.integers(len(corpus.sents)))]; t, meta = osk.synth_form(s, rng, "merge" if k % 2 else "chunk", style=osk.synth_fns("stitcho")[1](rng), spelling="hepburn", dwell=osk.DwellConfig(), synth="stitcho", merge=osk.MergeOpts(.1, .9), layout="iphone"); I.append((str(k), "".join(c["reading"] for c in s["chunks"]), [np.round(x, 4) for x in t]))
 O = []

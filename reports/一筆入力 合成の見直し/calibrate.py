@@ -14,7 +14,6 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import measure as M  # noqa: E402
 import measure2 as M2  # noqa: E402
-import eval_pilot as ep  # noqa: E402
 import onestroke as osk  # noqa: E402
 import realsynth as rs  # noqa: E402
 from synth2 import random_style, synth_stroke  # noqa: E402

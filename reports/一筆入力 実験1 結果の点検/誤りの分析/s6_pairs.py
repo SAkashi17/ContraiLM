@@ -5,16 +5,10 @@ from collections import Counter, defaultdict
 import jaconv
 import numpy as np
 
-from common import ORDER, align, kana_to_romaji, load_all, load_sents, pct, table
+from common import ORDER, align, bounds_keys, kana_to_romaji, load_all, load_sents, pct, table
 
 D, META = load_all()
 sents = load_sents()
-
-
-def bounds_keys(i, sp):
-    whole = kana_to_romaji("".join(c["reading"] for c in sents[i]["chunks"]), sp)
-    n = len(sents[i]["chunks"])
-    return whole, [len(whole) - len(kana_to_romaji("".join(c["reading"] for c in sents[i]["chunks"][j:]), sp)) for j in range(1, n)]
 
 
 def key_kinds(r):

@@ -240,6 +240,7 @@ python server.py --collect_os --os_multi --os_sets eval2one,pool   # 測るた�
   - サーバーは、使っていない接続を 75 秒保つ（5 秒で閉じて、最初の送信が 1 回落ちたことがあった）。
 
 ## 保存されるデータ（`data/`、JSON Lines）
+日時と端末の情報が入っているので、`data/` は公開しない。公開用は、`export_strokes.py` が線と出題だけを [`datasets/japanese-swipe-p01/`](../../datasets/README.md) に書き出す。
 - `sessions.jsonl`：参加者 ID、同意、3つの質問の回答、端末の情報（ブラウザの User-Agent、画面の大きさ）
 - `traces/<ID>.jsonl`：1行が1回のなぞり
   - `phase`（practice / trial）、`index`（出題順）、`word_id`、`reading`、`surface`、`category`、`set`（common / personal / pair / practice）

@@ -3,7 +3,6 @@
 import json, random, sys
 import torch
 import distill as D
-import onestroke as osk
 from swipe_llm import SEP_OUT
 torch.set_num_threads(2); n = int(sys.argv[2]) if len(sys.argv) > 2 else 150; r = random.Random(1217)
 D.ENC = D.HERE / "results/lg_enc_LL1_rw.pt"; m, tok, _ = D.load_model(D.HERE / sys.argv[1], "cpu"); m.eval()

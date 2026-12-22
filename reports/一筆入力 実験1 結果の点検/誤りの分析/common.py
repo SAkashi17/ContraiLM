@@ -1,9 +1,12 @@
 """errors: 読むだけの点検用の共通部品。プロジェクトの中には何も書かない。"""
 from __future__ import annotations
 
+import functools
 import json
 import sys
 from pathlib import Path
+
+import jaconv
 
 PROJ = Path(__file__).resolve().parents[3] / "nazori/llm"
 RES = PROJ / "results" / "onestroke"
@@ -32,8 +35,24 @@ def load_all() -> dict:
     return out, meta
 
 
+@functools.lru_cache(maxsize=1)
 def load_sents() -> list:
     return [json.loads(line) for line in (PROJ / "data" / "sentences_test.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def bounds_keys(i: int, sp: str) -> tuple[str, list[int]]:
+    """文 i の、文全体の綴りと、文節の境目の位置（綴りの文字の番号）。"""
+    chunks = load_sents()[i]["chunks"]
+    whole = kana_to_romaji("".join(c["reading"] for c in chunks), sp)
+    return whole, [len(whole) - len(kana_to_romaji("".join(c["reading"] for c in chunks[j:]), sp)) for j in range(1, len(chunks))]
+
+
+def pred_keys(pred_r: str, sp: str) -> str | None:
+    """モデルが出した読み（カタカナ）の綴り。ローマ字にできなければ None。"""
+    try:
+        return kana_to_romaji(jaconv.kata2hira(pred_r), sp)
+    except Exception:
+        return None
 
 
 def align(gold: str, pred: str) -> list:

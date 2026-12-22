@@ -61,7 +61,7 @@ xcodebuild -project nazori-ios/NazoriInput.xcodeproj -scheme NazoriInput -destin
 | `Shared/StrokeSession.swift` | 線の記録。点は [x, y, t] で、x・y はキーの中心が整数、t は秒。項目の名前は Web の収集画面に合わせた |
 | `Shared/ReaderClient.swift` | Mac のサーバーとの通信 |
 | `Shared/Conversion.swift` | 候補・選んでいる候補・返事を待っているか、の状態 |
-| `Shared/ServerAddress.swift` | サーバーの場所と合言葉（`serve.py --setup` が書く。人に渡さない） |
+| `Shared/ServerAddress.swift` | サーバーの場所と合言葉（`serve.py --setup` が書く。人に渡さない。リポジトリには入れていないので、使う前に作る） |
 | `server/serve.py`、`server/check.py` | Mac のサーバーと、その確かめ（本人の線 180 文） |
 | `Keyboard/KeyboardViewController.swift` | 本体。端末の中で読む形にするときは、`ReaderClient` を差し替える |
 | `Keyboard/KeyCanvasView.swift`、`TopBarView.swift` | キーと線の画面、上の帯 |

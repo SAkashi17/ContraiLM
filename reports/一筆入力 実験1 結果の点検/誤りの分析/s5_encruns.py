@@ -3,16 +3,10 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
-from common import align, kana_to_romaji, load_all, load_sents, pct, table
+from common import align, bounds_keys, load_all, load_sents, pct, pred_keys, table
 
 D, META = load_all()
 sents = load_sents()
-
-
-def bounds_keys(i, sp):
-    whole = kana_to_romaji("".join(c["reading"] for c in sents[i]["chunks"]), sp)
-    n = len(sents[i]["chunks"])
-    return whole, [len(whole) - len(kana_to_romaji("".join(c["reading"] for c in sents[i]["chunks"][j:]), sp)) for j in range(1, n)]
 
 
 def enc_ops(r):
@@ -123,14 +117,6 @@ print(table(["組", "入力", "読み取り部の誤りの中身", "文", "一�
 
 # 連続ごと：読み取り部が読めた／読めなかった × 一体型が保った／落とした（one）
 print("\n## 同じキーの連続 1 つごと：読み取り部（greedy）が読めたか × 一体型の予測で保たれたか（one）")
-import jaconv
-
-
-def pred_keys(pred_r, sp):
-    try:
-        return kana_to_romaji(jaconv.kata2hira(pred_r), sp)
-    except Exception:
-        return None
 
 
 rows = []

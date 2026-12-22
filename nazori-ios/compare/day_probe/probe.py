@@ -5,7 +5,7 @@ os.environ["HF_HUB_OFFLINE"] = os.environ["TRANSFORMERS_OFFLINE"] = "1"
 ROOT = Path(__file__).resolve().parents[3]; L = ROOT / "nazori/llm"; CMP = ROOT / "nazori-ios/compare"
 sys.path[:0] = [str(L), str(ROOT / "nazori/common"), str(ROOT / "nazori/webapp"), str(CMP)]
 import torch; torch.set_num_threads(2)
-import data, new_run, score, ours as o
+import data, new_run, ours as o
 from eval_biglm import BigLM
 items = new_run.load(); gold = {i["id"]: i for i in items}
 lm = BigLM("llm-jp/llm-jp-3-150m", "cpu")

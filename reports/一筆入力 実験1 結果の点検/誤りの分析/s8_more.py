@@ -5,7 +5,7 @@ from math import comb
 import jaconv
 import numpy as np
 
-from common import ORDER, align, kana_to_romaji, load_all, load_sents, pct, table
+from common import ORDER, align, bounds_keys, load_all, load_sents, pct, pred_keys, table
 
 D, META = load_all()
 sents = load_sents()
@@ -38,19 +38,6 @@ def mcnemar(b, c):
         return 1.0
     k = min(b, c)
     return min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n)
-
-
-def bounds_keys(i, sp):
-    whole = kana_to_romaji("".join(c["reading"] for c in sents[i]["chunks"]), sp)
-    n = len(sents[i]["chunks"])
-    return whole, [len(whole) - len(kana_to_romaji("".join(c["reading"] for c in sents[i]["chunks"][j:]), sp)) for j in range(1, n)]
-
-
-def pred_keys(pred_r, sp):
-    try:
-        return kana_to_romaji(jaconv.kata2hira(pred_r), sp)
-    except Exception:
-        return None
 
 
 def klass(r):

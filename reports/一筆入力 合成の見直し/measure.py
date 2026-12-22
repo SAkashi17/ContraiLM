@@ -136,7 +136,6 @@ def main():
         for a in d["attempts"]:
             if a["phase"] == "trial" and a["status"] == "accepted" and a["sentence_id"] not in BAD:
                 real.append(line_stats(np.asarray(a["points"], float), a["reading"]))
-        stim = [s for s in ep.page_stimuli(page) if s[1] != "practice" and s[0] not in BAD]
         for k in range(args.seeds):
             if args.variant:
                 import realsynth
